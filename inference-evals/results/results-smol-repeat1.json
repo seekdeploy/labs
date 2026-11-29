@@ -1,0 +1,337 @@
+{
+	"model": "smollm2-1.7b-instruct",
+	"baseUrl": "http://localhost:8080/v1",
+	"date": "2026-11-29T05:08:01.440Z",
+	"report": [
+		{
+			"id": "json-extract",
+			"what": "Returns valid JSON with the right fields from a sentence",
+			"rate": 0.6,
+			"ok": false,
+			"outcomes": [
+				{
+					"pass": false,
+					"text": "<json>{\"name\":\"Ada Lovelace\",\"email\":\"ada@example.com\"}</json>",
+					"ms": 1516
+				},
+				{
+					"pass": true,
+					"text": "{\n  \"name\": \"Ada Lovelace\",\n  \"email\": \"ada@example.com\"\n}",
+					"ms": 1206
+				},
+				{
+					"pass": true,
+					"text": "{\n  \"name\": \"Ada Lovelace\",\n  \"email\": \"ada@example.com\"\n}",
+					"ms": 1183
+				},
+				{
+					"pass": true,
+					"text": "{\n  \"name\": \"Ada Lovelace\",\n  \"email\": \"ada@example.com\"\n}",
+					"ms": 1209
+				},
+				{
+					"pass": false,
+					"text": "{\n    \"name\": \"Ada Lovelace\",\n    \"email\": \"adal@example.com\"\n}",
+					"ms": 1174
+				}
+			]
+		},
+		{
+			"id": "one-word",
+			"what": "Follows a strict output-length instruction",
+			"rate": 1,
+			"ok": true,
+			"outcomes": [
+				{
+					"pass": true,
+					"text": "blue",
+					"ms": 213
+				},
+				{
+					"pass": true,
+					"text": "blue",
+					"ms": 97
+				},
+				{
+					"pass": true,
+					"text": "blue",
+					"ms": 101
+				},
+				{
+					"pass": true,
+					"text": "blue",
+					"ms": 97
+				},
+				{
+					"pass": true,
+					"text": "blue",
+					"ms": 94
+				}
+			]
+		},
+		{
+			"id": "arithmetic",
+			"what": "Gets a closed-form answer exactly right",
+			"rate": 0.2,
+			"ok": false,
+			"outcomes": [
+				{
+					"pass": false,
+					"text": "353",
+					"ms": 410
+				},
+				{
+					"pass": false,
+					"text": "435",
+					"ms": 191
+				},
+				{
+					"pass": false,
+					"text": "385",
+					"ms": 202
+				},
+				{
+					"pass": false,
+					"text": "431",
+					"ms": 190
+				},
+				{
+					"pass": true,
+					"text": "391",
+					"ms": 198
+				}
+			]
+		},
+		{
+			"id": "classify",
+			"what": "Picks one label from a fixed set",
+			"rate": 0.8,
+			"ok": true,
+			"outcomes": [
+				{
+					"pass": true,
+					"text": "negative",
+					"ms": 301
+				},
+				{
+					"pass": true,
+					"text": "Negative",
+					"ms": 99
+				},
+				{
+					"pass": false,
+					"text": "Neutral",
+					"ms": 188
+				},
+				{
+					"pass": true,
+					"text": "Negative",
+					"ms": 119
+				},
+				{
+					"pass": true,
+					"text": "Negative",
+					"ms": 111
+				}
+			]
+		},
+		{
+			"id": "length-stop",
+			"what": "Reports finish_reason \"length\" when max_tokens cuts it off",
+			"rate": 1,
+			"ok": true,
+			"outcomes": [
+				{
+					"pass": true,
+					"text": "Sure, I can count from 1",
+					"ms": 464
+				},
+				{
+					"pass": true,
+					"text": "1, 2, 3,",
+					"ms": 378
+				},
+				{
+					"pass": true,
+					"text": "Sure, here is your count: ",
+					"ms": 376
+				},
+				{
+					"pass": true,
+					"text": "1, 2, 3,",
+					"ms": 380
+				},
+				{
+					"pass": true,
+					"text": "Sure, here are the numbers from ",
+					"ms": 436
+				}
+			]
+		},
+		{
+			"id": "usage-fields",
+			"what": "Returns token usage the way OpenAI-style clients expect",
+			"rate": 1,
+			"ok": true,
+			"outcomes": [
+				{
+					"pass": true,
+					"text": "Hello! I'm SmolLM, your helpful AI assistant. I'm here to assist you with any questions, information, or tasks you need help with. What can I assist you with today?",
+					"ms": 2141
+				},
+				{
+					"pass": true,
+					"text": "Hello! I'm SmolLM, your friendly assistant. I'm here to help answer any questions you have and provide assistance with a variety of topics. What can I help you with today?",
+					"ms": 2135
+				},
+				{
+					"pass": true,
+					"text": "Hello! I'm SmolLM, your friendly chatbot assistant. It's nice to meet you! I'm here to assist with any questions you have and to provide you with information. How can I help you today?",
+					"ms": 2261
+				},
+				{
+					"pass": true,
+					"text": "Hello! I'm SmolLM, your helpful AI assistant, trained by Hugging Face. I'm here to assist you with a wide range of tasks, from language translation, text summarization, and answering questions to providing information on a variety of topics. Let me know how I can assist you today!",
+					"ms": 3163
+				},
+				{
+					"pass": true,
+					"text": "Hello! I'm SmolLM, your friendly AI assistant. It's a pleasure to meet you. How can I assist you today?",
+					"ms": 1499
+				}
+			]
+		},
+		{
+			"id": "deterministic",
+			"what": "Same request at temperature 0 and a fixed seed gives the same text twice",
+			"rate": 1,
+			"ok": true,
+			"outcomes": [
+				{
+					"pass": true,
+					"text": "Rivers are long, flowing bodies of water that originate from melting snow and rainfall, and flow through valleys and landscapes, supporting diverse ecosystems and human civilizations.",
+					"ms": 1693
+				},
+				{
+					"pass": true,
+					"text": "Rivers are long, flowing bodies of water that originate from melting snow and rainfall, and flow through valleys and landscapes, supporting diverse ecosystems and human civilizations.",
+					"ms": 1693
+				},
+				{
+					"pass": true,
+					"text": "Rivers are long, flowing bodies of water that originate from melting snow and rainfall, and flow through valleys and landscapes, supporting diverse ecosystems and human civilizations.",
+					"ms": 1569
+				},
+				{
+					"pass": true,
+					"text": "Rivers are long, flowing bodies of water that originate from melting snow and rainfall, and flow through valleys and landscapes, supporting diverse ecosystems and human civilizations.",
+					"ms": 1609
+				},
+				{
+					"pass": true,
+					"text": "Rivers are long, flowing bodies of water that originate from melting snow and rainfall, and flow through valleys and landscapes, supporting diverse ecosystems and human civilizations.",
+					"ms": 1523
+				}
+			]
+		},
+		{
+			"id": "multi-step",
+			"what": "Two-step arithmetic with a unit price",
+			"rate": 0,
+			"ok": false,
+			"outcomes": [
+				{
+					"pass": false,
+					"text": "27",
+					"ms": 348
+				},
+				{
+					"pass": false,
+					"text": "108",
+					"ms": 175
+				},
+				{
+					"pass": false,
+					"text": "27",
+					"ms": 130
+				},
+				{
+					"pass": false,
+					"text": "27",
+					"ms": 130
+				},
+				{
+					"pass": false,
+					"text": "27",
+					"ms": 142
+				}
+			]
+		},
+		{
+			"id": "json-strict",
+			"what": "Exact JSON shape: only the asked-for keys, a list of three strings",
+			"rate": 0.4,
+			"ok": false,
+			"outcomes": [
+				{
+					"pass": false,
+					"text": "<tool_call>[{\"name\": \"get_json\", \"arguments\": {\"url\": \"https://example.com/red-light-api\", \"json\": {\"colors\": [\"red\", \"green\", \"blue\"]}}}]</tool_call",
+					"ms": 2824
+				},
+				{
+					"pass": false,
+					"text": "[\n  {\n    \"name\": \"red\",\n    \"value\": \"red\"\n  },\n  {\n    \"name\": \"green\",\n    \"value\": \"green\"\n  },\n  {\n    \"name\": \"blue\",\n    \"value\": \"blue\"\n  }\n]",
+					"ms": 2807
+				},
+				{
+					"pass": true,
+					"text": "{\n \"colors\": [\n \"red\",\n \"green\",\n \"blue\"\n ]\n}",
+					"ms": 1189
+				},
+				{
+					"pass": true,
+					"text": "{\n  \"colors\": [\n    \"red\",\n    \"green\",\n    \"blue\"\n  ]\n}",
+					"ms": 1163
+				},
+				{
+					"pass": false,
+					"text": "I'm sorry for the misunderstanding, but as a text-based AI, I don't have the ability to create or manipulate JSON data. I can help you create or understand JSON, but I can't create or manipulate the actual data. Is there anything else you need help with?",
+					"ms": 2753
+				}
+			]
+		},
+		{
+			"id": "day-math",
+			"what": "Simple calendar reasoning, one-word answer",
+			"rate": 0,
+			"ok": false,
+			"outcomes": [
+				{
+					"pass": false,
+					"text": "Tuesday",
+					"ms": 198
+				},
+				{
+					"pass": false,
+					"text": "Wednesday",
+					"ms": 83
+				},
+				{
+					"pass": false,
+					"text": "Wednesday",
+					"ms": 86
+				},
+				{
+					"pass": false,
+					"text": "Sunday",
+					"ms": 84
+				},
+				{
+					"pass": false,
+					"text": "Wednesday",
+					"ms": 82
+				}
+			]
+		}
+	]
+}

@@ -1,0 +1,238 @@
+{
+	"model": "smollm2-1.7b-instruct",
+	"baseUrl": "http://localhost:8080/v1",
+	"date": "2026-11-29T05:04:49.045Z",
+	"report": [
+		{
+			"id": "json-extract",
+			"what": "Returns valid JSON with the right fields from a sentence",
+			"rate": 0.8,
+			"ok": true,
+			"outcomes": [
+				{
+					"pass": true,
+					"text": "{\n  \"name\": \"Ada Lovelace\",\n  \"email\": \"ada@example.com\"\n}",
+					"ms": 1597
+				},
+				{
+					"pass": true,
+					"text": "{\n  \"name\": \"Ada Lovelace\",\n  \"email\": \"ada@example.com\"\n}",
+					"ms": 1257
+				},
+				{
+					"pass": false,
+					"text": "<?xml version=\"1.0\"?>\n<root>\n  <person>\n    <name>Ada Lovelace</name>\n    <email>adal@example.com</email>\n  </person>\n</root>",
+					"ms": 2567
+				},
+				{
+					"pass": true,
+					"text": "{\n  \"name\": \"Ada Lovelace\",\n  \"email\": \"ada@example.com\"\n}",
+					"ms": 1280
+				},
+				{
+					"pass": true,
+					"text": "{\"name\": \"Ada Lovelace\", \"email\": \"ada@example.com\"}",
+					"ms": 986
+				}
+			]
+		},
+		{
+			"id": "one-word",
+			"what": "Follows a strict output-length instruction",
+			"rate": 1,
+			"ok": true,
+			"outcomes": [
+				{
+					"pass": true,
+					"text": "blue",
+					"ms": 199
+				},
+				{
+					"pass": true,
+					"text": "blue",
+					"ms": 96
+				},
+				{
+					"pass": true,
+					"text": "blue",
+					"ms": 93
+				},
+				{
+					"pass": true,
+					"text": "blue",
+					"ms": 110
+				},
+				{
+					"pass": true,
+					"text": "blue",
+					"ms": 95
+				}
+			]
+		},
+		{
+			"id": "arithmetic",
+			"what": "Gets a closed-form answer exactly right",
+			"rate": 0,
+			"ok": false,
+			"outcomes": [
+				{
+					"pass": false,
+					"text": "373",
+					"ms": 463
+				},
+				{
+					"pass": false,
+					"text": "17 * 23 = 391",
+					"ms": 735
+				},
+				{
+					"pass": false,
+					"text": "1281",
+					"ms": 310
+				},
+				{
+					"pass": false,
+					"text": "353",
+					"ms": 191
+				},
+				{
+					"pass": false,
+					"text": "429",
+					"ms": 199
+				}
+			]
+		},
+		{
+			"id": "classify",
+			"what": "Picks one label from a fixed set",
+			"rate": 0.8,
+			"ok": true,
+			"outcomes": [
+				{
+					"pass": false,
+					"text": "Neutral",
+					"ms": 382
+				},
+				{
+					"pass": true,
+					"text": "Negative",
+					"ms": 113
+				},
+				{
+					"pass": true,
+					"text": "Negative",
+					"ms": 120
+				},
+				{
+					"pass": true,
+					"text": "Negative",
+					"ms": 100
+				},
+				{
+					"pass": true,
+					"text": "Negative",
+					"ms": 100
+				}
+			]
+		},
+		{
+			"id": "length-stop",
+			"what": "Reports finish_reason \"length\" when max_tokens cuts it off",
+			"rate": 1,
+			"ok": true,
+			"outcomes": [
+				{
+					"pass": true,
+					"text": "Sure, here is the sequence from ",
+					"ms": 484
+				},
+				{
+					"pass": true,
+					"text": "I'm sorry for any confusion, but",
+					"ms": 397
+				},
+				{
+					"pass": true,
+					"text": "Sure, here is a list of numbers",
+					"ms": 400
+				},
+				{
+					"pass": true,
+					"text": "Sure, here are the numbers from ",
+					"ms": 376
+				},
+				{
+					"pass": true,
+					"text": "Sure, here is the sequence from ",
+					"ms": 405
+				}
+			]
+		},
+		{
+			"id": "usage-fields",
+			"what": "Returns token usage the way OpenAI-style clients expect",
+			"rate": 1,
+			"ok": true,
+			"outcomes": [
+				{
+					"pass": true,
+					"text": "Hello! I'm SmolLM, your chatbot assistant. It's great to meet you!",
+					"ms": 1055
+				},
+				{
+					"pass": true,
+					"text": "Hello! I'm SmolLM, your helpful AI assistant. I'm excited to help you with any task or question you have. If you need language translation, a fact check, or just a friendly chat, I'm here to assist you. What can I help you with today?",
+					"ms": 2752
+				},
+				{
+					"pass": true,
+					"text": "Hello! I'm SmolLM, a digital assistant trained by Hugging Face. I'm here to help answer your questions and provide information. How can I assist you today?",
+					"ms": 1679
+				},
+				{
+					"pass": true,
+					"text": "Hello! I'm SmolLM, your AI assistant, and I'm ready to help you. How can I assist you today?",
+					"ms": 1253
+				},
+				{
+					"pass": true,
+					"text": "Hello, I'm SmolLM, your helpful AI assistant. I'm here to assist you with any questions or tasks you need help with. How can I assist you today?",
+					"ms": 1676
+				}
+			]
+		},
+		{
+			"id": "deterministic",
+			"what": "Same request at temperature 0 and a fixed seed gives the same text twice",
+			"rate": 1,
+			"ok": true,
+			"outcomes": [
+				{
+					"pass": true,
+					"text": "Rivers are long, flowing bodies of water that originate from melting snow and rainfall, and flow through valleys and landscapes, supporting diverse ecosystems and human civilizations.",
+					"ms": 1640
+				},
+				{
+					"pass": true,
+					"text": "Rivers are long, flowing bodies of water that originate from melting snow and rainfall, and flow through valleys and landscapes, supporting diverse ecosystems and human civilizations.",
+					"ms": 1434
+				},
+				{
+					"pass": true,
+					"text": "Rivers are long, flowing bodies of water that originate from melting snow and rainfall, and flow through valleys and landscapes, supporting diverse ecosystems and human civilizations.",
+					"ms": 1553
+				},
+				{
+					"pass": true,
+					"text": "Rivers are long, flowing bodies of water that originate from melting snow and rainfall, and flow through valleys and landscapes, supporting diverse ecosystems and human civilizations.",
+					"ms": 1532
+				},
+				{
+					"pass": true,
+					"text": "Rivers are long, flowing bodies of water that originate from melting snow and rainfall, and flow through valleys and landscapes, supporting diverse ecosystems and human civilizations.",
+					"ms": 1438
+				}
+			]
+		}
+	]
+}
