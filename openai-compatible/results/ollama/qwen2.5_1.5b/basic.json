@@ -1,0 +1,52 @@
+{
+ "target": "ollama",
+ "model": "qwen2.5:1.5b",
+ "test": "basic",
+ "sent_at": "2026-11-30T09:13:09Z",
+ "request": {
+  "model": "qwen2.5:1.5b",
+  "max_tokens": 200,
+  "messages": [
+   {
+    "role": "system",
+    "content": "You are a terse assistant. Do not think out loud."
+   },
+   {
+    "role": "user",
+    "content": "Reply with exactly the word: pong"
+   }
+  ]
+ },
+ "response": {
+  "status": 200,
+  "headers": {
+   "Content-Type": "application/json"
+  },
+  "elapsed_s": 1.81,
+  "json": {
+   "id": "chatcmpl-545",
+   "object": "chat.completion",
+   "created": 1796029991,
+   "model": "qwen2.5:1.5b",
+   "system_fingerprint": "fp_ollama",
+   "choices": [
+    {
+     "index": 0,
+     "message": {
+      "role": "assistant",
+      "content": "pong"
+     },
+     "finish_reason": "stop"
+    }
+   ],
+   "usage": {
+    "prompt_tokens": 32,
+    "prompt_tokens_details": {
+     "cached_tokens": 0
+    },
+    "completion_tokens": 2,
+    "total_tokens": 34
+   }
+  }
+ }
+}

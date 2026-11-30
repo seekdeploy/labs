@@ -1,0 +1,129 @@
+{
+ "target": "openrouter",
+ "model": "baidu/ernie-5.5-flash-preview:free",
+ "test": "tools",
+ "sent_at": "2026-11-30T09:12:13Z",
+ "request": {
+  "model": "baidu/ernie-5.5-flash-preview:free",
+  "max_tokens": 400,
+  "tools": [
+   {
+    "type": "function",
+    "function": {
+     "name": "get_weather",
+     "description": "Get the current weather for a city.",
+     "parameters": {
+      "type": "object",
+      "properties": {
+       "city": {
+        "type": "string",
+        "description": "City name, e.g. Lagos"
+       },
+       "unit": {
+        "type": "string",
+        "enum": [
+         "celsius",
+         "fahrenheit"
+        ]
+       }
+      },
+      "required": [
+       "city",
+       "unit"
+      ],
+      "additionalProperties": false
+     }
+    }
+   }
+  ],
+  "tool_choice": {
+   "type": "function",
+   "function": {
+    "name": "get_weather"
+   }
+  },
+  "messages": [
+   {
+    "role": "system",
+    "content": "You are a terse assistant. Do not think out loud."
+   },
+   {
+    "role": "user",
+    "content": "What's the weather in Lagos, in celsius?"
+   }
+  ]
+ },
+ "response": {
+  "status": 200,
+  "headers": {
+   "Content-Type": "application/json",
+   "X-Generation-Id": "gen-1796029933-zjWzWYbJWr1b6Skt131O"
+  },
+  "elapsed_s": 2.47,
+  "json": {
+   "id": "gen-1796029933-zjWzWYbJWr1b6Skt131O",
+   "object": "chat.completion",
+   "created": 1796029933,
+   "model": "baidu/ernie-5.5-flash-preview:free",
+   "provider": "Baidu",
+   "system_fingerprint": null,
+   "service_tier": null,
+   "choices": [
+    {
+     "index": 0,
+     "logprobs": null,
+     "finish_reason": "tool_calls",
+     "native_finish_reason": "tool_calls",
+     "message": {
+      "role": "assistant",
+      "content": null,
+      "refusal": null,
+      "reasoning": "The user wants the weather in Lagos in Celsius. I'll call the get_weather tool.",
+      "tool_calls": [
+       {
+        "type": "function",
+        "index": 0,
+        "id": "call_8ba9822d172040f7a59ea82e",
+        "function": {
+         "name": "get_weather",
+         "arguments": "{\"city\": \"Lagos\", \"unit\": \"celsius\"}"
+        }
+       }
+      ],
+      "reasoning_details": [
+       {
+        "type": "reasoning.text",
+        "text": "The user wants the weather in Lagos in Celsius. I'll call the get_weather tool.",
+        "format": "unknown",
+        "index": 0
+       }
+      ]
+     }
+    }
+   ],
+   "usage": {
+    "prompt_tokens": 162,
+    "completion_tokens": 54,
+    "total_tokens": 216,
+    "cost": 0,
+    "is_byok": false,
+    "prompt_tokens_details": {
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "audio_tokens": 0,
+     "video_tokens": 0
+    },
+    "cost_details": {
+     "upstream_inference_cost": 0,
+     "upstream_inference_prompt_cost": 0,
+     "upstream_inference_completions_cost": 0
+    },
+    "completion_tokens_details": {
+     "reasoning_tokens": 20,
+     "image_tokens": 0,
+     "audio_tokens": 0
+    }
+   }
+  }
+ }
+}

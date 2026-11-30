@@ -1,0 +1,90 @@
+{
+ "target": "llamacpp",
+ "model": "qwen2.5-1.5b",
+ "test": "json_schema",
+ "sent_at": "2026-11-30T09:13:28Z",
+ "request": {
+  "model": "qwen2.5-1.5b",
+  "max_tokens": 300,
+  "response_format": {
+   "type": "json_schema",
+   "json_schema": {
+    "name": "city",
+    "strict": true,
+    "schema": {
+     "type": "object",
+     "properties": {
+      "city": {
+       "type": "string"
+      },
+      "country": {
+       "type": "string"
+      },
+      "population_millions": {
+       "type": "number"
+      }
+     },
+     "required": [
+      "city",
+      "country",
+      "population_millions"
+     ],
+     "additionalProperties": false
+    }
+   }
+  },
+  "messages": [
+   {
+    "role": "system",
+    "content": "You are a terse assistant. Do not think out loud."
+   },
+   {
+    "role": "user",
+    "content": "Describe Nairobi."
+   }
+  ]
+ },
+ "response": {
+  "status": 200,
+  "headers": {
+   "Content-Type": "application/json; charset=utf-8"
+  },
+  "elapsed_s": 1.93,
+  "json": {
+   "choices": [
+    {
+     "finish_reason": "stop",
+     "index": 0,
+     "message": {
+      "role": "assistant",
+      "content": "{\n  \"city\": \"Nairobi\",\n  \"country\": \"Kenya\",\n  \"population_millions\": 3.25\n}"
+     }
+    }
+   ],
+   "created": 1796030010,
+   "model": "qwen2.5-1.5b",
+   "system_fingerprint": "b1-aa631e0",
+   "object": "chat.completion",
+   "usage": {
+    "completion_tokens": 39,
+    "prompt_tokens": 28,
+    "total_tokens": 67,
+    "prompt_tokens_details": {
+     "cached_tokens": 20
+    }
+   },
+   "id": "chatcmpl-LSJ8EurMwLykL9msJD2bUsvNcickIkGC",
+   "timings": {
+    "cache_n": 20,
+    "prompt_n": 8,
+    "prompt_ms": 122.178,
+    "prompt_per_token_ms": 15.27225,
+    "prompt_per_second": 65.47823667108645,
+    "predicted_n": 39,
+    "predicted_ms": 1808.705,
+    "predicted_per_token_ms": 47.5975,
+    "predicted_per_second": 21.009506801827825
+   }
+  }
+ }
+}

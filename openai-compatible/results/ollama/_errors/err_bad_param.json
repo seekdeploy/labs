@@ -1,0 +1,49 @@
+{
+ "target": "ollama",
+ "model": "qwen2.5:1.5b",
+ "test": "err_bad_param",
+ "sent_at": "2026-11-30T09:13:17Z",
+ "request": {
+  "model": "qwen2.5:1.5b",
+  "max_tokens": 5,
+  "temperature": 7,
+  "messages": [
+   {
+    "role": "user",
+    "content": "hi"
+   }
+  ]
+ },
+ "response": {
+  "status": 200,
+  "headers": {
+   "Content-Type": "application/json"
+  },
+  "elapsed_s": 0.33,
+  "json": {
+   "id": "chatcmpl-898",
+   "object": "chat.completion",
+   "created": 1796029998,
+   "model": "qwen2.5:1.5b",
+   "system_fingerprint": "fp_ollama",
+   "choices": [
+    {
+     "index": 0,
+     "message": {
+      "role": "assistant",
+      "content": "Hello! It seems you"
+     },
+     "finish_reason": "length"
+    }
+   ],
+   "usage": {
+    "prompt_tokens": 30,
+    "prompt_tokens_details": {
+     "cached_tokens": 5
+    },
+    "completion_tokens": 5,
+    "total_tokens": 35
+   }
+  }
+ }
+}

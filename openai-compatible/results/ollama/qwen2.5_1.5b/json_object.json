@@ -1,0 +1,55 @@
+{
+ "target": "ollama",
+ "model": "qwen2.5:1.5b",
+ "test": "json_object",
+ "sent_at": "2026-11-30T09:13:14Z",
+ "request": {
+  "model": "qwen2.5:1.5b",
+  "max_tokens": 300,
+  "response_format": {
+   "type": "json_object"
+  },
+  "messages": [
+   {
+    "role": "system",
+    "content": "You are a terse assistant. Do not think out loud."
+   },
+   {
+    "role": "user",
+    "content": "Return a JSON object with keys city and country for the capital of Kenya."
+   }
+  ]
+ },
+ "response": {
+  "status": 200,
+  "headers": {
+   "Content-Type": "application/json"
+  },
+  "elapsed_s": 1.41,
+  "json": {
+   "id": "chatcmpl-508",
+   "object": "chat.completion",
+   "created": 1796029996,
+   "model": "qwen2.5:1.5b",
+   "system_fingerprint": "fp_ollama",
+   "choices": [
+    {
+     "index": 0,
+     "message": {
+      "role": "assistant",
+      "content": "{\n  \"city\": \"Nairobi\",\n  \"country\": \"Kenya\"\n}"
+     },
+     "finish_reason": "stop"
+    }
+   ],
+   "usage": {
+    "prompt_tokens": 40,
+    "prompt_tokens_details": {
+     "cached_tokens": 20
+    },
+    "completion_tokens": 19,
+    "total_tokens": 59
+   }
+  }
+ }
+}
