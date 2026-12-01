@@ -1,0 +1,9 @@
+2 spans
+
+== nvidia/nemotron-3.5-super-vl:free
+requests 2, errors 2 {'timeout': 2}
+finish reasons {'none': 2}
+streamed OK requests with no visible content: 0
+time to first chunk s: p50 0.579 p95 0.749 (n=2)
+tokens in 0, out 0, of which reasoning 0
+cost at the paid variant's published prices $0.000000; provider-reported cost $0

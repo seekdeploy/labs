@@ -1,0 +1,2 @@
+{"label": "total-deadline", "model": "nvidia/nemotron-3.5-super-vl:free", "error": "timeout", "duration_s": 1.816, "ttfc_s": 0.389, "ttf_content_s": null, "finish": null, "reasoning_tokens": null, "usage": null, "cost_usd": null, "priced_as": "nvidia/nemotron-3.5-super-vl"}
+{"label": "total-deadline", "model": "nvidia/nemotron-3.5-super-vl:free", "error": "timeout", "duration_s": 1.587, "ttfc_s": 0.768, "ttf_content_s": null, "finish": null, "reasoning_tokens": null, "usage": null, "cost_usd": null, "priced_as": "nvidia/nemotron-3.5-super-vl"}

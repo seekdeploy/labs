@@ -1,0 +1,1 @@
+{"label": "normal", "model": "nvidia/nemotron-3.5-super-vl:free", "error": null, "duration_s": 2.532, "ttfc_s": 0.376, "ttf_content_s": 2.129, "finish": "stop", "reasoning_tokens": 208, "usage": {"prompt_tokens": 26, "completion_tokens": 280}, "cost_usd": 0.0001355, "priced_as": "nvidia/nemotron-3.5-super-vl"}

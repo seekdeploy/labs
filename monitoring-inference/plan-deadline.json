@@ -1,0 +1,18 @@
+[
+ {
+  "label": "total-deadline",
+  "model": "nvidia/nemotron-3.5-super-vl:free",
+  "price_as": "nvidia/nemotron-3.5-super-vl",
+  "prompt": "Write a detailed 500-word explanation of distributed tracing.",
+  "max_tokens": 800,
+  "timeout": 1.5
+ },
+ {
+  "label": "total-deadline",
+  "model": "nvidia/nemotron-3.5-super-vl:free",
+  "price_as": "nvidia/nemotron-3.5-super-vl",
+  "prompt": "Write a detailed 500-word explanation of distributed tracing.",
+  "max_tokens": 800,
+  "timeout": 1.5
+ }
+]

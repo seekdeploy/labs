@@ -1,0 +1,32 @@
+24 spans
+
+== nvidia/nemotron-3.5-super-vl:free
+requests 19, errors 0 {}
+finish reasons {'stop': 14, 'length': 5}
+streamed OK requests with no visible content: 5
+duration s: p50 2.57 p95 11.94 max 12.709 (n=19)
+time to first chunk s: p50 0.391 p95 1.233 (n=17)
+time to first content s: p50 2.34 p95 7.35 (n=12)
+tokens in 524, out 6469, of which reasoning 5078
+reasoning share of output tokens 78.5%
+cost at the paid variant's published prices $0.003119; provider-reported cost $0
+cost per request: mean $0.000164, max $0.000380
+
+== nvidia/nemotron-3.5-lightning:free
+requests 3, errors 0 {}
+finish reasons {'stop': 3}
+streamed OK requests with no visible content: 0
+duration s: p50 9.191 p95 16.797 max 17.642 (n=3)
+time to first chunk s: p50 0.283 p95 0.427 (n=3)
+time to first content s: p50 8.407 p95 14.995 (n=3)
+tokens in 86, out 2211, of which reasoning 1849
+reasoning share of output tokens 83.6%
+cost at the paid variant's published prices $0.000448; provider-reported cost $0
+cost per request: mean $0.000149, max $0.000215
+
+== nvidia/this-model-does-not-exist:free
+requests 2, errors 2 {'400': 2}
+finish reasons {'none': 2}
+streamed OK requests with no visible content: 0
+tokens in 0, out 0, of which reasoning 0
+cost at the paid variant's published prices $0.000000; provider-reported cost $0

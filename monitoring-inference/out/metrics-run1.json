@@ -1,0 +1,491 @@
+[
+ {
+  "name": "gen_ai.client.inference.time_to_first_chunk",
+  "unit": "s",
+  "attributes": {
+   "gen_ai.operation.name": "chat",
+   "gen_ai.provider.name": "openrouter",
+   "gen_ai.request.model": "nvidia/nemotron-3.5-super-vl:free",
+   "server.address": "openrouter.ai",
+   "server.port": 443
+  },
+  "count": 17,
+  "sum": 10.558225198000002,
+  "bounds": [
+   0.01,
+   0.025,
+   0.05,
+   0.1,
+   0.25,
+   0.5,
+   1,
+   2.5,
+   5,
+   10,
+   30,
+   60
+  ],
+  "buckets": [
+   0,
+   0,
+   0,
+   0,
+   0,
+   12,
+   4,
+   0,
+   1,
+   0,
+   0,
+   0,
+   0
+  ],
+  "min": 0.35023003699998867,
+  "max": 3.689437021999993
+ },
+ {
+  "name": "gen_ai.client.inference.time_to_first_chunk",
+  "unit": "s",
+  "attributes": {
+   "gen_ai.operation.name": "chat",
+   "gen_ai.provider.name": "openrouter",
+   "gen_ai.request.model": "nvidia/nemotron-3.5-lightning:free",
+   "server.address": "openrouter.ai",
+   "server.port": 443
+  },
+  "count": 3,
+  "sum": 0.9749862439999788,
+  "bounds": [
+   0.01,
+   0.025,
+   0.05,
+   0.1,
+   0.25,
+   0.5,
+   1,
+   2.5,
+   5,
+   10,
+   30,
+   60
+  ],
+  "buckets": [
+   0,
+   0,
+   0,
+   0,
+   1,
+   2,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "min": 0.24856377499997961,
+  "max": 0.44340123099999573
+ },
+ {
+  "name": "gen_ai.client.inference.duration",
+  "unit": "s",
+  "attributes": {
+   "gen_ai.operation.name": "chat",
+   "gen_ai.provider.name": "openrouter",
+   "gen_ai.request.model": "nvidia/nemotron-3.5-super-vl:free",
+   "server.address": "openrouter.ai",
+   "server.port": 443
+  },
+  "count": 19,
+  "sum": 87.45098794599986,
+  "bounds": [
+   0.01,
+   0.025,
+   0.05,
+   0.1,
+   0.25,
+   0.5,
+   1,
+   2.5,
+   5,
+   10,
+   30,
+   60
+  ],
+  "buckets": [
+   0,
+   0,
+   0,
+   0,
+   0,
+   2,
+   1,
+   5,
+   3,
+   6,
+   2,
+   0,
+   0
+  ],
+  "min": 0.4289999749999538,
+  "max": 12.708985409999997
+ },
+ {
+  "name": "gen_ai.client.inference.duration",
+  "unit": "s",
+  "attributes": {
+   "gen_ai.operation.name": "chat",
+   "gen_ai.provider.name": "openrouter",
+   "gen_ai.request.model": "nvidia/nemotron-3.5-lightning:free",
+   "server.address": "openrouter.ai",
+   "server.port": 443
+  },
+  "count": 3,
+  "sum": 34.13082494600002,
+  "bounds": [
+   0.01,
+   0.025,
+   0.05,
+   0.1,
+   0.25,
+   0.5,
+   1,
+   2.5,
+   5,
+   10,
+   30,
+   60
+  ],
+  "buckets": [
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   2,
+   1,
+   0,
+   0
+  ],
+  "min": 7.298236355000029,
+  "max": 17.641553612999985
+ },
+ {
+  "name": "gen_ai.client.inference.duration",
+  "unit": "s",
+  "attributes": {
+   "gen_ai.operation.name": "chat",
+   "gen_ai.provider.name": "openrouter",
+   "gen_ai.request.model": "nvidia/this-model-does-not-exist:free",
+   "server.address": "openrouter.ai",
+   "server.port": 443,
+   "error.type": "400"
+  },
+  "count": 2,
+  "sum": 0.1685406440000179,
+  "bounds": [
+   0.01,
+   0.025,
+   0.05,
+   0.1,
+   0.25,
+   0.5,
+   1,
+   2.5,
+   5,
+   10,
+   30,
+   60
+  ],
+  "buckets": [
+   0,
+   0,
+   0,
+   2,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "min": 0.0835011720000125,
+  "max": 0.08503947200000539
+ },
+ {
+  "name": "gen_ai.client.inference.usage.input_tokens",
+  "unit": "{token}",
+  "attributes": {
+   "gen_ai.operation.name": "chat",
+   "gen_ai.provider.name": "openrouter",
+   "gen_ai.request.model": "nvidia/nemotron-3.5-super-vl:free",
+   "server.address": "openrouter.ai",
+   "server.port": 443,
+   "gen_ai.token.modality": "text"
+  },
+  "value": 524
+ },
+ {
+  "name": "gen_ai.client.inference.usage.input_tokens",
+  "unit": "{token}",
+  "attributes": {
+   "gen_ai.operation.name": "chat",
+   "gen_ai.provider.name": "openrouter",
+   "gen_ai.request.model": "nvidia/nemotron-3.5-lightning:free",
+   "server.address": "openrouter.ai",
+   "server.port": 443,
+   "gen_ai.token.modality": "text"
+  },
+  "value": 86
+ },
+ {
+  "name": "gen_ai.client.inference.usage.output_tokens",
+  "unit": "{token}",
+  "attributes": {
+   "gen_ai.operation.name": "chat",
+   "gen_ai.provider.name": "openrouter",
+   "gen_ai.request.model": "nvidia/nemotron-3.5-super-vl:free",
+   "server.address": "openrouter.ai",
+   "server.port": 443,
+   "gen_ai.token.modality": "text"
+  },
+  "value": 6469
+ },
+ {
+  "name": "gen_ai.client.inference.usage.output_tokens",
+  "unit": "{token}",
+  "attributes": {
+   "gen_ai.operation.name": "chat",
+   "gen_ai.provider.name": "openrouter",
+   "gen_ai.request.model": "nvidia/nemotron-3.5-lightning:free",
+   "server.address": "openrouter.ai",
+   "server.port": 443,
+   "gen_ai.token.modality": "text"
+  },
+  "value": 2211
+ },
+ {
+  "name": "gen_ai.client.inference.operation.input_tokens",
+  "unit": "{token}",
+  "attributes": {
+   "gen_ai.operation.name": "chat",
+   "gen_ai.provider.name": "openrouter",
+   "gen_ai.request.model": "nvidia/nemotron-3.5-super-vl:free",
+   "server.address": "openrouter.ai",
+   "server.port": 443
+  },
+  "count": 19,
+  "sum": 524,
+  "bounds": [
+   1,
+   4,
+   16,
+   64,
+   256,
+   1024,
+   4096,
+   16384,
+   65536,
+   262144,
+   1048576,
+   4194304,
+   16777216,
+   67108864
+  ],
+  "buckets": [
+   0,
+   0,
+   0,
+   19,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "min": 23,
+  "max": 30
+ },
+ {
+  "name": "gen_ai.client.inference.operation.input_tokens",
+  "unit": "{token}",
+  "attributes": {
+   "gen_ai.operation.name": "chat",
+   "gen_ai.provider.name": "openrouter",
+   "gen_ai.request.model": "nvidia/nemotron-3.5-lightning:free",
+   "server.address": "openrouter.ai",
+   "server.port": 443
+  },
+  "count": 3,
+  "sum": 86,
+  "bounds": [
+   1,
+   4,
+   16,
+   64,
+   256,
+   1024,
+   4096,
+   16384,
+   65536,
+   262144,
+   1048576,
+   4194304,
+   16777216,
+   67108864
+  ],
+  "buckets": [
+   0,
+   0,
+   0,
+   3,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "min": 26,
+  "max": 30
+ },
+ {
+  "name": "gen_ai.client.inference.operation.output_tokens",
+  "unit": "{token}",
+  "attributes": {
+   "gen_ai.operation.name": "chat",
+   "gen_ai.provider.name": "openrouter",
+   "gen_ai.request.model": "nvidia/nemotron-3.5-super-vl:free",
+   "server.address": "openrouter.ai",
+   "server.port": 443
+  },
+  "count": 19,
+  "sum": 6469,
+  "bounds": [
+   1,
+   4,
+   16,
+   64,
+   256,
+   1024,
+   4096,
+   16384,
+   65536,
+   262144,
+   1048576,
+   4194304,
+   16777216,
+   67108864
+  ],
+  "buckets": [
+   0,
+   0,
+   3,
+   0,
+   7,
+   9,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "min": 8,
+  "max": 800
+ },
+ {
+  "name": "gen_ai.client.inference.operation.output_tokens",
+  "unit": "{token}",
+  "attributes": {
+   "gen_ai.operation.name": "chat",
+   "gen_ai.provider.name": "openrouter",
+   "gen_ai.request.model": "nvidia/nemotron-3.5-lightning:free",
+   "server.address": "openrouter.ai",
+   "server.port": 443
+  },
+  "count": 3,
+  "sum": 2211,
+  "bounds": [
+   1,
+   4,
+   16,
+   64,
+   256,
+   1024,
+   4096,
+   16384,
+   65536,
+   262144,
+   1048576,
+   4194304,
+   16777216,
+   67108864
+  ],
+  "buckets": [
+   0,
+   0,
+   0,
+   0,
+   0,
+   2,
+   1,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "min": 494,
+  "max": 1064
+ },
+ {
+  "name": "app.inference.cost",
+  "unit": "USD",
+  "attributes": {
+   "gen_ai.operation.name": "chat",
+   "gen_ai.provider.name": "openrouter",
+   "gen_ai.request.model": "nvidia/nemotron-3.5-super-vl:free",
+   "server.address": "openrouter.ai",
+   "server.port": 443
+  },
+  "value": 0.003119029999999999
+ },
+ {
+  "name": "app.inference.cost",
+  "unit": "USD",
+  "attributes": {
+   "gen_ai.operation.name": "chat",
+   "gen_ai.provider.name": "openrouter",
+   "gen_ai.request.model": "nvidia/nemotron-3.5-lightning:free",
+   "server.address": "openrouter.ai",
+   "server.port": 443
+  },
+  "value": 0.00044822000000000004
+ }
+]
