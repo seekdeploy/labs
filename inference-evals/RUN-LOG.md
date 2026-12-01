@@ -222,13 +222,14 @@ The same suite on SmolLM2, three more times, unchanged. Across all five full run
 - **Expected:** every outcome has `pass: true|false`.
 - **Actual:** `KeyError: 'pass'` when reading `results-smol-r2.json`.
 - **Cause:** `return j && ...` returns `undefined` when `j` is undefined, and `JSON.stringify` omits undefined values.
-- **Fix:** `Boolean(j) && ...` (09). Scores were never affected.
+- **Fix:** `Boolean(j) && ...`. Scores were never affected.
 
 **Round 2 isn't "evals first".** It was added after round 1 on purpose, and this log, the file comment and the article all say so.
+
+## Redactions
+
+2026-12-01: in `results/results-smol-repeat2.json`, one SmolLM2 reply contained an email address the model invented at a real public mail domain. It is replaced with `<redacted>`. That run's outcome was already `"pass": false`, and no score changed.
 
 ## Screenshots
 
 None. The terminal output above is the record.
-
-| File | Shows | State produced by |
-|---|---|---|
