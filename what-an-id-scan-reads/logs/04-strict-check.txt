@@ -1,0 +1,33 @@
+original               lines 44/44  PassportEye checks pass=yes wrong fields=none
+                       mrz library: valid
+scale 0.75             lines 45/44  PassportEye checks pass=yes wrong fields=names='WILLEKE KLISELOTTE'
+                       mrz library: rejected: LengthError (String was not recognized as a valid TD3. It should have 89 characters)
+scale 0.6              lines 41/40  PassportEye checks pass=no  wrong fields=country='NLO' surname='DE BRUIJIN' number='SPECI2Z02' nationality='SNL' date_of_birth='080031' sex='O' expiration_date='F34071'
+                       mrz library: rejected: LengthError (String was not recognized as a valid TD3. It should have 89 characters)
+scale 0.5              no MRZ found
+scale 0.4              no MRZ found
+blur 1px               lines 41/43  PassportEye checks pass=no  wrong fields=surname='DE BRUIIN' names='WILLEKE KLISELOTTE' nationality='NLO'
+                       mrz library: rejected: LengthError (String was not recognized as a valid TD3. It should have 89 characters)
+blur 1.5px             lines 43/29  PassportEye checks pass=no  wrong fields=country='RLD' surname='DE BHULNCCUTLLERECLISELOTTECKRKRCRRERE' names='' number='SPECTZOLE' nationality='MLB' date_of_birth='R005T0' expiration_date='5A0T1T'
+                       mrz library: rejected: LengthError (String was not recognized as a valid TD3. It should have 89 characters)
+blur 2px               lines 30/27  PassportEye checks pass=no  wrong fields=country='R9O' surname='B OOUIOHKOTLOENKLEELOTTEE' names='' number='WPEL12OTA' nationality='ROO' date_of_birth='RETN00' sex='B' expiration_date='00TTTR'
+                       mrz library: rejected: LengthError (String was not recognized as a valid TD3. It should have 89 characters)
+blur 3px               no MRZ found
+rotate 3 deg           lines 44/44  PassportEye checks pass=yes wrong fields=none
+                       mrz library: valid
+rotate 7 deg           lines 44/44  PassportEye checks pass=yes wrong fields=none
+                       mrz library: valid
+rotate 15 deg          lines 44/44  PassportEye checks pass=yes wrong fields=none
+                       mrz library: valid
+rotate 30 deg          lines 44/44  PassportEye checks pass=yes wrong fields=none
+                       mrz library: valid
+jpeg q30               lines 37/36  PassportEye checks pass=no  wrong fields=names='WILLEKE LISELOTTECK'
+                       mrz library: rejected: LengthError (String was not recognized as a valid TD3. It should have 89 characters)
+jpeg q15               lines 38/33  PassportEye checks pass=no  wrong fields=surname='DE BRUIIN' names='WILLEKE LISELOTTE CK'
+                       mrz library: rejected: LengthError (String was not recognized as a valid TD3. It should have 89 characters)
+jpeg q8                lines 35/32  PassportEye checks pass=no  wrong fields=surname='DEBAUTINC UTLLEKECLISELOTTE' names='' number='SPECIZ024' nationality='NLO' sex='P' expiration_date='560717'
+                       mrz library: rejected: LengthError (String was not recognized as a valid TD3. It should have 89 characters)
+blur 1.5px + jpeg q20  lines 33/23  PassportEye checks pass=no  wrong fields=type='PO' country='RLP' surname='OEKOOUTPHECUTLOEEKISELOTTEKC' names='' number='WECIROLAO' nationality='OOD' date_of_birth='E00EA0' sex='I' expiration_date='TR<<<<'
+                       mrz library: rejected: LengthError (String was not recognized as a valid TD3. It should have 89 characters)
+scale 0.6 + blur 1px   lines 35/29  PassportEye checks pass=no  wrong fields=country='OLO' surname='OEKOOUTLUKKUILLOREKLISELOTTEKK' names='' number='SPECT2OZ4' nationality='GOO' date_of_birth='005100' sex='S' expiration_date='40T1T2'
+                       mrz library: rejected: LengthError (String was not recognized as a valid TD3. It should have 89 characters)

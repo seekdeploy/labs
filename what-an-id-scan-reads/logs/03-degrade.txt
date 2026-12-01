@@ -1,0 +1,36 @@
+original               found=yes score=100  checks_pass=yes failed=none
+                       wrong fields: none
+scale 0.75             found=yes score=98   checks_pass=yes failed=none
+                       wrong fields: names='WILLEKE KLISELOTTE'
+scale 0.6              found=yes score=3    checks_pass=no  failed=number date_of_birth expiration_date personal_number composite
+                       wrong fields: country='NLO' surname='DE BRUIJIN' number='SPECI2Z02' nationality='SNL' date_of_birth='080031' sex='O' expiration_date='F34071'
+scale 0.5              found=no  score=     checks_pass=    failed=-
+                       wrong fields: -
+scale 0.4              found=no  score=     checks_pass=    failed=-
+                       wrong fields: -
+blur 1px               found=yes score=59   checks_pass=no  failed=personal_number composite
+                       wrong fields: surname='DE BRUIIN' names='WILLEKE KLISELOTTE' nationality='NLO'
+blur 1.5px             found=yes score=22   checks_pass=no  failed=number date_of_birth expiration_date composite
+                       wrong fields: country='RLD' surname='DE BHULNCCUTLLERECLISELOTTECKRKRCRRERE' names='' number='SPECTZOLE' nationality='MLB' date_of_birth='R005T0' expiration_date='5A0T1T'
+blur 2px               found=yes score=2    checks_pass=no  failed=number date_of_birth expiration_date personal_number composite
+                       wrong fields: country='R9O' surname='B OOUIOHKOTLOENKLEELOTTEE' names='' number='WPEL12OTA' nationality='ROO' date_of_birth='RETN00' sex='B' expiration_date='00TTTR'
+blur 3px               found=no  score=     checks_pass=    failed=-
+                       wrong fields: -
+rotate 3 deg           found=yes score=100  checks_pass=yes failed=none
+                       wrong fields: none
+rotate 7 deg           found=yes score=100  checks_pass=yes failed=none
+                       wrong fields: none
+rotate 15 deg          found=yes score=100  checks_pass=yes failed=none
+                       wrong fields: none
+rotate 30 deg          found=yes score=100  checks_pass=yes failed=none
+                       wrong fields: none
+jpeg q30               found=yes score=95   checks_pass=no  failed=personal_number
+                       wrong fields: names='WILLEKE LISELOTTECK'
+jpeg q15               found=yes score=70   checks_pass=no  failed=personal_number composite
+                       wrong fields: surname='DE BRUIIN' names='WILLEKE LISELOTTE CK'
+jpeg q8                found=yes score=25   checks_pass=no  failed=number date_of_birth personal_number composite
+                       wrong fields: surname='DEBAUTINC UTLLEKECLISELOTTE' names='' number='SPECIZ024' nationality='NLO' sex='P' expiration_date='560717'
+blur 1.5px + jpeg q20  found=yes score=25   checks_pass=no  failed=date_of_birth expiration_date personal_number composite
+                       wrong fields: type='PO' country='RLP' surname='OEKOOUTPHECUTLOEEKISELOTTEKC' names='' number='WECIROLAO' nationality='OOD' date_of_birth='E00EA0' sex='I' expiration_date='TR<<<<'
+scale 0.6 + blur 1px   found=yes score=25   checks_pass=no  failed=date_of_birth expiration_date personal_number composite
+                       wrong fields: country='OLO' surname='OEKOOUTLUKKUILLOREKLISELOTTEKK' names='' number='SPECT2OZ4' nationality='GOO' date_of_birth='005100' sex='S' expiration_date='40T1T2'

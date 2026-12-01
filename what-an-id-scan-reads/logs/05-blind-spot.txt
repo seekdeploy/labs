@@ -1,0 +1,6 @@
+surname J->I (line 1, pos 13)            PASSES all checks
+issuing state D->O (line 1, pos 5)       caught: valid country code
+sex F->M (line 2, pos 21)                PASSES all checks
+date of birth 8->B (line 2, pos 14)      caught: final hash, birth date hash, birth date
+date of birth 1->7 (line 2, pos 18)      caught: final hash, birth date hash, birth date
+document number 0->O (line 2, pos 7)     caught: final hash, document number hash

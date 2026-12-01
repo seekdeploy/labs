@@ -1,0 +1,72 @@
+== 1. PassportEye (OCR with Tesseract)
+{
+ "mrz_type": "TD3",
+ "valid_score": 100,
+ "raw_text": "PPNLDDE<BRUIJN<<WILLEKE<LISELOTTE<<<<<<<<<<<\nSPECI20245NLD8003100F3407172<<<<<<<<<<<<<<<2",
+ "type": "PP",
+ "country": "NLD",
+ "number": "SPECI2024",
+ "date_of_birth": "800310",
+ "expiration_date": "340717",
+ "nationality": "NLD",
+ "sex": "F",
+ "names": "WILLEKE LISELOTTE",
+ "surname": "DE BRUIJN",
+ "personal_number": "<<<<<<<<<<<<<<",
+ "check_number": "5",
+ "check_date_of_birth": "0",
+ "check_expiration_date": "2",
+ "check_composite": "2",
+ "check_personal_number": "<",
+ "valid_number": true,
+ "valid_date_of_birth": true,
+ "valid_expiration_date": true,
+ "valid_composite": true,
+ "valid_personal_number": true,
+ "method": "rescaled(3)"
+}
+
+== 2. Field by field (TD3: two lines of 44 characters)
+line lengths: 44, 44
+   1-2  Document type                      PP
+   3-5  Issuing state                      NLD
+   6-44 Name (surname<<given names)        DE<BRUIJN<<WILLEKE<LISELOTTE<<<<<<<<<<<
+   1-9  Document number                    SPECI2024
+  10-10   check digit                      5
+  11-13 Nationality                        NLD
+  14-19 Date of birth (YYMMDD)             800310
+  20-20   check digit                      0
+  21-21 Sex                                F
+  22-27 Date of expiry (YYMMDD)            340717
+  28-28   check digit                      2
+  29-42 Optional data / personal number    <<<<<<<<<<<<<<
+  43-43   check digit                      <
+  44-44 Composite check digit              2
+
+== 3. Check digits by hand (weights 7, 3, 1)
+  'SPECI2024': S=28x7 + P=25x3 + E=14x1 + C=12x7 + I=18x3 + 2=2x1 + 0=0x7 + 2=2x3 + 4=4x1 = 435; 435 mod 10 = 5
+  '800310': 8=8x7 + 0=0x3 + 0=0x1 + 3=3x7 + 1=1x3 + 0=0x1 = 80; 80 mod 10 = 0
+  '340717': 3=3x7 + 4=4x3 + 0=0x1 + 7=7x7 + 1=1x3 + 7=7x1 = 92; 92 mod 10 = 2
+  'SPECI2024580031003407172<<<<<<<<<<<<<<<': S=28x7 + P=25x3 + E=14x1 + C=12x7 + I=18x3 + 2=2x1 + 0=0x7 + 2=2x3 + 4=4x1 + 5=5x7 + 8=8x3 + 0=0x1 + 0=0x7 + 3=3x3 + 1=1x1 + 0=0x7 + 0=0x3 + 3=3x1 + 4=4x7 + 0=0x3 + 7=7x1 + 1=1x7 + 7=7x3 + 2=2x1 + <=0x7 + <=0x3 + <=0x1 + <=0x7 + <=0x3 + <=0x1 + <=0x7 + <=0x3 + <=0x1 + <=0x7 + <=0x3 + <=0x1 + <=0x7 + <=0x3 + <=0x1 = 572; 572 mod 10 = 2
+  number           computed 5  printed 5  OK
+  date_of_birth    computed 0  printed 0  OK
+  expiration_date  computed 2  printed 2  OK
+  composite        computed 2  printed 2  OK
+  personal number field is all '<', so its check digit may be '<' (filler) or 0
+
+== 4. Independent check with the mrz library
+  valid: True
+  final hash                 ok
+  document number hash       ok
+  birth date hash            ok
+  expiry date hash           ok
+  optional data hash         ok
+  document type format       ok
+  valid country code         ok
+  valid nationality code     ok
+  birth date                 ok
+  expiry date                ok
+  valid genre format         ok
+  identifier                 ok
+  document number format     ok
+  fields: fields(surname='DE BRUIJN', name='WILLEKE LISELOTTE', country='NLD', nationality='NLD', birth_date='800310', expiry_date='340717', sex='F', document_type='PP', document_number='SPECI2024', optional_data='', birth_date_hash='0', expiry_date_hash='2', document_number_hash='5', optional_data_hash='<', final_hash='2')

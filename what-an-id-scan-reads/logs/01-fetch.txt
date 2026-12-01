@@ -1,0 +1,5 @@
+3d5d7e25136247e00ab1bdbf8487e5c82f9f554caf9d4cb393572c22e2fa46aa  work/rvig-features-2024.pdf
+page   num  type   width height color comp bpc  enc interp  object ID x-ppi y-ppi size ratio
+--------------------------------------------------------------------------------------------
+   3     0 image     466   640  icc     3   8  jpeg   no      9157  0   132   132  130K  15%
+image (466, 640) RGB
