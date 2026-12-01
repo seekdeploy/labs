@@ -1,0 +1,8 @@
+{
+  "name": "kyc-without-people",
+  "private": true,
+  "license": "MIT",
+  "type": "module",
+  "scripts": { "test": "node --test" },
+  "dependencies": { "stripe": "23.2.0" }
+}
