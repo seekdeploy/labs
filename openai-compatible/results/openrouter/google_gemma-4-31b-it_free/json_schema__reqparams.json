@@ -1,0 +1,73 @@
+{
+ "target": "openrouter",
+ "model": "google/gemma-4-31b-it:free",
+ "test": "json_schema__reqparams",
+ "sent_at": "2026-11-30T09:24:32Z",
+ "request": {
+  "model": "google/gemma-4-31b-it:free",
+  "max_tokens": 300,
+  "response_format": {
+   "type": "json_schema",
+   "json_schema": {
+    "name": "city",
+    "strict": true,
+    "schema": {
+     "type": "object",
+     "properties": {
+      "city": {
+       "type": "string"
+      },
+      "country": {
+       "type": "string"
+      },
+      "population_millions": {
+       "type": "number"
+      }
+     },
+     "required": [
+      "city",
+      "country",
+      "population_millions"
+     ],
+     "additionalProperties": false
+    }
+   }
+  },
+  "messages": [
+   {
+    "role": "system",
+    "content": "You are a terse assistant. Do not think out loud."
+   },
+   {
+    "role": "user",
+    "content": "Describe Nairobi."
+   }
+  ],
+  "provider": {
+   "require_parameters": true
+  }
+ },
+ "response": {
+  "status": 404,
+  "headers": {
+   "Content-Type": "application/json",
+   "X-Generation-Id": "gen-1796030672-ayAmOYKcWrLGFCCtH9c4"
+  },
+  "elapsed_s": 0.46,
+  "json": {
+   "error": {
+    "message": "No endpoints found that can handle the requested parameters. To learn more about provider routing, visit: https://openrouter.ai/docs/guides/routing/provider-selection",
+    "code": 404,
+    "metadata": {
+     "routing_funnel": [
+      {
+       "step": "Initial Endpoints",
+       "endpoint_count": 1
+      }
+     ],
+     "failed_routing_step": "Filter by Parameters"
+    }
+   }
+  }
+ }
+}

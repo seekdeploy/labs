@@ -1,0 +1,31 @@
+{
+ "target": "openrouter",
+ "model": "no-such-model-seekdeploy",
+ "test": "err_unknown_model",
+ "sent_at": "2026-11-30T09:13:39Z",
+ "request": {
+  "model": "no-such-model-seekdeploy",
+  "max_tokens": 5,
+  "messages": [
+   {
+    "role": "user",
+    "content": "hi"
+   }
+  ]
+ },
+ "response": {
+  "status": 400,
+  "headers": {
+   "Content-Type": "application/json",
+   "X-Generation-Id": "gen-1796030019-hz2ljq08e3aTLge9uUZp"
+  },
+  "elapsed_s": 0.5,
+  "json": {
+   "error": {
+    "message": "no-such-model-seekdeploy is not a valid model ID",
+    "code": 400
+   },
+   "user_id": "[removed]"
+  }
+ }
+}

@@ -1,0 +1,109 @@
+{
+ "target": "openrouter",
+ "model": "liquid/lfm-3-1.7b:free",
+ "test": "json_schema",
+ "sent_at": "2026-11-30T09:15:17Z",
+ "request": {
+  "model": "liquid/lfm-3-1.7b:free",
+  "max_tokens": 300,
+  "response_format": {
+   "type": "json_schema",
+   "json_schema": {
+    "name": "city",
+    "strict": true,
+    "schema": {
+     "type": "object",
+     "properties": {
+      "city": {
+       "type": "string"
+      },
+      "country": {
+       "type": "string"
+      },
+      "population_millions": {
+       "type": "number"
+      }
+     },
+     "required": [
+      "city",
+      "country",
+      "population_millions"
+     ],
+     "additionalProperties": false
+    }
+   }
+  },
+  "messages": [
+   {
+    "role": "system",
+    "content": "You are a terse assistant. Do not think out loud."
+   },
+   {
+    "role": "user",
+    "content": "Describe Nairobi."
+   }
+  ]
+ },
+ "response": {
+  "status": 200,
+  "headers": {
+   "Content-Type": "application/json",
+   "X-Generation-Id": "gen-1796030117-bPoctCmv0ONcCPkoWi4U"
+  },
+  "elapsed_s": 1.39,
+  "json": {
+   "id": "gen-1796030117-bPoctCmv0ONcCPkoWi4U",
+   "object": "chat.completion",
+   "created": 1796030117,
+   "model": "liquid/lfm-3-1.7b:free",
+   "provider": "Liquid",
+   "system_fingerprint": null,
+   "service_tier": null,
+   "choices": [
+    {
+     "index": 0,
+     "logprobs": null,
+     "finish_reason": "length",
+     "native_finish_reason": "length",
+     "message": {
+      "role": "assistant",
+      "content": null,
+      "refusal": null,
+      "reasoning": "We need to describe Nairobi. The user asks \"Describe Nairobi.\" This is a straightforward request for information about the city of Nairobi, Kenya. I should provide a concise but informative overview covering key aspects: location, geography, culture, economy, climate, etc. Since it's a terse assistant, keep it brief and structured. Possibly mention it's the capital of Kenya, located on the savanna near the Great Rift Valley, known for its hills, markets, wildlife, tech scene (Silicon Savannah), etc. Avoid unnecessary fluff.\n\nI'll structure: Location & Geography; Climate; Culture & Attractions; Economy & Tech; General Vibe. Keep paragraphs short. Use bullet points or sections? Probably plain text with clear headings. Let me draft:\n\nNairobi is the capital city of Kenya, situated in the eastern highlands along the Mpunga River valley, just south of Mount Kenya and the Rift Valley. It sits at an elevation of about 1,795 meters (5,890 ft) above sea level, giving it a milder climate than surrounding areas.\n\nClimate: Temperate to subtropical, warm year-round, dry season from June to October, rainy season Nov–Mar. Average temps 15-25°C.\n\nCulture: Diverse mix of Kenyan, Indian, Arab, and European influences. Famous for bustling markets like Karura Street, Westlands, and Nairobi Market. Known for",
+      "reasoning_details": [
+       {
+        "type": "reasoning.text",
+        "text": "We need to describe Nairobi. The user asks \"Describe Nairobi.\" This is a straightforward request for information about the city of Nairobi, Kenya. I should provide a concise but informative overview covering key aspects: location, geography, culture, economy, climate, etc. Since it's a terse assistant, keep it brief and structured. Possibly mention it's the capital of Kenya, located on the savanna near the Great Rift Valley, known for its hills, markets, wildlife, tech scene (Silicon Savannah), etc. Avoid unnecessary fluff.\n\nI'll structure: Location & Geography; Climate; Culture & Attractions; Economy & Tech; General Vibe. Keep paragraphs short. Use bullet points or sections? Probably plain text with clear headings. Let me draft:\n\nNairobi is the capital city of Kenya, situated in the eastern highlands along the Mpunga River valley, just south of Mount Kenya and the Rift Valley. It sits at an elevation of about 1,795 meters (5,890 ft) above sea level, giving it a milder climate than surrounding areas.\n\nClimate: Temperate to subtropical, warm year-round, dry season from June to October, rainy season Nov–Mar. Average temps 15-25°C.\n\nCulture: Diverse mix of Kenyan, Indian, Arab, and European influences. Famous for bustling markets like Karura Street, Westlands, and Nairobi Market. Known for",
+        "format": "unknown",
+        "index": 0
+       }
+      ]
+     }
+    }
+   ],
+   "usage": {
+    "prompt_tokens": 32,
+    "completion_tokens": 300,
+    "total_tokens": 332,
+    "cost": 0,
+    "is_byok": false,
+    "prompt_tokens_details": {
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "audio_tokens": 0,
+     "video_tokens": 0
+    },
+    "cost_details": {
+     "upstream_inference_cost": 0,
+     "upstream_inference_prompt_cost": 0,
+     "upstream_inference_completions_cost": 0
+    },
+    "completion_tokens_details": {
+     "reasoning_tokens": 300,
+     "image_tokens": 0,
+     "audio_tokens": 0
+    }
+   }
+  }
+ }
+}

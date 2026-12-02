@@ -1,0 +1,31 @@
+{
+ "target": "ollama",
+ "model": "no-such-model-seekdeploy",
+ "test": "err_unknown_model",
+ "sent_at": "2026-11-30T09:13:17Z",
+ "request": {
+  "model": "no-such-model-seekdeploy",
+  "max_tokens": 5,
+  "messages": [
+   {
+    "role": "user",
+    "content": "hi"
+   }
+  ]
+ },
+ "response": {
+  "status": 404,
+  "headers": {
+   "Content-Type": "application/json"
+  },
+  "elapsed_s": 0.01,
+  "json": {
+   "error": {
+    "message": "model 'no-such-model-seekdeploy' not found",
+    "type": "not_found_error",
+    "param": null,
+    "code": null
+   }
+  }
+ }
+}

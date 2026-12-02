@@ -1,0 +1,34 @@
+{
+ "target": "openrouter",
+ "model": "nvidia/nemotron-3.5-super-vl:free",
+ "test": "err_bad_param",
+ "sent_at": "2026-11-30T09:13:44Z",
+ "request": {
+  "model": "nvidia/nemotron-3.5-super-vl:free",
+  "max_tokens": 5,
+  "temperature": 7,
+  "messages": [
+   {
+    "role": "user",
+    "content": "hi"
+   }
+  ]
+ },
+ "response": {
+  "status": 400,
+  "headers": {
+   "Content-Type": "application/json",
+   "X-Generation-Id": "gen-1796030024-iXmVuJwhj27TZg0LX83I"
+  },
+  "elapsed_s": 0.04,
+  "json": {
+   "error": {
+    "message": "Expected temperature to be at most 2, received 7",
+    "code": 400,
+    "metadata": {
+     "provider_name": null
+    }
+   }
+  }
+ }
+}

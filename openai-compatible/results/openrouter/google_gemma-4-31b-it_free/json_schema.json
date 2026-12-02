@@ -1,0 +1,101 @@
+{
+ "target": "openrouter",
+ "model": "google/gemma-4-31b-it:free",
+ "test": "json_schema",
+ "sent_at": "2026-11-30T09:11:14Z",
+ "request": {
+  "model": "google/gemma-4-31b-it:free",
+  "max_tokens": 300,
+  "response_format": {
+   "type": "json_schema",
+   "json_schema": {
+    "name": "city",
+    "strict": true,
+    "schema": {
+     "type": "object",
+     "properties": {
+      "city": {
+       "type": "string"
+      },
+      "country": {
+       "type": "string"
+      },
+      "population_millions": {
+       "type": "number"
+      }
+     },
+     "required": [
+      "city",
+      "country",
+      "population_millions"
+     ],
+     "additionalProperties": false
+    }
+   }
+  },
+  "messages": [
+   {
+    "role": "system",
+    "content": "You are a terse assistant. Do not think out loud."
+   },
+   {
+    "role": "user",
+    "content": "Describe Nairobi."
+   }
+  ]
+ },
+ "response": {
+  "status": 200,
+  "headers": {
+   "Content-Type": "application/json",
+   "X-Generation-Id": "gen-1796029874-zJuB5YHGiWPPIPN5QK7q"
+  },
+  "elapsed_s": 2.8,
+  "json": {
+   "id": "gen-1796029874-zJuB5YHGiWPPIPN5QK7q",
+   "object": "chat.completion",
+   "created": 1796029874,
+   "model": "google/gemma-4-31b-it:free",
+   "provider": "Google AI Studio",
+   "system_fingerprint": null,
+   "service_tier": "default",
+   "choices": [
+    {
+     "index": 0,
+     "logprobs": null,
+     "finish_reason": "stop",
+     "native_finish_reason": "STOP",
+     "message": {
+      "role": "assistant",
+      "content": "Nairobi is the capital and largest city of Kenya. Known as the \"Green City in the Sun,\" it is a major global hub for business, diplomacy, and culture in East Africa. It is uniquely characterized by the Nairobi National Park, the only protected wildlife area within a metropolitan area. The city blends a bustling urban skyline and modern infrastructure with vibrant markets and diverse ethnic influences.",
+      "refusal": null,
+      "reasoning": null
+     }
+    }
+   ],
+   "usage": {
+    "prompt_tokens": 17,
+    "completion_tokens": 76,
+    "total_tokens": 93,
+    "cost": 0,
+    "is_byok": false,
+    "prompt_tokens_details": {
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "audio_tokens": 0,
+     "video_tokens": 0
+    },
+    "cost_details": {
+     "upstream_inference_cost": 0,
+     "upstream_inference_prompt_cost": 0,
+     "upstream_inference_completions_cost": 0
+    },
+    "completion_tokens_details": {
+     "reasoning_tokens": 0,
+     "image_tokens": 0,
+     "audio_tokens": 0
+    }
+   }
+  }
+ }
+}
