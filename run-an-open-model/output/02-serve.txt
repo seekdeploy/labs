@@ -1,0 +1,63 @@
+2026-12-01T14:44:25Z
+1.5B: server ready after 3.9 s
+memory after load: 1.215GiB / 15.71GiB
+run 1: parallel=1 wall=14.1s total_tokens=200 aggregate_tps=14.19 ttft_median=0.48s per_request_tps_median=14.62
+run 2: parallel=1 wall=12.2s total_tokens=200 aggregate_tps=16.39 ttft_median=0.11s per_request_tps_median=16.45
+run 3: parallel=1 wall=14.6s total_tokens=200 aggregate_tps=13.68 ttft_median=0.07s per_request_tps_median=13.68
+--- sample output (last request):
+1. **Verify the Backup File**: Ensure that the pg_dump backup file is accessible and not corrupted. You can do this by opening the backup file in a text editor or using a tool like `pg_restore`.
+
+2. **Check the Backup File Size**: Confirm that the backup file is exactly 40 GB, as it should be. Any discrepancies could indicate corruption or incomplete backup.
+
+3. **Restore the Backup**: Use `pg_restore` to restore the backup to a test database. If the restore is successful, the database should be identical to the original.
+
+4. **Test Data Integrity**: If the restore is successful, test the integrity of the data by comparing it with the original database. This can be done by running queries or
+run 1: parallel=4 wall=21.7s total_tokens=800 aggregate_tps=36.80 ttft_median=0.82s per_request_tps_median=9.54
+run 2: parallel=4 wall=20.6s total_tokens=800 aggregate_tps=38.78 ttft_median=0.13s per_request_tps_median=9.71
+--- sample output (last request):
+1. **Verify the Backup File**: Ensure that the pg_dump backup file is accessible and not corrupted. You can do this by opening the backup file in a text editor or using a tool like `pg_restore`.
+
+2. **Check the Backup File Size**: Confirm that the backup file is exactly 40 GB, as it should be. Any discrepancies could indicate corruption or incomplete backup.
+
+3. **Restore the Backup**: Use `pg_restore` to restore the backup to a test database. If the restore is successful, the database should be identical to the original.
+
+4. **Test Data Integrity**: If the restore is successful, test the integrity of the data by comparing it with the original database. This can be done by running queries or
+memory after tests: 1.26GiB / 15.71GiB
+7B: server ready after 6.3 s
+memory after load: 4.667GiB / 15.71GiB
+run 1: parallel=1 wall=57.2s total_tokens=200 aggregate_tps=3.49 ttft_median=1.58s per_request_tps_median=3.58
+run 2: parallel=1 wall=47.8s total_tokens=200 aggregate_tps=4.19 ttft_median=0.22s per_request_tps_median=4.19
+run 3: parallel=1 wall=50.1s total_tokens=200 aggregate_tps=3.99 ttft_median=0.29s per_request_tps_median=3.99
+--- sample output (last request):
+Certainly! Here’s a short checklist to ensure that last night's `pg_dump` backup can be restored successfully:
+
+1. **Verify the Backup File**: Ensure that the backup file is not corrupted and is complete. You can use the `md5` command to check the integrity of the backup file:
+   ```bash
+   md5sum /path/to/backupfile.sql
+   ```
+
+2. **Test the Restore Process**: Perform a test restore to a temporary database to ensure that the backup can be successfully restored without errors. Use the following command:
+   ```bash
+   pg_restore --list /path/to/backupfile.sql
+   ```
+   If `pg_restore` is not available, use `psql` to restore the backup:
+   ```bash
+   psql -d template1 -f /path/to/backupfile.sq
+run 1: parallel=4 wall=80.7s total_tokens=800 aggregate_tps=9.92 ttft_median=3.81s per_request_tps_median=2.60
+run 2: parallel=4 wall=75.4s total_tokens=800 aggregate_tps=10.61 ttft_median=0.42s per_request_tps_median=2.66
+--- sample output (last request):
+Certainly! Here’s a short checklist to ensure that last night's `pg_dump` backup can be restored successfully:
+
+1. **Verify the Backup File**: Ensure that the backup file is not corrupted and is complete. You can use the `md5` command to check the integrity of the backup file:
+   ```bash
+   md5sum /path/to/backupfile.sql
+   ```
+
+2. **Test the Restore Process**: Perform a test restore to a temporary database to ensure that the backup can be successfully restored without errors. Use the following command:
+   ```bash
+   pg_restore --list /path/to/backupfile.sql
+   ```
+   If `pg_restore` is not available, use `psql` to restore the backup:
+   ```bash
+   psql -d template1 -f /path/to/backupfile.sq
+memory after tests: 4.722GiB / 15.71GiB
