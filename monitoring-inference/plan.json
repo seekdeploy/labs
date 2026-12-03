@@ -1,0 +1,170 @@
+[
+ {
+  "label": "normal",
+  "model": "nvidia/nemotron-3.5-super-vl:free",
+  "price_as": "nvidia/nemotron-3.5-super-vl",
+  "prompt": "In two sentences, what is an error budget?",
+  "max_tokens": 1500
+ },
+ {
+  "label": "normal",
+  "model": "nvidia/nemotron-3.5-super-vl:free",
+  "price_as": "nvidia/nemotron-3.5-super-vl",
+  "prompt": "List three causes of high p99 latency in a web API.",
+  "max_tokens": 1500
+ },
+ {
+  "label": "normal",
+  "model": "nvidia/nemotron-3.5-super-vl:free",
+  "price_as": "nvidia/nemotron-3.5-super-vl",
+  "prompt": "Explain what a span is in distributed tracing, in one paragraph.",
+  "max_tokens": 1500
+ },
+ {
+  "label": "normal",
+  "model": "nvidia/nemotron-3.5-super-vl:free",
+  "price_as": "nvidia/nemotron-3.5-super-vl",
+  "prompt": "Give one sentence on why alert fatigue matters.",
+  "max_tokens": 1500
+ },
+ {
+  "label": "normal",
+  "model": "nvidia/nemotron-3.5-super-vl:free",
+  "price_as": "nvidia/nemotron-3.5-super-vl",
+  "prompt": "What is the difference between a metric and a log? Two sentences.",
+  "max_tokens": 1500
+ },
+ {
+  "label": "normal",
+  "model": "nvidia/nemotron-3.5-super-vl:free",
+  "price_as": "nvidia/nemotron-3.5-super-vl",
+  "prompt": "Name two ways to reduce log volume costs.",
+  "max_tokens": 1500
+ },
+ {
+  "label": "normal",
+  "model": "nvidia/nemotron-3.5-super-vl:free",
+  "price_as": "nvidia/nemotron-3.5-super-vl",
+  "prompt": "In one sentence, what does a load balancer do?",
+  "max_tokens": 1500
+ },
+ {
+  "label": "normal",
+  "model": "nvidia/nemotron-3.5-super-vl:free",
+  "price_as": "nvidia/nemotron-3.5-super-vl",
+  "prompt": "What is a runbook? One sentence.",
+  "max_tokens": 1500
+ },
+ {
+  "label": "normal",
+  "model": "nvidia/nemotron-3.5-super-vl:free",
+  "price_as": "nvidia/nemotron-3.5-super-vl",
+  "prompt": "Summarise what SLO burn rate means in two sentences.",
+  "max_tokens": 1500
+ },
+ {
+  "label": "normal",
+  "model": "nvidia/nemotron-3.5-super-vl:free",
+  "price_as": "nvidia/nemotron-3.5-super-vl",
+  "prompt": "Give three questions to ask in a post-incident review.",
+  "max_tokens": 1500
+ },
+ {
+  "label": "normal",
+  "model": "nvidia/nemotron-3.5-super-vl:free",
+  "price_as": "nvidia/nemotron-3.5-super-vl",
+  "prompt": "What does p95 latency mean? One sentence.",
+  "max_tokens": 1500
+ },
+ {
+  "label": "normal",
+  "model": "nvidia/nemotron-3.5-super-vl:free",
+  "price_as": "nvidia/nemotron-3.5-super-vl",
+  "prompt": "Why sample traces? Two sentences.",
+  "max_tokens": 1500
+ },
+ {
+  "label": "normal-lightning",
+  "model": "nvidia/nemotron-3.5-lightning:free",
+  "price_as": "nvidia/nemotron-3.5-lightning",
+  "prompt": "In two sentences, what is an error budget?",
+  "max_tokens": 1500
+ },
+ {
+  "label": "normal-lightning",
+  "model": "nvidia/nemotron-3.5-lightning:free",
+  "price_as": "nvidia/nemotron-3.5-lightning",
+  "prompt": "List three causes of high p99 latency in a web API.",
+  "max_tokens": 1500
+ },
+ {
+  "label": "normal-lightning",
+  "model": "nvidia/nemotron-3.5-lightning:free",
+  "price_as": "nvidia/nemotron-3.5-lightning",
+  "prompt": "Explain what a span is in distributed tracing, in one paragraph.",
+  "max_tokens": 1500
+ },
+ {
+  "label": "truncated",
+  "model": "nvidia/nemotron-3.5-super-vl:free",
+  "price_as": "nvidia/nemotron-3.5-super-vl",
+  "prompt": "Write a 300-word essay on incident response.",
+  "max_tokens": 8
+ },
+ {
+  "label": "truncated",
+  "model": "nvidia/nemotron-3.5-super-vl:free",
+  "price_as": "nvidia/nemotron-3.5-super-vl",
+  "prompt": "Write a 300-word essay on incident response.",
+  "max_tokens": 8
+ },
+ {
+  "label": "truncated",
+  "model": "nvidia/nemotron-3.5-super-vl:free",
+  "price_as": "nvidia/nemotron-3.5-super-vl",
+  "prompt": "Write a 300-word essay on incident response.",
+  "max_tokens": 8
+ },
+ {
+  "label": "bad-model",
+  "model": "nvidia/this-model-does-not-exist:free",
+  "prompt": "hello"
+ },
+ {
+  "label": "bad-model",
+  "model": "nvidia/this-model-does-not-exist:free",
+  "prompt": "hello"
+ },
+ {
+  "label": "client-timeout",
+  "model": "nvidia/nemotron-3.5-super-vl:free",
+  "price_as": "nvidia/nemotron-3.5-super-vl",
+  "prompt": "Write a detailed 500-word explanation of distributed tracing.",
+  "max_tokens": 800,
+  "timeout": 1.5
+ },
+ {
+  "label": "client-timeout",
+  "model": "nvidia/nemotron-3.5-super-vl:free",
+  "price_as": "nvidia/nemotron-3.5-super-vl",
+  "prompt": "Write a detailed 500-word explanation of distributed tracing.",
+  "max_tokens": 800,
+  "timeout": 1.5
+ },
+ {
+  "label": "non-stream",
+  "model": "nvidia/nemotron-3.5-super-vl:free",
+  "price_as": "nvidia/nemotron-3.5-super-vl",
+  "prompt": "In two sentences, what is an error budget?",
+  "stream": false,
+  "max_tokens": 1500
+ },
+ {
+  "label": "non-stream",
+  "model": "nvidia/nemotron-3.5-super-vl:free",
+  "price_as": "nvidia/nemotron-3.5-super-vl",
+  "prompt": "List three causes of high p99 latency in a web API.",
+  "stream": false,
+  "max_tokens": 1500
+ }
+]

@@ -1,0 +1,9 @@
+[
+ {
+  "label": "normal",
+  "model": "nvidia/nemotron-3.5-super-vl:free",
+  "price_as": "nvidia/nemotron-3.5-super-vl",
+  "prompt": "In two sentences, what is an error budget?",
+  "max_tokens": 1500
+ }
+]
