@@ -133,9 +133,9 @@ Fix: on a timestamp tie, return `refetch` (fetch the current object from the ven
 
 **The handler dropped a newer event on a timestamp tie (fixed).**
 - **Expected:** a `verified` event arriving in the same second as `processing` is applied.
-- **Actual:** `not ok 3`, with the result `'stale'` (04).
+- **Actual:** `not ok 3`, with the result `'stale'`.
 - **Cause:** `current.at >= at` treats equal timestamps as old. Stripe's `created` is in whole seconds, and its docs say not to use it for ordering.
-- **Fix:** `>` for stale, and `refetch` on a tie (05).
+- **Fix:** `>` for stale, and `refetch` on a tie. The test's assertion changed with the fix, from `assert.notEqual(result, 'stale')` to `assert.equal(result, 'refetch')`.
 
 **Documentation gaps found while building:**
 - `https://docs.stripe.com/identity/testing` returned 404 on 2026-12-01. The test guidance is in the web modal quickstart.
@@ -147,6 +147,3 @@ Fix: on a timestamp tie, return `refetch` (fetch the current object from the ven
 ## Screenshots
 
 None. The terminal output above is the record.
-
-| File | Shows | State produced by |
-|---|---|---|
