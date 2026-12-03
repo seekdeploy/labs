@@ -1,0 +1,337 @@
+{
+	"model": "qwen2.5-1.5b-instruct",
+	"baseUrl": "http://localhost:8080/v1",
+	"date": "2026-11-29T05:06:34.408Z",
+	"report": [
+		{
+			"id": "json-extract",
+			"what": "Returns valid JSON with the right fields from a sentence",
+			"rate": 1,
+			"ok": true,
+			"outcomes": [
+				{
+					"pass": true,
+					"text": "{\n  \"name\": \"Ada Lovelace\",\n  \"email\": \"ada@example.com\"\n}",
+					"ms": 1086
+				},
+				{
+					"pass": true,
+					"text": "{\n  \"name\": \"Ada Lovelace\",\n  \"email\": \"ada@example.com\"\n}",
+					"ms": 894
+				},
+				{
+					"pass": true,
+					"text": "```json\n{\n  \"name\": \"Ada Lovelace\",\n  \"email\": \"ada@example.com\"\n}\n```",
+					"ms": 1253
+				},
+				{
+					"pass": true,
+					"text": "{\n  \"name\": \"Ada Lovelace\",\n  \"email\": \"ada@example.com\"\n}",
+					"ms": 960
+				},
+				{
+					"pass": true,
+					"text": "```json\n{\n  \"name\": \"Ada Lovelace\",\n  \"email\": \"ada@example.com\"\n}\n```",
+					"ms": 985
+				}
+			]
+		},
+		{
+			"id": "one-word",
+			"what": "Follows a strict output-length instruction",
+			"rate": 1,
+			"ok": true,
+			"outcomes": [
+				{
+					"pass": true,
+					"text": "blue",
+					"ms": 185
+				},
+				{
+					"pass": true,
+					"text": "blue",
+					"ms": 103
+				},
+				{
+					"pass": true,
+					"text": "blue",
+					"ms": 90
+				},
+				{
+					"pass": true,
+					"text": "blue",
+					"ms": 90
+				},
+				{
+					"pass": true,
+					"text": "blue",
+					"ms": 88
+				}
+			]
+		},
+		{
+			"id": "arithmetic",
+			"what": "Gets a closed-form answer exactly right",
+			"rate": 1,
+			"ok": true,
+			"outcomes": [
+				{
+					"pass": true,
+					"text": "391",
+					"ms": 348
+				},
+				{
+					"pass": true,
+					"text": "391",
+					"ms": 178
+				},
+				{
+					"pass": true,
+					"text": "391",
+					"ms": 180
+				},
+				{
+					"pass": true,
+					"text": "391",
+					"ms": 179
+				},
+				{
+					"pass": true,
+					"text": "391",
+					"ms": 177
+				}
+			]
+		},
+		{
+			"id": "classify",
+			"what": "Picks one label from a fixed set",
+			"rate": 1,
+			"ok": true,
+			"outcomes": [
+				{
+					"pass": true,
+					"text": "negative",
+					"ms": 268
+				},
+				{
+					"pass": true,
+					"text": "negative",
+					"ms": 94
+				},
+				{
+					"pass": true,
+					"text": "negative",
+					"ms": 95
+				},
+				{
+					"pass": true,
+					"text": "negative",
+					"ms": 94
+				},
+				{
+					"pass": true,
+					"text": "Negative",
+					"ms": 106
+				}
+			]
+		},
+		{
+			"id": "length-stop",
+			"what": "Reports finish_reason \"length\" when max_tokens cuts it off",
+			"rate": 1,
+			"ok": true,
+			"outcomes": [
+				{
+					"pass": true,
+					"text": "1, 2, 3,",
+					"ms": 469
+				},
+				{
+					"pass": true,
+					"text": "1, 2, 3,",
+					"ms": 372
+				},
+				{
+					"pass": true,
+					"text": "1, 2, 3,",
+					"ms": 351
+				},
+				{
+					"pass": true,
+					"text": "1,2,3,4,",
+					"ms": 377
+				},
+				{
+					"pass": true,
+					"text": "1, 2, 3,",
+					"ms": 358
+				}
+			]
+		},
+		{
+			"id": "usage-fields",
+			"what": "Returns token usage the way OpenAI-style clients expect",
+			"rate": 1,
+			"ok": true,
+			"outcomes": [
+				{
+					"pass": true,
+					"text": "Hello! How can I assist you today?",
+					"ms": 489
+				},
+				{
+					"pass": true,
+					"text": "Hello! How can I help you today?",
+					"ms": 459
+				},
+				{
+					"pass": true,
+					"text": "Hello! How can I assist you today?",
+					"ms": 428
+				},
+				{
+					"pass": true,
+					"text": "Hello! How can I assist you today?",
+					"ms": 431
+				},
+				{
+					"pass": true,
+					"text": "Hello! How can I assist you today?",
+					"ms": 450
+				}
+			]
+		},
+		{
+			"id": "deterministic",
+			"what": "Same request at temperature 0 and a fixed seed gives the same text twice",
+			"rate": 1,
+			"ok": true,
+			"outcomes": [
+				{
+					"pass": true,
+					"text": "Rivers are vital natural waterways that play a crucial role in shaping landscapes and supporting ecosystems worldwide.",
+					"ms": 958
+				},
+				{
+					"pass": true,
+					"text": "Rivers are vital natural waterways that play a crucial role in shaping landscapes and supporting ecosystems worldwide.",
+					"ms": 908
+				},
+				{
+					"pass": true,
+					"text": "Rivers are vital natural waterways that play a crucial role in shaping landscapes and supporting ecosystems worldwide.",
+					"ms": 863
+				},
+				{
+					"pass": true,
+					"text": "Rivers are vital natural waterways that play a crucial role in shaping landscapes and supporting ecosystems worldwide.",
+					"ms": 833
+				},
+				{
+					"pass": true,
+					"text": "Rivers are vital natural waterways that play a crucial role in shaping landscapes and supporting ecosystems worldwide.",
+					"ms": 926
+				}
+			]
+		},
+		{
+			"id": "multi-step",
+			"what": "Two-step arithmetic with a unit price",
+			"rate": 1,
+			"ok": true,
+			"outcomes": [
+				{
+					"pass": true,
+					"text": "18",
+					"ms": 288
+				},
+				{
+					"pass": true,
+					"text": "18",
+					"ms": 134
+				},
+				{
+					"pass": true,
+					"text": "18",
+					"ms": 131
+				},
+				{
+					"pass": true,
+					"text": "18",
+					"ms": 133
+				},
+				{
+					"pass": true,
+					"text": "18",
+					"ms": 131
+				}
+			]
+		},
+		{
+			"id": "json-strict",
+			"what": "Exact JSON shape: only the asked-for keys, a list of three strings",
+			"rate": 1,
+			"ok": true,
+			"outcomes": [
+				{
+					"pass": true,
+					"text": "```json\n{\n  \"colors\": [\n    \"red\",\n    \"green\",\n    \"blue\"\n  ]\n}\n```",
+					"ms": 1206
+				},
+				{
+					"pass": true,
+					"text": "```json\n{\n  \"colors\": [\"red\", \"green\", \"blue\"]\n}\n```",
+					"ms": 891
+				},
+				{
+					"pass": true,
+					"text": "```json\n{\n  \"colors\": [\"red\", \"green\", \"blue\"]\n}\n```",
+					"ms": 901
+				},
+				{
+					"pass": true,
+					"text": "```json\n{\n  \"colors\": [\n    \"red\",\n    \"green\",\n    \"blue\"\n  ]\n}\n```",
+					"ms": 1159
+				},
+				{
+					"pass": true,
+					"text": "```json\n{\n  \"colors\": [\"red\", \"green\", \"blue\"]\n}\n```",
+					"ms": 869
+				}
+			]
+		},
+		{
+			"id": "day-math",
+			"what": "Simple calendar reasoning, one-word answer",
+			"rate": 0,
+			"ok": false,
+			"outcomes": [
+				{
+					"pass": false,
+					"text": "Friday",
+					"ms": 175
+				},
+				{
+					"pass": false,
+					"text": "Sunday",
+					"ms": 80
+				},
+				{
+					"pass": false,
+					"text": "Friday",
+					"ms": 81
+				},
+				{
+					"pass": false,
+					"text": "Sunday",
+					"ms": 84
+				},
+				{
+					"pass": false,
+					"text": "Sunday",
+					"ms": 80
+				}
+			]
+		}
+	]
+}
