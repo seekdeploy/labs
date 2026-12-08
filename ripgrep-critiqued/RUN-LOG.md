@@ -102,6 +102,22 @@ C-locale git grep -E 8.2x; UTF-8 git grep -E 27.7x; grep -r 4.1x with the same
 ripgrep's default search was slower here than on the built tree (344 vs 288 ms);
 I didn't investigate why.
 
+### 23:25: ripgrep's file list against git's, on the kernel
+
+```text
+rg --files . | wc -l          95977
+git ls-files | wc -l          96080
+rg --files --hidden .         95977   (no change)
+rg -L --files .              104257
+```
+
+Of the 103 tracked files ripgrep left out, 102 are symlinks (ripgrep doesn't
+follow them without `-L`), and one is `Documentation/.renames.txt`, tracked but
+matched by the kernel's `.gitignore` line 13, `.*`. The top-level dotfiles do
+appear without `--hidden`: `.gitignore` re-includes them by name (`!.clang-format`
+and so on, lines 113 onwards). `-L` follows symlinked directories and lists
+files twice, hence the higher count.
+
 ## What broke
 
 1. **`rg` waited on stdin.** Expected: `rg -l PATTERN` in a directory searches
