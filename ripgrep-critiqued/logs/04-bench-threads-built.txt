@@ -1,0 +1,20 @@
+Benchmark 1: rg -uuu -tc (4 threads) (10 runs)
+                mean     ±       σ          min     …     max
+  Wall Time    273.0 ms  ±     7.7 ms     259.4 ms  …   284.6 ms
+  Memory         8.0 MiB ±     0.1 MiB      7.8 MiB …     8.2 MiB
+ 
+Benchmark 2: rg -uuu -tc -j1 (10 runs)
+                mean     ±       σ          min     …     max
+  Wall Time    710.6 ms  ±    53.9 ms     610.3 ms  …   778.4 ms          +160.3%  (2.6x slower)
+  Memory         4.4 MiB ±     0.0 MiB      4.3 MiB …     4.4 MiB          -44.7%  (1.8x less)
+ 
+Benchmark 3: rg -uuu -tc --sort path (10 runs)
+                mean     ±       σ          min     …     max
+  Wall Time    633.6 ms  ±    32.2 ms     601.5 ms  …   705.1 ms          +132.1%  (2.3x slower)
+  Memory         5.1 MiB ±     0.1 MiB      4.9 MiB …     5.2 MiB          -36.1%  (1.6x less)
+ 
+Benchmark 4: GNU grep --include (10 runs)
+                mean     ±       σ          min     …     max
+  Wall Time   1258.6 ms  ±    27.2 ms    1231.1 ms  …  1320.3 ms          +361.0%  (4.6x slower)
+  Memory         2.5 MiB ±     0.1 MiB      2.4 MiB …     2.7 MiB          -68.3%  (3.2x less)
+ 

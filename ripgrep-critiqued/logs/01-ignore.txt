@@ -1,0 +1,60 @@
+== inside a git repo
+$ rg -l DUMMY_TOKEN_123 .
+./src/app.js
+./src/untracked.txt
+  (exit 0)
+
+$ rg -l --hidden DUMMY_TOKEN_123 .
+./.github/workflows/ci.yml
+./src/app.js
+./src/untracked.txt
+  (exit 0)
+
+$ rg -l -uu DUMMY_TOKEN_123 .
+./.github/workflows/ci.yml
+./build/out.txt
+./local.env
+./src/app.js
+./src/untracked.txt
+./vendor.js
+  (exit 0)
+
+$ grep -rl DUMMY_TOKEN_123 .
+./.github/workflows/ci.yml
+./build/out.txt
+./local.env
+./src/app.js
+./src/untracked.txt
+./vendor.js
+  (exit 0)
+
+$ git grep -l DUMMY_TOKEN_123
+.github/workflows/ci.yml
+src/app.js
+vendor.js
+  (exit 0)
+
+$ git grep -l --untracked DUMMY_TOKEN_123
+.github/workflows/ci.yml
+src/app.js
+src/untracked.txt
+  (exit 0)
+
+$ rg -l DUMMY_TOKEN_123 vendor.js
+vendor.js
+  (exit 0)
+
+== same files, no .git directory
+$ rg -l DUMMY_TOKEN_123 .
+./build/out.txt
+./local.env
+./src/app.js
+./src/untracked.txt
+./vendor.js
+  (exit 0)
+
+$ rg -l --no-require-git DUMMY_TOKEN_123 .
+./src/app.js
+./src/untracked.txt
+  (exit 0)
+

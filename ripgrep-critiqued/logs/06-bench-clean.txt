@@ -1,0 +1,47 @@
+== line counts (clean)
+rg -n -w                           577
+git grep -P -n -w                  577
+LC_ALL=C git grep -E -n -w         577
+LC_ALL=C.UTF-8 git grep -E -n -w   577
+grep -E -r -n -w (everything)      577
+rg -uuu -tc -n -w                  481
+grep -E -r --include *.c *.h       481
+
+== benchmark 1: default behaviour (clean)
+Benchmark 1: rg (10 runs)
+                mean     ±       σ          min     …     max
+  Wall Time    344.2 ms  ±     7.0 ms     328.7 ms  …   355.6 ms
+  Memory         9.9 MiB ±     0.3 MiB      9.3 MiB …    10.2 MiB
+ 
+Benchmark 2: git grep -P (10 runs)
+                mean     ±       σ          min     …     max
+  Wall Time    921.1 ms  ±    24.9 ms     883.2 ms  …   954.9 ms          +167.6%  (2.7x slower)
+  Memory        86.4 MiB ±     2.7 MiB     84.0 MiB …    90.7 MiB         +770.6%  (8.7x more)
+ 
+Benchmark 3: git grep -E (C locale) (10 runs)
+                mean     ±       σ          min     …     max
+  Wall Time   2814.0 ms  ±   278.9 ms    2502.5 ms  …  3254.8 ms          +717.6%  (8.2x slower)
+  Memory        84.9 MiB ±     3.2 MiB     83.6 MiB …    94.1 MiB         +754.8%  (8.5x more)
+ 
+Benchmark 4: git grep -E (UTF-8 locale) (10 runs)
+                mean     ±       σ          min     …     max
+  Wall Time   9550.4 ms  ±  1629.7 ms    7944.7 ms  … 12422.8 ms         +2674.9%  (27.7x slower)
+  Memory        84.2 MiB ±     0.3 MiB     83.7 MiB …    84.8 MiB         +747.7%  (8.5x more)
+ 
+Benchmark 5: GNU grep -r (no filtering) (10 runs)
+                mean     ±       σ          min     …     max
+  Wall Time   1417.1 ms  ±    28.9 ms    1376.3 ms  …  1483.4 ms          +311.8%  (4.1x slower)
+  Memory         2.9 MiB ±     0.0 MiB      2.8 MiB …     2.9 MiB          -71.0%  (3.4x less)
+ 
+
+== benchmark 2: same files for every tool, only .c and .h (clean)
+Benchmark 1: rg -uuu -tc (10 runs)
+                mean     ±       σ          min     …     max
+  Wall Time    192.8 ms  ±    13.0 ms     176.1 ms  …   217.8 ms
+  Memory         8.1 MiB ±     0.2 MiB      7.8 MiB …     8.4 MiB
+ 
+Benchmark 2: GNU grep --include (10 runs)
+                mean     ±       σ          min     …     max
+  Wall Time   1094.3 ms  ±    19.3 ms    1067.5 ms  …  1133.1 ms          +467.6%  (5.7x slower)
+  Memory         2.6 MiB ±     0.1 MiB      2.4 MiB …     2.7 MiB          -68.4%  (3.2x less)
+ 
