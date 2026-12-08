@@ -53,7 +53,7 @@ pass, or that the known-good answer can fail, is broken before it starts.
 Aider added `.aider*` to `.gitignore`, which showed up as a changed file. I added `--no-gitignore` to the
 Aider command. That first run stays in `results.jsonl`, because every attempt is kept.
 
-### 2026-12-08 22:57 to 23:2x: the full runs
+### 2026-12-08 22:57 to 23:51: the full runs
 
 Four agent configurations ran, all Aider 0.86.2 with a different model:
 
@@ -78,13 +78,13 @@ Aider gave up after its retries. The model never answered once. A naive scorer r
 4 31B: 0%". I added an `INFRA` outcome to `summarize.py`: a run that hit rate limits or timed out
 **and** changed nothing is excluded from the pass rate. These ten runs say nothing about Gemma.
 
-### 2026-12-08 23:2x: account IDs in transcripts
+### 2026-12-08, before 23:21: account IDs in transcripts
 
 The same 429 bodies include OpenRouter's `user_id` for the account. I caught it before those runs were
-committed: `run.py` now strips it before writing a transcript, and the ten existing transcripts were
+committed (the commit at 23:21 is the first to include them): `run.py` now strips it before writing a transcript, and the ten existing transcripts were
 scrubbed. `grep` finds no account ID in the folder or in the branch history.
 
-### 2026-12-08 23:2x: the 3B model's silent no-op
+### 2026-12-08, about 23:22: the 3B model's silent no-op
 
 `qwen2.5-coder:3b` failed t4-currency-suffix on all three repeats. In each, the model returned
 `money.py` unchanged, and Aider still printed
@@ -101,6 +101,31 @@ The failure output also exposed something about the test. The first assertion,
 characters (`"50 EUR"[:2]`), so the code worked by accident. Only `"-3 USD"` failed. A task checked with
 a single example would have scored this no-op as a pass.
 
+### 2026-12-08 23:13 to 23:51: the 1.5B general model
+
+```text
+20261208T232347Z aider ollama_chat/qwen2.5:1.5b t2-fair-split r1: FAIL (2 failed, 3 passed in 0.01s) agent 600.1s, 0 diff lines, files []
+20261208T232507Z aider ollama_chat/qwen2.5:1.5b t3-bom r1: FAIL (1 failed, 4 passed in 0.02s) agent 80.1s, 57 diff lines, files ['path/to/ledger/__init__.py', ...
+```
+
+`qwen2.5:1.5b`, a general model rather than a coding model, passed 3 of 15. It failed in three different ways:
+- Three runs hit the 600-second timeout with nothing changed. The transcript ends at the prompt, so I can't tell whether the model was generating endlessly or stalled.
+- One run wrote new copies of the files under a made-up `path/to/ledger/` directory and left the real ones alone.
+- The rest made edits that didn't satisfy the tests, or none at all.
+
+Its passes also don't repeat: t2 passed once in three tries, and t5 passed twice. I first counted the timeouts as `INFRA`, then changed my mind. A rate limit is the provider's fault. A stuck agent is the agent's. Timeouts now count as `FAIL` and are reported in their own column.
+
+## Final results (summary.md)
+
+| Agent | Graded runs | Passed | Notes |
+|---|---:|---:|---|
+| null (does nothing) | 5 | 0 | harness check |
+| reference solutions | 5 | 5 | harness check |
+| Aider + nemotron-3.5-super-vl (free) | 10 | 10 | median 22.8 s |
+| Aider + qwen2.5-coder:3b (local) | 16 | 13 | t4 failed 3/3, silent no-op |
+| Aider + qwen2.5:1.5b (local) | 15 | 3 | 3 timeouts, 1 wrong path |
+| Aider + gemma-4-31b (free) | 0 | 0 | 10 runs, all rate-limited (INFRA) |
+
 ## What broke
 
 1. **Aider edits `.gitignore` by default.** The first real run counted `.gitignore` as a changed file.
@@ -109,5 +134,6 @@ a single example would have scored this no-op as a pass.
    pool. Fixed by classifying them as `INFRA` and excluding them from pass rates.
 3. **Account ID in error bodies.** Scrubbed from transcripts before they were committed. `run.py` now
    does it automatically.
-4. **One hidden-test example passed by accident.** The test still works because it has more than one
+4. **Timeouts were first counted as infrastructure.** I reclassified them as agent failures, and they're reported in their own column.
+5. **One hidden-test example passed by accident.** The test still works because it has more than one
    example, but it shows why a single example isn't enough.

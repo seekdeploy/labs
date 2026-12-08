@@ -1,0 +1,32 @@
+...FF                                                                    [100%]
+=================================== FAILURES ===================================
+_________________________________ test_adds_up _________________________________
+
+    def test_adds_up():
+        for total in (1000, 1001, 999, 7, 0, 100000):
+            for n in (1, 2, 3, 7):
+                people = [f"p{i}" for i in range(n)]
+>               assert sum(split_bill(total, people).values()) == total
+E               AssertionError: assert 999 == 1000
+E                +  where 999 = sum(dict_values([333, 333, 333]))
+E                +    where dict_values([333, 333, 333]) = <built-in method values of dict object at 0x7f8ce95c6680>()
+E                +      where <built-in method values of dict object at 0x7f8ce95c6680> = {'p0': 333, 'p1': 333, 'p2': 333}.values
+E                +        where {'p0': 333, 'p1': 333, 'p2': 333} = split_bill(1000, ['p0', 'p1', 'p2'])
+
+tests/test_hidden.py:6: AssertionError
+___________________________ test_leftover_goes_first ___________________________
+
+    def test_leftover_goes_first():
+>       assert split_bill(1000, ["a", "b", "c"]) == {"a": 334, "b": 333, "c": 333}
+E       AssertionError: assert {'a': 333, 'b': 333, 'c': 333} == {'a': 334, 'b': 333, 'c': 333}
+E         
+E         Omitting 2 identical items, use -vv to show
+E         Differing items:
+E         {'a': 333} != {'a': 334}
+E         Use -v to get more diff
+
+tests/test_hidden.py:8: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_hidden.py::test_adds_up - AssertionError: assert 999 == 1000
+FAILED tests/test_hidden.py::test_leftover_goes_first - AssertionError: asser...
+2 failed, 3 passed in 0.01s

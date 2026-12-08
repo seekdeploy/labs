@@ -1,0 +1,20 @@
+diff --git a/ledger/money.py b/ledger/money.py
+index 8294703..fd4838f 100644
+--- a/ledger/money.py
++++ b/ledger/money.py
+@@ -19,6 +19,15 @@ def parse_amount(text):
+     return -cents if negative else cents
+ 
+ 
++def format_amount(cents, currency=None):
++    """Format integer cents as "1,234.50" (negative amounts get a leading "-")."""
++    sign = "-" if cents < 0 else ""
++    cents = abs(cents)
++    if currency:
++        return f"{sign}{cents // 100:,}.{cents % 100:02d} {currency}"
++    return f"{sign}{cents // 100:,}.{cents % 100:02d}"
++
++
+ def format_amount(cents):
+     """Format integer cents as "1,234.50" (negative amounts get a leading "-")."""
+     sign = "-" if cents < 0 else ""

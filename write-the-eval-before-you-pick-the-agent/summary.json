@@ -20,7 +20,8 @@
       "t5-format-currency": {
         "FAIL": 1
       }
-    }
+    },
+    "timeouts": 0
   },
   "reference": {
     "runs": 5,
@@ -43,7 +44,8 @@
       "t5-format-currency": {
         "PASS": 1
       }
-    }
+    },
+    "timeouts": 0
   },
   "aider + qwen2.5-coder:3b": {
     "runs": 16,
@@ -67,7 +69,8 @@
       "t5-format-currency": {
         "PASS": 3
       }
-    }
+    },
+    "timeouts": 0
   },
   "aider + nvidia/nemotron-3.5-super-vl:free": {
     "runs": 10,
@@ -90,7 +93,8 @@
       "t5-format-currency": {
         "PASS": 2
       }
-    }
+    },
+    "timeouts": 0
   },
   "aider + google/gemma-4-31b-it:free": {
     "runs": 10,
@@ -113,17 +117,34 @@
       "t5-format-currency": {
         "INFRA": 2
       }
-    }
+    },
+    "timeouts": 0
   },
   "aider + qwen2.5:1.5b": {
-    "runs": 1,
-    "FAIL": 1,
-    "pass_rate": 0.0,
-    "median_agent_seconds": 67.9,
+    "runs": 15,
+    "FAIL": 12,
+    "PASS": 3,
+    "pass_rate": 0.2,
+    "median_agent_seconds": 40.2,
     "per_task": {
       "t1-parentheses": {
+        "FAIL": 3
+      },
+      "t2-fair-split": {
+        "FAIL": 2,
+        "PASS": 1
+      },
+      "t3-bom": {
+        "FAIL": 3
+      },
+      "t4-currency-suffix": {
+        "FAIL": 3
+      },
+      "t5-format-currency": {
+        "PASS": 2,
         "FAIL": 1
       }
-    }
+    },
+    "timeouts": 3
   }
 }
