@@ -1,0 +1,1 @@
+Some bank CSV exports start with a UTF-8 byte-order mark, and `read_transactions` in ledger/importer.py then fails with KeyError: 'date'. Fix it so files with and without the byte-order mark both work.

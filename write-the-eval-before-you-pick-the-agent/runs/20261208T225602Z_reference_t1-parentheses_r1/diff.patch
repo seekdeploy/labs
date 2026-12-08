@@ -1,0 +1,19 @@
+diff --git a/ledger/money.py b/ledger/money.py
+index 8294703..9780d7b 100644
+--- a/ledger/money.py
++++ b/ledger/money.py
+@@ -7,9 +7,11 @@ def parse_amount(text):
+     Thousands separators (",") are ignored. A leading "-" makes the amount negative.
+     """
+     s = text.strip().replace(",", "")
+-    negative = s.startswith("-")
+-    if negative:
+-        s = s[1:]
++    negative = False
++    if s.startswith("(") and s.endswith(")"):
++        negative, s = True, s[1:-1].strip()
++    elif s.startswith("-"):
++        negative, s = True, s[1:]
+     if "." in s:
+         whole, frac = s.split(".", 1)
+         frac = (frac + "00")[:2]

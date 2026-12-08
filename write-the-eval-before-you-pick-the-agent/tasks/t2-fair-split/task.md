@@ -1,0 +1,1 @@
+`split_bill` in ledger/split.py loses money: splitting 1000 cents between three people gives 333 each and one cent disappears. Make the shares always add up to the total. Give any leftover cents, one each, to the people at the start of the list.

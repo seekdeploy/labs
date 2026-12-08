@@ -1,0 +1,1 @@
+Our bank exports show refunds and other negative amounts in accounting style, wrapped in parentheses, for example "(12.50)". Make `parse_amount` in ledger/money.py treat an amount in parentheses as negative. Keep all existing behaviour.
