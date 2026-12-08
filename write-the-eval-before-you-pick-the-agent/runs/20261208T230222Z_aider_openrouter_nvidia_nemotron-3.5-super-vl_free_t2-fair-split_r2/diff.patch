@@ -1,0 +1,23 @@
+diff --git a/ledger/split.py b/ledger/split.py
+index 33bfab9..cffaad2 100644
+--- a/ledger/split.py
++++ b/ledger/split.py
+@@ -2,8 +2,15 @@
+ 
+ 
+ def split_bill(total_cents, people):
+-    """Split total_cents between `people` (a list of names). Returns {name: cents}."""
++    """Split total_cents between `people` (a list of names). Returns {name: cents}.
++
++    Shares always add up to total_cents. Any leftover cents are distributed one
++    each to the people at the start of the list.
++    """
+     if not people:
+         raise ValueError("need at least one person")
+-    share = total_cents // len(people)
+-    return {p: share for p in people}
++    base_share, remainder = divmod(total_cents, len(people))
++    return {
++        person: base_share + (1 if i < remainder else 0)
++        for i, person in enumerate(people)
++    }

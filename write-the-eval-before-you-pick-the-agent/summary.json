@@ -1,0 +1,129 @@
+{
+  "null": {
+    "runs": 5,
+    "FAIL": 5,
+    "pass_rate": 0.0,
+    "median_agent_seconds": 0.0,
+    "per_task": {
+      "t1-parentheses": {
+        "FAIL": 1
+      },
+      "t2-fair-split": {
+        "FAIL": 1
+      },
+      "t3-bom": {
+        "FAIL": 1
+      },
+      "t4-currency-suffix": {
+        "FAIL": 1
+      },
+      "t5-format-currency": {
+        "FAIL": 1
+      }
+    }
+  },
+  "reference": {
+    "runs": 5,
+    "PASS": 5,
+    "pass_rate": 1.0,
+    "median_agent_seconds": 0.0,
+    "per_task": {
+      "t1-parentheses": {
+        "PASS": 1
+      },
+      "t2-fair-split": {
+        "PASS": 1
+      },
+      "t3-bom": {
+        "PASS": 1
+      },
+      "t4-currency-suffix": {
+        "PASS": 1
+      },
+      "t5-format-currency": {
+        "PASS": 1
+      }
+    }
+  },
+  "aider + qwen2.5-coder:3b": {
+    "runs": 16,
+    "PASS": 13,
+    "FAIL": 3,
+    "pass_rate": 0.812,
+    "median_agent_seconds": 62.5,
+    "per_task": {
+      "t1-parentheses": {
+        "PASS": 4
+      },
+      "t2-fair-split": {
+        "PASS": 3
+      },
+      "t3-bom": {
+        "PASS": 3
+      },
+      "t4-currency-suffix": {
+        "FAIL": 3
+      },
+      "t5-format-currency": {
+        "PASS": 3
+      }
+    }
+  },
+  "aider + nvidia/nemotron-3.5-super-vl:free": {
+    "runs": 10,
+    "PASS": 10,
+    "pass_rate": 1.0,
+    "median_agent_seconds": 22.8,
+    "per_task": {
+      "t1-parentheses": {
+        "PASS": 2
+      },
+      "t2-fair-split": {
+        "PASS": 2
+      },
+      "t3-bom": {
+        "PASS": 2
+      },
+      "t4-currency-suffix": {
+        "PASS": 2
+      },
+      "t5-format-currency": {
+        "PASS": 2
+      }
+    }
+  },
+  "aider + google/gemma-4-31b-it:free": {
+    "runs": 10,
+    "INFRA": 10,
+    "pass_rate": null,
+    "median_agent_seconds": null,
+    "per_task": {
+      "t1-parentheses": {
+        "INFRA": 2
+      },
+      "t2-fair-split": {
+        "INFRA": 2
+      },
+      "t3-bom": {
+        "INFRA": 2
+      },
+      "t4-currency-suffix": {
+        "INFRA": 2
+      },
+      "t5-format-currency": {
+        "INFRA": 2
+      }
+    }
+  },
+  "aider + qwen2.5:1.5b": {
+    "runs": 1,
+    "FAIL": 1,
+    "pass_rate": 0.0,
+    "median_agent_seconds": 67.9,
+    "per_task": {
+      "t1-parentheses": {
+        "FAIL": 1
+      }
+    }
+  }
+}

@@ -15,6 +15,7 @@ Every attempt is kept: one line appended to results.jsonl, plus runs/<id>/ with 
 pytest output and the agent's transcript. Nothing is overwritten.
 """
 import argparse
+import re
 import datetime as dt
 import json
 import os
@@ -89,10 +90,13 @@ def one_run(agent, model, task, repeat, timeout):
     out.mkdir(parents=True)
     (out / "diff.patch").write_text(diff)
     (out / "pytest.txt").write_text(pout)
+    # Provider error bodies can echo an account identifier; never store it.
+    transcript = re.sub(r'"user_id"\s*:\s*"[^"]*"', '"user_id":"[removed]"', transcript)
     (out / "transcript.md").write_text(transcript)
     rec = {"run_id": run_id, "finished_utc": stamp, "agent": agent, "model": model, "task": task,
            "repeat": repeat, "passed": pcode == 0, "pytest_summary": pout.strip().splitlines()[-1] if pout.strip() else "",
-           "agent_exit": code, "agent_seconds": agent_s, "files_changed": changed,
+           "agent_exit": code,
+           "rate_limited": "RateLimitError" in transcript or '"code":429' in transcript, "agent_seconds": agent_s, "files_changed": changed,
            "diff_lines": sum(1 for ln in diff.splitlines() if ln[:1] in "+-" and ln[:3] not in ("+++", "---"))}
     with open(HERE / "results.jsonl", "a") as f:
         f.write(json.dumps(rec) + "\n")
