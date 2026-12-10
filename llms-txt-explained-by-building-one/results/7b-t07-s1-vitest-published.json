@@ -1,0 +1,218 @@
+{
+ "label": "vitest-published",
+ "file": "inputs/vitest.dev-llms.txt",
+ "passed": 2,
+ "of": 30,
+ "results": [
+  {
+   "id": "flaky-rerun",
+   "picked": "guide/recipes/conditional-mocking.html",
+   "pass": false,
+   "text": "https://vitest.dev/guide/recipes/conditional-mocking.html",
+   "prompt_tokens": 3352
+  },
+  {
+   "id": "stop-early",
+   "picked": "guide/advanced/tests.html",
+   "pass": false,
+   "text": "https://vitest.dev/guide/advanced/tests.html#bail",
+   "prompt_tokens": 3341
+  },
+  {
+   "id": "random-order",
+   "picked": "guide/advanced/parallelism.html",
+   "pass": false,
+   "text": "https://vitest.dev/guide/advanced/parallelism.html",
+   "prompt_tokens": 3346
+  },
+  {
+   "id": "slow-default",
+   "picked": "config/testtimeout",
+   "pass": true,
+   "text": "https://vitest.dev/config/testtimeout",
+   "prompt_tokens": 3351
+  },
+  {
+   "id": "share-state",
+   "picked": "config/",
+   "pass": false,
+   "text": "https://vitest.dev/config/#isolate",
+   "prompt_tokens": 3348
+  },
+  {
+   "id": "inline-snap",
+   "picked": "api/mock",
+   "pass": false,
+   "text": "/api/mock.md",
+   "prompt_tokens": 3345
+  },
+  {
+   "id": "fake-clock",
+   "picked": "guide/learn/async.html",
+   "pass": false,
+   "text": "https://vitest.dev/guide/learn/async.html",
+   "prompt_tokens": 3339
+  },
+  {
+   "id": "hoist-var",
+   "picked": "guide/learning/mocking.html",
+   "pass": false,
+   "text": "https://vitest.dev/guide/learning/mocking.html",
+   "prompt_tokens": 3362
+  },
+  {
+   "id": "env-var",
+   "picked": "guide/learn/setup-teardown.html",
+   "pass": false,
+   "text": "https://vitest.dev/guide/learn/setup-teardown.html",
+   "prompt_tokens": 3344
+  },
+  {
+   "id": "type-tests",
+   "picked": "guide/testing-types",
+   "pass": true,
+   "text": "/guide/testing-types.md",
+   "prompt_tokens": 3345
+  },
+  {
+   "id": "tests-in-source",
+   "picked": "recipes/in-source",
+   "pass": false,
+   "text": "/recipes/in-source.md",
+   "prompt_tokens": 3345
+  },
+  {
+   "id": "coverage-provider",
+   "picked": "compare/istanbul-vs-v8",
+   "pass": false,
+   "text": "/compare/istanbul-vs-v8.html",
+   "prompt_tokens": 3342
+  },
+  {
+   "id": "coverage-gate",
+   "picked": "coveragereport",
+   "pass": false,
+   "text": "/coveragereport",
+   "prompt_tokens": 3344
+  },
+  {
+   "id": "silence-logs",
+   "picked": "guide/advanced/tests.html",
+   "pass": false,
+   "text": "https://vitest.dev/guide/advanced/tests.html#filtering-console-log-output",
+   "prompt_tokens": 3340
+  },
+  {
+   "id": "split-ci",
+   "picked": "",
+   "pass": false,
+   "text": "/ guide/parallelism.md",
+   "prompt_tokens": 3339
+  },
+  {
+   "id": "table-tests",
+   "picked": "guide/learn/writing-tests",
+   "pass": false,
+   "text": "/guide/learn/writing-tests.md",
+   "prompt_tokens": 3341
+  },
+  {
+   "id": "parallel-in-file",
+   "picked": "guide/parallelism.html",
+   "pass": false,
+   "text": "https://vitest.dev/guide/parallelism.html",
+   "prompt_tokens": 3341
+  },
+  {
+   "id": "skip-windows",
+   "picked": "guide/learn/setup-teardown",
+   "pass": false,
+   "text": "/guide/learn/setup-teardown.md",
+   "prompt_tokens": 3339
+  },
+  {
+   "id": "called-with",
+   "picked": "advanced/mocking",
+   "pass": false,
+   "text": "/advanced/mocking",
+   "prompt_tokens": 3341
+  },
+  {
+   "id": "eventually",
+   "picked": "guide/learn/async",
+   "pass": false,
+   "text": "/guide/learn/async.md",
+   "prompt_tokens": 3347
+  },
+  {
+   "id": "keep-going",
+   "picked": "guide/advanced/tests.html",
+   "pass": false,
+   "text": "https://vitest.dev/guide/advanced/tests.html#allowing-failure-in-tests",
+   "prompt_tokens": 3346
+  },
+  {
+   "id": "dom-env",
+   "picked": "guide/learn/setup-teardown",
+   "pass": false,
+   "text": "/guide/learn/setup-teardown.md",
+   "prompt_tokens": 3346
+  },
+  {
+   "id": "monorepo",
+   "picked": "recipe/monorepo",
+   "pass": false,
+   "text": "/recipe/monorepo",
+   "prompt_tokens": 3356
+  },
+  {
+   "id": "debugger",
+   "picked": "learn/debugging-tests",
+   "pass": false,
+   "text": "/learn/debugging-tests.md",
+   "prompt_tokens": 3342
+  },
+  {
+   "id": "from-jest",
+   "picked": "guide/migration/jest.html",
+   "pass": false,
+   "text": "https://vitest.dev/guide/migration/jest.html",
+   "prompt_tokens": 3340
+  },
+  {
+   "id": "mock-fetch",
+   "picked": "guide/learning/mocking/requests",
+   "pass": false,
+   "text": "/guide/learning/mocking/requests",
+   "prompt_tokens": 3339
+  },
+  {
+   "id": "mock-class",
+   "picked": "",
+   "pass": false,
+   "text": "/ guide/learning/mock-functions.md",
+   "prompt_tokens": 3343
+  },
+  {
+   "id": "fs-mock",
+   "picked": "guide/learn/mocking.html",
+   "pass": false,
+   "text": "https://vitest.dev/guide/learn/mocking.html",
+   "prompt_tokens": 3343
+  },
+  {
+   "id": "restore-each",
+   "picked": "advanced/mocking",
+   "pass": false,
+   "text": "/advanced/mocking",
+   "prompt_tokens": 3343
+  },
+  {
+   "id": "slow-report",
+   "picked": "config/",
+   "pass": false,
+   "text": "https://vitest.dev/config/#slowtestthreshold",
+   "prompt_tokens": 3345
+  }
+ ]
+}

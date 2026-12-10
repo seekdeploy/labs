@@ -1,0 +1,218 @@
+{
+ "label": "described",
+ "file": "out/llms-described.txt",
+ "passed": 6,
+ "of": 30,
+ "results": [
+  {
+   "id": "flaky-rerun",
+   "picked": "config/forcereruntriggers",
+   "pass": false,
+   "text": "config/forcereruntriggers.md",
+   "prompt_tokens": 6687
+  },
+  {
+   "id": "stop-early",
+   "picked": "config/bail",
+   "pass": true,
+   "text": "config/bail.md",
+   "prompt_tokens": 6676
+  },
+  {
+   "id": "random-order",
+   "picked": "docs/test-order/random-order/",
+   "pass": false,
+   "text": "https://vitest.dev/docs/test-order/random-order/",
+   "prompt_tokens": 6681
+  },
+  {
+   "id": "slow-default",
+   "picked": "config/timeout",
+   "pass": false,
+   "text": "config/timeout.md",
+   "prompt_tokens": 6686
+  },
+  {
+   "id": "share-state",
+   "picked": "config/isolate",
+   "pass": true,
+   "text": "config/isolate.md",
+   "prompt_tokens": 6683
+  },
+  {
+   "id": "inline-snap",
+   "picked": "guide/snapshot",
+   "pass": true,
+   "text": "guide/snapshot.md",
+   "prompt_tokens": 6680
+  },
+  {
+   "id": "fake-clock",
+   "picked": "guide/recipes/wait-for",
+   "pass": false,
+   "text": "guide/recipes/wait-for.md",
+   "prompt_tokens": 6674
+  },
+  {
+   "id": "hoist-var",
+   "picked": "docs/mocking/defining-values-for-mocks-in-top-level-files/",
+   "pass": false,
+   "text": "https://vitest.dev/docs/mocking/defining-values-for-mocks-in-top-level-files/",
+   "prompt_tokens": 6697
+  },
+  {
+   "id": "env-var",
+   "picked": "docs/config/globalsetup/",
+   "pass": false,
+   "text": "https://vitest.dev/docs/config/globalsetup/#inject-cjs-globals",
+   "prompt_tokens": 6679
+  },
+  {
+   "id": "type-tests",
+   "picked": "guide/testing-types/",
+   "pass": false,
+   "text": "https://vitest.dev/guide/testing-types/#testing-types-with-assertions",
+   "prompt_tokens": 6680
+  },
+  {
+   "id": "tests-in-source",
+   "picked": "guide/in-source-testing/",
+   "pass": false,
+   "text": "https://vitest.dev/guide/in-source-testing/",
+   "prompt_tokens": 6680
+  },
+  {
+   "id": "coverage-provider",
+   "picked": "the",
+   "pass": false,
+   "text": "The v8 and istanbul coverage providers are different in the following ways:\n\n- **v8**: This provider uses the V8 JavaScript engine's built-in coverage API. It is the default coverage provider in Vitest and is used for native code coverage. It provides a simple and efficient way to",
+   "prompt_tokens": 6677
+  },
+  {
+   "id": "coverage-gate",
+   "picked": "docs/coverage",
+   "pass": false,
+   "text": "https://vitest.dev/docs/coverage#benchmarking",
+   "prompt_tokens": 6679
+  },
+  {
+   "id": "silence-logs",
+   "picked": "docs/filtering/console-logs",
+   "pass": false,
+   "text": "https://vitest.dev/docs/filtering/console-logs",
+   "prompt_tokens": 6675
+  },
+  {
+   "id": "split-ci",
+   "picked": "docs/migration/migrating-from-jest",
+   "pass": false,
+   "text": "https://vitest.dev/docs/migration/migrating-from-jest#splitting-your-test-suite-across-multiple-ci-machines",
+   "prompt_tokens": 6674
+  },
+  {
+   "id": "table-tests",
+   "picked": "guide/recipes/parallel-sequential",
+   "pass": false,
+   "text": "guide/recipes/parallel-sequential.md",
+   "prompt_tokens": 6676
+  },
+  {
+   "id": "parallel-in-file",
+   "picked": "config/fileparallelism",
+   "pass": false,
+   "text": "config/fileparallelism.md",
+   "prompt_tokens": 6676
+  },
+  {
+   "id": "skip-windows",
+   "picked": "docs/config/allowonly",
+   "pass": false,
+   "text": "https://vitest.dev/docs/config/allowonly.md",
+   "prompt_tokens": 6674
+  },
+  {
+   "id": "called-with",
+   "picked": "you",
+   "pass": false,
+   "text": "You can check if a mocked function was called with specific arguments by using the `vi.verify` function. Here's an example:\n\n```javascript\nimport { vi } from 'vitest';\n\n// Mock a function\nvi.mock('./mockedFunction', () => ({\n  // Define the mock function\n",
+   "prompt_tokens": 6676
+  },
+  {
+   "id": "eventually",
+   "picked": "guide/recipes/wait-for",
+   "pass": false,
+   "text": "guide/recipes/wait-for.md",
+   "prompt_tokens": 6682
+  },
+  {
+   "id": "keep-going",
+   "picked": "guide/learn/expect",
+   "pass": false,
+   "text": "guide/learn/expect.md",
+   "prompt_tokens": 6681
+  },
+  {
+   "id": "dom-env",
+   "picked": "docs/faq/faq-101/faq-101-101-101-101-101-101-101-101-101-101-101",
+   "pass": false,
+   "text": "https://vitest.dev/docs/faq/faq-101/faq-101-101-101-101-101-101-101-101-101-101-101",
+   "prompt_tokens": 6681
+  },
+  {
+   "id": "monorepo",
+   "picked": "docs/config/alias/",
+   "pass": false,
+   "text": "https://vitest.dev/docs/config/alias/",
+   "prompt_tokens": 6691
+  },
+  {
+   "id": "debugger",
+   "picked": "docs/debugging/debugging-tests",
+   "pass": false,
+   "text": "https://vitest.dev/docs/debugging/debugging-tests",
+   "prompt_tokens": 6677
+  },
+  {
+   "id": "from-jest",
+   "picked": "when",
+   "pass": false,
+   "text": "When moving from Jest to Vitest, you'll need to make several adjustments to your test setup and configuration. Here are some key changes you should consider:\n\n1. **Test Runner**: Change your test runner from Jest to Vitest. This is the most fundamental change.\n\n2. **Configuration**: Update",
+   "prompt_tokens": 6675
+  },
+  {
+   "id": "mock-fetch",
+   "picked": "docs/mocking/requests/",
+   "pass": false,
+   "text": "https://vitest.dev/docs/mocking/requests/",
+   "prompt_tokens": 6674
+  },
+  {
+   "id": "mock-class",
+   "picked": "guide/mocking/classes",
+   "pass": true,
+   "text": "https://vitest.dev/guide/mocking/classes.md",
+   "prompt_tokens": 6678
+  },
+  {
+   "id": "fs-mock",
+   "picked": "guide/mocking/file-system",
+   "pass": true,
+   "text": "guide/mocking/file-system.md",
+   "prompt_tokens": 6678
+  },
+  {
+   "id": "restore-each",
+   "picked": "docs/mocking/reset-mocks-between-tests",
+   "pass": false,
+   "text": "https://vitest.dev/docs/mocking/reset-mocks-between-tests",
+   "prompt_tokens": 6678
+  },
+  {
+   "id": "slow-report",
+   "picked": "config/slowtestthreshold",
+   "pass": true,
+   "text": "config/slowtestthreshold.md",
+   "prompt_tokens": 6680
+  }
+ ]
+}

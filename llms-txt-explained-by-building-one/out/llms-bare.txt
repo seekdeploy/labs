@@ -1,0 +1,287 @@
+# Vitest
+
+> Vitest is a testing framework powered by Vite: Jest-compatible APIs, native ESM and TypeScript, and watch mode by default.
+
+Base URL: https://vitest.dev/
+
+## Mocking
+
+How to fake functions, modules, classes, timers, dates, globals, files and network requests.
+
+- [Mocking Classes](guide/mocking/classes.md)
+- [Mocking Dates](guide/mocking/dates.md)
+- [Mocking the File System](guide/mocking/file-system.md)
+- [Mocking Functions](guide/mocking/functions.md)
+- [Mocking Globals](guide/mocking/globals.md)
+- [Mocking Modules](guide/mocking/modules.md)
+- [Mocking Requests](guide/mocking/requests.md)
+- [Timers](guide/mocking/timers.md)
+
+## Tutorials
+
+Step-by-step lessons for people new to testing or to Vitest.
+
+- [Testing Asynchronous Code](guide/learn/async.md)
+- [Debugging Failing Tests](guide/learn/debugging-tests.md)
+- [Using Matchers](guide/learn/matchers.md)
+- [Mock Functions](guide/learn/mock-functions.md)
+- [Setup and Teardown](guide/learn/setup-teardown.md)
+- [Snapshot Testing](guide/learn/snapshots.md)
+- [Testing in Practice](guide/learn/testing-in-practice.md)
+- [Writing Tests with AI](guide/learn/writing-tests-with-ai.md)
+- [Writing Tests](guide/learn/writing-tests.md)
+
+## Recipes
+
+Short solutions to specific problems.
+
+- [Running Only Affected Tests](guide/recipes/affected-tests.md)
+- [Extending Browser Locators](guide/recipes/browser-locators.md)
+- [Cancellable Test Resources](guide/recipes/cancellable.md)
+- [Conditional Mocking with vi.when](guide/recipes/conditional-mocking.md)
+- [Custom Assertion Helpers](guide/recipes/custom-assertions.md)
+- [Database Transaction per Test](guide/recipes/db-transaction.md)
+- [Per-File Isolation Settings](guide/recipes/disable-isolation.md)
+- [Auto-Cleanup with `using`](guide/recipes/explicit-resources.md)
+- [Recipes](guide/recipes/index.md)
+- [Parallel and Sequential Test Files](guide/recipes/parallel-sequential.md)
+- [Schema-Driven Assertions](guide/recipes/schema-matching.md)
+- [Type Narrowing in Tests](guide/recipes/type-narrowing.md)
+- [Waiting for Async Conditions](guide/recipes/wait-for.md)
+- [Watching Non-Imported Files](guide/recipes/watch-templates.md)
+
+## Migration
+
+Moving to Vitest from Jest or Mocha, and between Vitest versions.
+
+- [Migration Guide](guide/migration/index.md)
+- [Migrating from Jest](guide/migration/jest.md)
+- [Migrating from Mocha + Chai + Sinon](guide/migration/mocha.md)
+
+## Browser Mode
+
+Running tests in a real browser.
+
+- [ARIA Snapshots](guide/browser/aria-snapshots.md)
+- [Component Testing](guide/browser/component-testing.md)
+- [Browser Mode](guide/browser/index.md)
+- [Multiple Setups](guide/browser/multiple-setups.md)
+- [Playwright Traces](guide/browser/playwright-traces.md)
+- [Trace View <Version>5.0.0</Version>](guide/browser/trace-view.md)
+- [Visual Regression Testing](guide/browser/visual-regression-testing.md)
+- [Why Browser Mode](guide/browser/why.md)
+
+## Advanced guides
+
+Custom pools, reporters and the Node API.
+
+- [Custom Benchmark Provider <Version type="experimental">5.0.0</Version> <Badge type="danger">advanced</Badge> {#custom-benchmark-provider}](guide/advanced/benchmark-provider.md)
+- [Advanced API](guide/advanced/index.md)
+- [Custom Pool <Badge type="danger">advanced</Badge> {#custom-pool}](guide/advanced/pool.md)
+- [Extending Reporters <Badge type="danger">advanced</Badge> {#extending-reporters}](guide/advanced/reporters.md)
+- [Running Tests <Badge type="danger">advanced</Badge> {#running-tests}](guide/advanced/tests.md)
+
+## Guide
+
+Concepts and how-to guides: coverage, snapshots, environments, projects, debugging and performance.
+
+- [Benchmarking](guide/benchmarking.md)
+- [Command Line Interface](guide/cli.md)
+- [Common Errors](guide/common-errors.md)
+- [Comparisons with Other Test Runners](guide/comparisons.md)
+- [Coverage](guide/coverage.md)
+- [Debugging](guide/debugging.md)
+- [Test Environment](guide/environment.md)
+- [Extending Matchers](guide/extending-matchers.md)
+- [Features](guide/features.md)
+- [Test Filtering](guide/filtering.md)
+- [IDE Integrations](guide/ide.md)
+- [Improving Performance](guide/improving-performance.md)
+- [In-Source Testing](guide/in-source.md)
+- [Getting Started](guide/index.md)
+- [Test Run Lifecycle](guide/lifecycle.md)
+- [Mocking](guide/mocking.md)
+- [Open Telemetry Support {#open-telemetry-support}](guide/open-telemetry.md)
+- [Parallelism](guide/parallelism.md)
+- [Profiling Test Performance](guide/profiling-test-performance.md)
+- [Test Projects](guide/projects.md)
+- [Reporters](guide/reporters.md)
+- [Seeded Tests](guide/seeded-tests.md)
+- [Snapshot](guide/snapshot.md)
+- [Test Annotations](guide/test-annotations.md)
+- [Test Context](guide/test-context.md)
+- [Test Tags](guide/test-tags.md)
+- [Testing Types](guide/testing-types.md)
+- [Vitest UI](guide/ui.md)
+- [Using Plugins](guide/using-plugins.md)
+- [Why Vitest](guide/why.md)
+
+## Browser API
+
+APIs available in Browser Mode.
+
+- [Assertion API](api/browser/assertions.md)
+- [Commands](api/browser/commands.md)
+- [Context API](api/browser/context.md)
+- [Interactivity API](api/browser/interactivity.md)
+- [Locators](api/browser/locators.md)
+- [vitest-browser-react](api/browser/react.md)
+- [vitest-browser-svelte](api/browser/svelte.md)
+- [vitest-browser-vue](api/browser/vue.md)
+
+## Advanced API
+
+Programmatic APIs for tools built on Vitest.
+
+- [Test Artifacts](api/advanced/artifacts.md)
+- [api/advanced/import-example.md](api/advanced/import-example.md)
+- [Task Metadata <Badge type="danger">advanced</Badge>](api/advanced/metadata.md)
+- [Plugin API](api/advanced/plugin.md)
+- [Reporters](api/advanced/reporters.md)
+- [Runner API <Badge type="danger">advanced</Badge>](api/advanced/runner.md)
+- [TestCase](api/advanced/test-case.md)
+- [TestCollection](api/advanced/test-collection.md)
+- [TestModule](api/advanced/test-module.md)
+- [TestProject](api/advanced/test-project.md)
+- [TestSpecification](api/advanced/test-specification.md)
+- [TestSuite](api/advanced/test-suite.md)
+- [Vitest API](api/advanced/vitest.md)
+
+## Test API
+
+test, describe, expect, vi and hooks.
+
+- [assertType](api/assert-type.md)
+- [assert](api/assert.md)
+- [describe](api/describe.md)
+- [expectTypeOf](api/expect-typeof.md)
+- [expect](api/expect.md)
+- [Hooks](api/hooks.md)
+- [Mocks](api/mock.md)
+- [Random API](api/random.md)
+- [Test](api/test.md)
+- [Vi](api/vi.md)
+
+## Browser config
+
+Options under test.browser.
+
+- [browser.commands](config/browser/commands.md)
+- [browser.connectTimeout](config/browser/connecttimeout.md)
+- [browser.dependencySourcemaps](config/browser/dependencysourcemaps.md)
+- [browser.detailsPanelPosition](config/browser/detailspanelposition.md)
+- [browser.enabled](config/browser/enabled.md)
+- [browser.expect](config/browser/expect.md)
+- [browser.headless](config/browser/headless.md)
+- [browser.importMapMocks](config/browser/importmapmocks.md)
+- [browser.instances](config/browser/instances.md)
+- [browser.locators](config/browser/locators.md)
+- [browser.orchestratorScripts](config/browser/orchestratorscripts.md)
+- [Configuring Playwright](config/browser/playwright.md)
+- [Configuring Preview](config/browser/preview.md)
+- [browser.provider](config/browser/provider.md)
+- [browser.screenshotDirectory](config/browser/screenshotdirectory.md)
+- [browser.screenshotFailures](config/browser/screenshotfailures.md)
+- [browser.testerHtmlPath](config/browser/testerhtmlpath.md)
+- [browser.trace](config/browser/trace.md)
+- [browser.traceView](config/browser/traceview.md)
+- [browser.trackUnhandledErrors](config/browser/trackunhandlederrors.md)
+- [browser.ui](config/browser/ui.md)
+- [browser.viewport](config/browser/viewport.md)
+- [Configuring WebdriverIO](config/browser/webdriverio.md)
+
+## Config
+
+One page per configuration option.
+
+- [alias](config/alias.md)
+- [allowOnly](config/allowonly.md)
+- [api](config/api.md)
+- [attachmentsDir](config/attachmentsdir.md)
+- [bail](config/bail.md)
+- [benchmark](config/benchmark.md)
+- [cache](config/cache.md)
+- [chaiConfig](config/chaiconfig.md)
+- [changed](config/changed.md)
+- [clearMocks](config/clearmocks.md)
+- [coverage](config/coverage.md)
+- [css](config/css.md)
+- [dangerouslyIgnoreUnhandledErrors](config/dangerouslyignoreunhandlederrors.md)
+- [deps](config/deps.md)
+- [detectAsyncLeaks](config/detectasyncleaks.md)
+- [diff](config/diff.md)
+- [dir](config/dir.md)
+- [disableConsoleIntercept](config/disableconsoleintercept.md)
+- [env](config/env.md)
+- [environment](config/environment.md)
+- [environmentOptions](config/environmentoptions.md)
+- [exclude](config/exclude.md)
+- [execArgv](config/execargv.md)
+- [expandSnapshotDiff](config/expandsnapshotdiff.md)
+- [expect](config/expect.md)
+- [experimental](config/experimental.md)
+- [fakeRandom](config/fakerandom.md)
+- [fakeTimers](config/faketimers.md)
+- [fileParallelism](config/fileparallelism.md)
+- [forceRerunTriggers](config/forcereruntriggers.md)
+- [fsModuleCache](config/fsmodulecache.md)
+- [fsModuleCachePath](config/fsmodulecachepath.md)
+- [globals](config/globals.md)
+- [globalSetup](config/globalsetup.md)
+- [hideSkippedTests](config/hideskippedtests.md)
+- [hookTimeout](config/hooktimeout.md)
+- [includeSource](config/include-source.md)
+- [include](config/include.md)
+- [includeTaskLocation](config/includetasklocation.md)
+- [Configuring Vitest](config/index.md)
+- [injectCjsGlobals](config/injectcjsglobals.md)
+- [isolate](config/isolate.md)
+- [logHeapUsage](config/logheapusage.md)
+- [maxConcurrency](config/maxconcurrency.md)
+- [maxWorkers](config/maxworkers.md)
+- [mockReset](config/mockreset.md)
+- [mode](config/mode.md)
+- [name](config/name.md)
+- [onConsoleLog](config/onconsolelog.md)
+- [onStackTrace](config/onstacktrace.md)
+- [onUnhandledError](config/onunhandlederror.md)
+- [open](config/open.md)
+- [openTelemetry](config/opentelemetry.md)
+- [outputFile](config/outputfile.md)
+- [passWithNoTests](config/passwithnotests.md)
+- [pool](config/pool.md)
+- [printConsoleTrace](config/printconsoletrace.md)
+- [projects](config/projects.md)
+- [provide](config/provide.md)
+- [repeats](config/repeats.md)
+- [reporters](config/reporters.md)
+- [resolveSnapshotPath](config/resolvesnapshotpath.md)
+- [restoreMocks](config/restoremocks.md)
+- [restoreRandom](config/restorerandom.md)
+- [retry](config/retry.md)
+- [root](config/root.md)
+- [runner](config/runner.md)
+- [seed](config/seed.md)
+- [sequence](config/sequence.md)
+- [server](config/server.md)
+- [setupFiles](config/setupfiles.md)
+- [sharedViteServer](config/sharedviteserver.md)
+- [silent](config/silent.md)
+- [slowTestThreshold](config/slowtestthreshold.md)
+- [snapshotEnvironment](config/snapshotenvironment.md)
+- [snapshotFormat](config/snapshotformat.md)
+- [snapshotSerializers](config/snapshotserializers.md)
+- [strictTags](config/stricttags.md)
+- [tags](config/tags.md)
+- [taskTitleValueFormatTruncate](config/tasktitlevalueformattruncate.md)
+- [teardownTimeout](config/teardowntimeout.md)
+- [testNamePattern](config/testnamepattern.md)
+- [testTimeout](config/testtimeout.md)
+- [typecheck](config/typecheck.md)
+- [ui](config/ui.md)
+- [unstubEnvs](config/unstubenvs.md)
+- [unstubGlobals](config/unstubglobals.md)
+- [update](config/update.md)
+- [vmMemoryLimit](config/vmmemorylimit.md)
+- [watch](config/watch.md)
+- [watchTriggerPatterns](config/watchtriggerpatterns.md)

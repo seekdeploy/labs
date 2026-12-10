@@ -1,0 +1,218 @@
+{
+ "label": "vitest-published",
+ "file": "inputs/vitest.dev-llms.txt",
+ "passed": 3,
+ "of": 30,
+ "results": [
+  {
+   "id": "flaky-rerun",
+   "picked": "config/forcereruntriggers/",
+   "pass": false,
+   "text": "https://vitest.dev/config/forceRerunTriggers/",
+   "prompt_tokens": 3352
+  },
+  {
+   "id": "stop-early",
+   "picked": "docs/recipes/conditional-mocking",
+   "pass": false,
+   "text": "https://vitest.dev/docs/recipes/conditional-mocking",
+   "prompt_tokens": 3341
+  },
+  {
+   "id": "random-order",
+   "picked": "recipes/parallel-sequential",
+   "pass": false,
+   "text": "/recipes/parallel-sequential.md",
+   "prompt_tokens": 3346
+  },
+  {
+   "id": "slow-default",
+   "picked": "config/testtimeout",
+   "pass": true,
+   "text": "/config/testTimeout.md",
+   "prompt_tokens": 3351
+  },
+  {
+   "id": "share-state",
+   "picked": "config/root",
+   "pass": false,
+   "text": "/config/root.md",
+   "prompt_tokens": 3348
+  },
+  {
+   "id": "inline-snap",
+   "picked": "learn/snapshot-testing",
+   "pass": false,
+   "text": "/learn/snapshot-testing.md",
+   "prompt_tokens": 3345
+  },
+  {
+   "id": "fake-clock",
+   "picked": "guide/async",
+   "pass": false,
+   "text": "https://vitest.dev/guide/async.md",
+   "prompt_tokens": 3339
+  },
+  {
+   "id": "hoist-var",
+   "picked": "docs/mocking/advanced",
+   "pass": false,
+   "text": "https://vitest.dev/docs/mocking/advanced",
+   "prompt_tokens": 3362
+  },
+  {
+   "id": "env-var",
+   "picked": "config/environmentoptions",
+   "pass": false,
+   "text": "/config/environmentoptions.md",
+   "prompt_tokens": 3344
+  },
+  {
+   "id": "type-tests",
+   "picked": "api/advanced/expect-type",
+   "pass": false,
+   "text": "/api/advanced/expect-type.md",
+   "prompt_tokens": 3345
+  },
+  {
+   "id": "tests-in-source",
+   "picked": "docs/test-context",
+   "pass": false,
+   "text": "https://vitest.dev/docs/test-context",
+   "prompt_tokens": 3345
+  },
+  {
+   "id": "coverage-provider",
+   "picked": "coverage/v8",
+   "pass": false,
+   "text": "/coverage/v8.md",
+   "prompt_tokens": 3342
+  },
+  {
+   "id": "coverage-gate",
+   "picked": "coverage/fail-if-line-coverage-drops",
+   "pass": false,
+   "text": "/coverage/fail-if-line-coverage-drops.md",
+   "prompt_tokens": 3344
+  },
+  {
+   "id": "silence-logs",
+   "picked": "guide/debugging",
+   "pass": false,
+   "text": "/guide/debugging.md",
+   "prompt_tokens": 3340
+  },
+  {
+   "id": "split-ci",
+   "picked": "advanced/parallel-sequential",
+   "pass": false,
+   "text": "/advanced/parallel-sequential.md",
+   "prompt_tokens": 3339
+  },
+  {
+   "id": "table-tests",
+   "picked": "recipes/parallel-sequential",
+   "pass": false,
+   "text": "/recipes/parallel-sequential.md",
+   "prompt_tokens": 3341
+  },
+  {
+   "id": "parallel-in-file",
+   "picked": "advanced/parallel",
+   "pass": false,
+   "text": "/advanced/parallel.md",
+   "prompt_tokens": 3341
+  },
+  {
+   "id": "skip-windows",
+   "picked": "config/watchtriggerpatterns",
+   "pass": false,
+   "text": "/config/watchTriggerpatterns.md",
+   "prompt_tokens": 3339
+  },
+  {
+   "id": "called-with",
+   "picked": "expect",
+   "pass": false,
+   "text": "/expect.md",
+   "prompt_tokens": 3341
+  },
+  {
+   "id": "eventually",
+   "picked": "recipes/wait-for",
+   "pass": false,
+   "text": "/recipes/wait-for.md",
+   "prompt_tokens": 3347
+  },
+  {
+   "id": "keep-going",
+   "picked": "guide/learn/async",
+   "pass": false,
+   "text": "/guide/learn/async.md",
+   "prompt_tokens": 3346
+  },
+  {
+   "id": "dom-env",
+   "picked": "docs/faq/faq-101-102",
+   "pass": false,
+   "text": "https://vitest.dev/docs/faq/faq-101-102",
+   "prompt_tokens": 3346
+  },
+  {
+   "id": "monorepo",
+   "picked": "docs/recipes/run-both-from-one-command",
+   "pass": false,
+   "text": "https://vitest.dev/docs/recipes/run-both-from-one-command",
+   "prompt_tokens": 3356
+  },
+  {
+   "id": "debugger",
+   "picked": "docs/advanced/attach-debugger",
+   "pass": false,
+   "text": "https://vitest.dev/docs/advanced/attach-debugger",
+   "prompt_tokens": 3342
+  },
+  {
+   "id": "from-jest",
+   "picked": "migration/jest",
+   "pass": false,
+   "text": "https://vitest.dev/migration/jest",
+   "prompt_tokens": 3340
+  },
+  {
+   "id": "mock-fetch",
+   "picked": "guide/mocking/requests",
+   "pass": true,
+   "text": "/guide/mocking/requests.md",
+   "prompt_tokens": 3339
+  },
+  {
+   "id": "mock-class",
+   "picked": "guide/mocking/classes",
+   "pass": true,
+   "text": "/guide/mocking/classes.md",
+   "prompt_tokens": 3343
+  },
+  {
+   "id": "fs-mock",
+   "picked": "recipes/extending-browser-locators",
+   "pass": false,
+   "text": "/recipes/extending-browser-locators.md",
+   "prompt_tokens": 3343
+  },
+  {
+   "id": "restore-each",
+   "picked": "expecttypeof",
+   "pass": false,
+   "text": "/expectTypeOf.md",
+   "prompt_tokens": 3343
+  },
+  {
+   "id": "slow-report",
+   "picked": "coverage/config",
+   "pass": false,
+   "text": "/coverage/config.md",
+   "prompt_tokens": 3345
+  }
+ ]
+}

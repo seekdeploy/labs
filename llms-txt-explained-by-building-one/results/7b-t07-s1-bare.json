@@ -1,0 +1,218 @@
+{
+ "label": "bare",
+ "file": "out/llms-bare.txt",
+ "passed": 6,
+ "of": 30,
+ "results": [
+  {
+   "id": "flaky-rerun",
+   "picked": "guide/config/index.html",
+   "pass": false,
+   "text": "https://vitest.dev/guide/config/index.html#retry",
+   "prompt_tokens": 3052
+  },
+  {
+   "id": "stop-early",
+   "picked": "config/bail.html",
+   "pass": false,
+   "text": "https://vitest.dev/config/bail.html",
+   "prompt_tokens": 3041
+  },
+  {
+   "id": "random-order",
+   "picked": "guide/learn/snapshots.html",
+   "pass": false,
+   "text": "https://vitest.dev/guide/learn/snapshots.html",
+   "prompt_tokens": 3046
+  },
+  {
+   "id": "slow-default",
+   "picked": "config/testtimeout",
+   "pass": true,
+   "text": "https://vitest.dev/config/testtimeout",
+   "prompt_tokens": 3051
+  },
+  {
+   "id": "share-state",
+   "picked": "config/",
+   "pass": false,
+   "text": "https://vitest.dev/config/#isolate",
+   "prompt_tokens": 3048
+  },
+  {
+   "id": "inline-snap",
+   "picked": "guide/snapshot.html",
+   "pass": false,
+   "text": "https://vitest.dev/guide/snapshot.html#inline-snapshots",
+   "prompt_tokens": 3045
+  },
+  {
+   "id": "fake-clock",
+   "picked": "guide/mocking/timers.html",
+   "pass": false,
+   "text": "https://vitest.dev/guide/mocking/timers.html",
+   "prompt_tokens": 3039
+  },
+  {
+   "id": "hoist-var",
+   "picked": "guide/mocking.html",
+   "pass": false,
+   "text": "https://vitest.dev/guide/mocking.html",
+   "prompt_tokens": 3062
+  },
+  {
+   "id": "env-var",
+   "picked": "config/",
+   "pass": false,
+   "text": "https://vitest.dev/config/#globalsetup",
+   "prompt_tokens": 3044
+  },
+  {
+   "id": "type-tests",
+   "picked": "guide/extending-matchers.html",
+   "pass": false,
+   "text": "https://vitest.dev/guide/extending-matchers.html",
+   "prompt_tokens": 3045
+  },
+  {
+   "id": "tests-in-source",
+   "picked": "guide/in-source",
+   "pass": true,
+   "text": "https://vitest.dev/guide/in-source.md",
+   "prompt_tokens": 3045
+  },
+  {
+   "id": "coverage-provider",
+   "picked": "config/coverage",
+   "pass": false,
+   "text": "https://vitest.dev/config/coverage.md#provider",
+   "prompt_tokens": 3042
+  },
+  {
+   "id": "coverage-gate",
+   "picked": "config/coverage",
+   "pass": true,
+   "text": "https://vitest.dev/config/coverage#lcovthresholds",
+   "prompt_tokens": 3044
+  },
+  {
+   "id": "silence-logs",
+   "picked": "guide/filtering.html",
+   "pass": false,
+   "text": "https://vitest.dev/guide/filtering.html",
+   "prompt_tokens": 3040
+  },
+  {
+   "id": "split-ci",
+   "picked": "guide/parallelism.html",
+   "pass": false,
+   "text": "https://vitest.dev/guide/parallelism.html",
+   "prompt_tokens": 3039
+  },
+  {
+   "id": "table-tests",
+   "picked": "guide/recipes/wait-for",
+   "pass": false,
+   "text": "https://vitest.dev/guide/recipes/wait-for.md",
+   "prompt_tokens": 3041
+  },
+  {
+   "id": "parallel-in-file",
+   "picked": "guide/advanced/parallelism.html",
+   "pass": false,
+   "text": "https://vitest.dev/guide/advanced/parallelism.html",
+   "prompt_tokens": 3041
+  },
+  {
+   "id": "skip-windows",
+   "picked": "guide/learning/skip-tests.html",
+   "pass": false,
+   "text": "https://vitest.dev/guide/learning/skip-tests.html",
+   "prompt_tokens": 3039
+  },
+  {
+   "id": "called-with",
+   "picked": "guide/mocking/functions.html",
+   "pass": false,
+   "text": "https://vitest.dev/guide/mocking/functions.html#checking-arguments",
+   "prompt_tokens": 3041
+  },
+  {
+   "id": "eventually",
+   "picked": "guide/recipes/wait-for",
+   "pass": false,
+   "text": "https://vitest.dev/guide/recipes/wait-for.md",
+   "prompt_tokens": 3047
+  },
+  {
+   "id": "keep-going",
+   "picked": "guide/features.html",
+   "pass": false,
+   "text": "https://vitest.dev/guide/features.html",
+   "prompt_tokens": 3046
+  },
+  {
+   "id": "dom-env",
+   "picked": "guide/mocking/classes.html",
+   "pass": false,
+   "text": "https://vitest.dev/guide/mocking/classes.html",
+   "prompt_tokens": 3046
+  },
+  {
+   "id": "monorepo",
+   "picked": "guide/migration/index.html",
+   "pass": false,
+   "text": "https://vitest.dev/guide/migration/index.html",
+   "prompt_tokens": 3056
+  },
+  {
+   "id": "debugger",
+   "picked": "guide/debugging.html",
+   "pass": false,
+   "text": "https://vitest.dev/guide/debugging.html",
+   "prompt_tokens": 3042
+  },
+  {
+   "id": "from-jest",
+   "picked": "guide/migration/jest.html",
+   "pass": false,
+   "text": "https://vitest.dev/guide/migration/jest.html",
+   "prompt_tokens": 3040
+  },
+  {
+   "id": "mock-fetch",
+   "picked": "guide/mocking/requests",
+   "pass": true,
+   "text": "https://vitest.dev/guide/mocking/requests.md",
+   "prompt_tokens": 3039
+  },
+  {
+   "id": "mock-class",
+   "picked": "guide/mocking/classes.html",
+   "pass": false,
+   "text": "https://vitest.dev/guide/mocking/classes.html",
+   "prompt_tokens": 3043
+  },
+  {
+   "id": "fs-mock",
+   "picked": "guide/mocking/file-system",
+   "pass": true,
+   "text": "https://vitest.dev/guide/mocking/file-system.md",
+   "prompt_tokens": 3043
+  },
+  {
+   "id": "restore-each",
+   "picked": "config/mockreset",
+   "pass": true,
+   "text": "https://vitest.dev/config/mockreset.md",
+   "prompt_tokens": 3043
+  },
+  {
+   "id": "slow-report",
+   "picked": "config/testtimeout",
+   "pass": false,
+   "text": "https://vitest.dev/config/testtimeout",
+   "prompt_tokens": 3045
+  }
+ ]
+}
