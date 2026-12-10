@@ -199,6 +199,36 @@ def recall(chunks, top, qs, ks=(1, 5, 10)):
     return res
 
 
+def recall_at_budget(chunks, top, qs, budgets=(256, 512, 1024, 2048)):
+    """Hit if the answer lies inside the first B tokens of context built from the ranked chunks.
+
+    Plain recall@k rewards big chunks: one 6,600-token chunk 'contains' far more answers than one
+    sentence. A fixed context budget is what an LLM actually gets, so this is the fair comparison.
+    """
+    res = {}
+    tok_cache = {}
+    for B in budgets:
+        hit = 0
+        for qi, q in enumerate(qs):
+            left = B
+            for ci in top[qi]:
+                if left <= 0:
+                    break
+                t, a, b, text = chunks[ci]
+                if ci not in tok_cache:
+                    tok_cache[ci] = ENC.encode(text)
+                toks = tok_cache[ci]
+                if len(toks) <= left:
+                    vis_end, left = b, left - len(toks)
+                else:
+                    vis_end, left = a + len(ENC.decode(toks[:left])), 0
+                if t == q["title"] and a <= q["start"] and q["end"] <= vis_end:
+                    hit += 1
+                    break
+        res[f"recall@{B}tok"] = round(hit / len(qs), 4)
+    return res
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--questions", type=int, default=2000)
@@ -227,10 +257,11 @@ def main():
         wp = [len(model.tokenizer(t, add_special_tokens=True)["input_ids"]) for t in texts]
         truncated = sum(1 for n in wp if n > model.max_seq_length)
         emb = model.encode(texts, batch_size=64, normalize_embeddings=True, convert_to_numpy=True)
-        top = search_faiss(emb, qemb, 10)
+        top = search_faiss(emb, qemb, 50)
         r = {"experiment": "chunking", "chunker": name, "store": "faiss-flat (exact)", "chunks": len(chunks),
              "median_tokens": int(np.median(ntok)), "truncated_chunks": truncated,
-             "seconds": round(time.time() - t0, 1), **recall(chunks, top, qs)}
+             "seconds": round(time.time() - t0, 1), **recall(chunks, top, qs),
+             **recall_at_budget(chunks, top, qs)}
         rows.append(r)
         cache[name] = (chunks, emb)
         print(json.dumps(r))
@@ -243,7 +274,8 @@ def main():
             t0 = time.time()
             top = fn(emb, qemb, 10)
             r = {"experiment": "stores", "chunker": name, "store": store, "chunks": len(chunks),
-                 "seconds": round(time.time() - t0, 1), **recall(chunks, top, qs)}
+                 "seconds": round(time.time() - t0, 1), **recall(chunks, top, qs),
+                 **recall_at_budget(chunks, top, qs, budgets=(512, 1024))}
             rows.append(r)
             print(json.dumps(r))
 
