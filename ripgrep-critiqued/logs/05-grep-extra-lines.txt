@@ -1,0 +1,12 @@
+   5300 .*.cmd (build dependency files)
+    482 *.c / *.h
+     18 *.rst
+     11 Makefile
+      9 *.dtsi
+      6 *.rs
+      5 *.dts
+      4 *.yaml
+      2 rustc_cfg
+      2 Kconfig
+      2 *.config
+      1 vocore2_defconfig
