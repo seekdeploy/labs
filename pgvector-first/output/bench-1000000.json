@@ -1,0 +1,67 @@
+{
+  "rows": 1000000,
+  "dim": 384,
+  "pgvector": "1.0.0",
+  "load_s": 15.8,
+  "table_mb": 1584,
+  "index_mb": 1953,
+  "build_s": 110.0,
+  "build_notices": [
+    "hnsw graph no longer fits into maintenance_work_mem after 966186 tuples"
+  ],
+  "exact": {
+    "p50_ms": 181.6,
+    "p95_ms": 242.4
+  },
+  "hnsw": {
+    "ef_search=40": {
+      "p50_ms": 1.16,
+      "p95_ms": 1.66,
+      "recall_at_10": 0.809
+    },
+    "ef_search=200": {
+      "p50_ms": 1.64,
+      "p95_ms": 3.08,
+      "recall_at_10": 0.846
+    }
+  },
+  "filtered": {
+    "iterative_scan=default": {
+      "p50_ms": 13.55,
+      "p95_ms": 55.89,
+      "recall_at_10": 0.657,
+      "queries_with_10_rows": 1.0,
+      "mean_rows_returned": 10
+    },
+    "iterative_scan=relaxed_order": {
+      "p50_ms": 8.36,
+      "p95_ms": 17.94,
+      "recall_at_10": 0.819,
+      "queries_with_10_rows": 1.0,
+      "mean_rows_returned": 10
+    },
+    "iterative_scan=off": {
+      "p50_ms": 1.08,
+      "p95_ms": 1.73,
+      "recall_at_10": 0.041,
+      "queries_with_10_rows": 0.0,
+      "mean_rows_returned": 0.5
+    }
+  },
+  "iterative_scan_default": "strict_order",
+  "explain": [
+    "Limit (actual time=0.906..0.967 rows=10 loops=1)",
+    "  Buffers: shared hit=598 read=4",
+    "  InitPlan 1 (returns $0)",
+    "    ->  Index Scan using items_pkey on items items_1 (actual time=0.060..0.060 rows=1 loops=1)",
+    "          Index Cond: (id = 1)",
+    "          Buffers: shared hit=6 read=1",
+    "  ->  Index Scan using items_hnsw on items (actual time=0.905..0.964 rows=10 loops=1)",
+    "        Order By: (embedding <=> $0)",
+    "        Buffers: shared hit=598 read=4",
+    "Planning:",
+    "  Buffers: shared hit=6",
+    "Planning Time: 0.121 ms",
+    "Execution Time: 0.985 ms"
+  ]
+}
