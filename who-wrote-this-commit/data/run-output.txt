@@ -1,0 +1,87 @@
+
+### 1. Setup: a repo, an SSH signing key for the human, and an allowed_signers file
+
+### 2. An agent-written change, committed by the human, with trailers via --trailer
+$ git commit -q -S -m "Add calc.mul" --trailer "Co-authored-by: Example Agent <agent@example.invalid>" --trailer "Assisted-by: example-agent 1.0"
+$ git log -1 --format=%B
+Add calc.mul
+
+Co-authored-by: Example Agent <agent@example.invalid>
+Assisted-by: example-agent 1.0
+
+
+### 3. Same change shape, but the agent is the author and the human only commits
+$ git commit -q -S --author="Example Agent <agent@example.invalid>" -m "Add calc.sub"
+$ git log --format='%h author=%an <%ae> committer=%cn <%ce>' -3
+40dd281 author=Example Agent <agent@example.invalid> committer=Ada Human <ada@example.com>
+494128a author=Ada Human <ada@example.com> committer=Ada Human <ada@example.com>
+21eebf6 author=Ada Human <ada@example.com> committer=Ada Human <ada@example.com>
+
+### 4. What git log can extract from trailers
+$ git log --format='%h %s | co-authors: %(trailers:key=Co-authored-by,valueonly,separator=%x2C )' -3
+40dd281 Add calc.sub | co-authors: 
+494128a Add calc.mul | co-authors: Example Agent <agent@example.invalid>
+21eebf6 Add calc.add | co-authors: 
+$ git log -1 HEAD~1 --format=%B | git interpret-trailers --parse
+Co-authored-by: Example Agent <agent@example.invalid>
+Assisted-by: example-agent 1.0
+
+### 5. What blame shows: the author field only
+$ git blame -s calc.py
+^21eebf6 1) def add(a, b):
+^21eebf6 2)     return a + b
+494128ae 3) 
+494128ae 4) def mul(a, b):
+494128ae 5)     return a * b
+40dd281f 6) 
+40dd281f 7) def sub(a, b):
+40dd281f 8)     return a - b
+$ git blame --porcelain -L 4,5 calc.py | grep -E '^(author|committer) '
+author Ada Human
+committer Ada Human
+
+### 6. Signatures: valid, and they name the signer, not the writer
+$ git log --format='%h G=%G? signer=%GS author=%an' -3
+40dd281 G=G signer=ada@example.com author=Example Agent
+494128a G=G signer=ada@example.com author=Ada Human
+21eebf6 G=G signer=ada@example.com author=Ada Human
+
+### 7. Squash merge of a branch with a trailer-bearing commit
+$ git merge -q --squash feature
+Squash commit -- not updating HEAD
+$ git commit -q --no-edit
+$ git log -1 --format=%B | sed -n '1,20p'
+Squashed commit of the following:
+
+commit 2e9ae0bcb19ff5b00ca89a7431bd948520fbb1c2
+Author: Ada Human <ada@example.com>
+Date:   Tue Dec 8 22:55:16 2026 +0000
+
+    Tidy calc.py
+
+commit 50a78cca08676e0aa05eacee63f0d5d8cf9d0bb7
+Author: Ada Human <ada@example.com>
+Date:   Tue Dec 8 22:55:16 2026 +0000
+
+    Add calc.div
+
+    Co-authored-by: Example Agent <agent@example.invalid>
+
+$ git log -1 --format=%B | git interpret-trailers --parse; echo '(end of parsed trailers)'
+(end of parsed trailers)
+$ git log -1 --format='co-authors: [%(trailers:key=Co-authored-by,valueonly)]'
+co-authors: []
+
+### 8. Rebase and cherry-pick keep author and trailers, but drop the signature
+$ git log -1 --format='before: %h G=%G? signer=%GS author=%an | %(trailers:key=Co-authored-by,valueonly)'
+before: 4df2105 G=G signer=ada@example.com author=Ada Human | Example Agent <agent@example.invalid>
+
+$ git log -1 --format='after rebase: %h G=%G? author=%an | %(trailers:key=Co-authored-by,valueonly)'
+after rebase: 625efbf G=N author=Ada Human | Example Agent <agent@example.invalid>
+
+$ git log -1 --format='after cherry-pick: %h G=%G? author=%an | %(trailers:key=Co-authored-by,valueonly)'
+after cherry-pick: 625efbf G=N author=Ada Human | Example Agent <agent@example.invalid>
+
+$ git log -1 --format='cherry-pick -S: %h G=%G? signer=%GS author=%an | %(trailers:key=Co-authored-by,valueonly)'
+cherry-pick -S: a4c5c9d G=G signer=ada@example.com author=Ada Human | Example Agent <agent@example.invalid>
+
