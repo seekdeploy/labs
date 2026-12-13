@@ -1,0 +1,287 @@
+# Vitest
+
+> Vitest is a testing framework powered by Vite: Jest-compatible APIs, native ESM and TypeScript, and watch mode by default.
+
+Base URL: https://vitest.dev/
+
+## Mocking
+
+How to fake functions, modules, classes, timers, dates, globals, files and network requests.
+
+- [Mocking Classes](guide/mocking/classes.md): You can mock an entire class with a single `vi.fn` call.
+- [Mocking Dates](guide/mocking/dates.md): Sometimes you need to be in control of the date to ensure consistency when testing.
+- [Mocking the File System](guide/mocking/file-system.md): Mocking the file system ensures that the tests do not depend on the actual file system, making the tests more reliable and predictable.
+- [Mocking Functions](guide/mocking/functions.md): Mocking functions can be split up into two different categories: spying and mocking.
+- [Mocking Globals](guide/mocking/globals.md): You can mock global variables that are not present with `jsdom` or `node` by using `vi.stubGlobal` helper.
+- [Mocking Modules](guide/mocking/modules.md): Before mocking a "module", we should define what it is.
+- [Mocking Requests](guide/mocking/requests.md): Because Vitest runs in Node, mocking network requests is tricky; web APIs are not available, so we need something that will mimic network behavior for us.
+- [Timers](guide/mocking/timers.md): When we test code that involves timeouts or intervals, instead of having our tests wait it out or timeout, we can speed up our tests by using "fake" timers...
+
+## Tutorials
+
+Step-by-step lessons for people new to testing or to Vitest.
+
+- [Testing Asynchronous Code](guide/learn/async.md): JavaScript code frequently runs asynchronously.
+- [Debugging Failing Tests](guide/learn/debugging-tests.md): This page covers how to investigate test failures in Vitest: reading error output, isolating problems, identifying common causes, and using the available...
+- [Using Matchers](guide/learn/matchers.md): Vitest uses `expect` with "matchers" to assert that values meet certain conditions.
+- [Mock Functions](guide/learn/mock-functions.md): When writing tests, you often need to replace a real function or module with a controlled version.
+- [Setup and Teardown](guide/learn/setup-teardown.md): Often while writing tests, you need to do some work before tests run (initialize data, connect to a database, start a server) and clean up afterwards.
+- [Snapshot Testing](guide/learn/snapshots.md): Snapshot tests capture the output of a piece of code and save it to a file.
+- [Testing in Practice](guide/learn/testing-in-practice.md): The previous pages covered the Vitest API: assertions, mocking, snapshots, and test lifecycle hooks.
+- [Writing Tests with AI](guide/learn/writing-tests-with-ai.md): AI coding assistants can help you write tests faster, but the quality of the output depends heavily on what you put in.
+- [Writing Tests](guide/learn/writing-tests.md): In the Getting Started guide, you installed Vitest and ran your first test.
+
+## Recipes
+
+Short solutions to specific problems.
+
+- [Running Only Affected Tests](guide/recipes/affected-tests.md): A full run of a large suite is the right check before a merge, but it is slow feedback for a small change.
+- [Extending Browser Locators](guide/recipes/browser-locators.md): Built-in locators like `getByRole` and `getByText` cover queries that map onto accessibility attributes.
+- [Cancellable Test Resources](guide/recipes/cancellable.md): A test can hold onto resources that don't stop when the test stops.
+- [Conditional Mocking with vi.when](guide/recipes/conditional-mocking.md): When a mock needs to return different values depending on the arguments it receives, `mockReturnValue` doesn't help because it always returns the same value.
+- [Custom Assertion Helpers](guide/recipes/custom-assertions.md): Reusable assertion helpers make tests easier to read, at the cost of stack traces.
+- [Database Transaction per Test](guide/recipes/db-transaction.md): Integration tests that touch a real database need to start from a clean state.
+- [Per-File Isolation Settings](guide/recipes/disable-isolation.md): By default, every test file runs in its own isolated module graph, which protects against one file leaking state into another.
+- [Auto-Cleanup with `using`](guide/recipes/explicit-resources.md): Spies and mocks need to be restored after the test that installed them, otherwise state leaks between tests.
+- [Recipes](guide/recipes/index.md): A recipe solves one concrete problem with several features of Vitest, and has code that you can copy.
+- [Parallel and Sequential Test Files](guide/recipes/parallel-sequential.md): Most test files are independent and run faster in parallel.
+- [Schema-Driven Assertions](guide/recipes/schema-matching.md): If your project already validates data with Zod, Valibot, or ArkType, those schemas already describe what a valid value looks like.
+- [Type Narrowing in Tests](guide/recipes/type-narrowing.md): Tests deal with possibly-null values everywhere.
+- [Waiting for Async Conditions](guide/recipes/wait-for.md): Plenty of things in tests don't happen synchronously.
+- [Watching Non-Imported Files](guide/recipes/watch-templates.md): In watch mode, Vitest tracks the import graph: when you change a file, every test whose imports reach that file reruns.
+
+## Migration
+
+Moving to Vitest from Jest or Mocha, and between Vitest versions.
+
+- [Migration Guide](guide/migration/index.md): Migrating to Vitest 4.0 | Migrating to Vitest 3.0
+- [Migrating from Jest](guide/migration/jest.md): Vitest has been designed with a Jest compatible API, in order to make the migration from Jest as simple as possible.
+- [Migrating from Mocha + Chai + Sinon](guide/migration/mocha.md): Vitest provides excellent support for migrating from Mocha+Chai+Sinon test suites.
+
+## Browser Mode
+
+Running tests in a real browser.
+
+- [ARIA Snapshots](guide/browser/aria-snapshots.md): ARIA snapshots let you test the accessibility structure of your pages.
+- [Component Testing](guide/browser/component-testing.md): Component testing is a testing strategy that focuses on testing individual UI components in isolation.
+- [Browser Mode](guide/browser/index.md): This page provides information about the browser mode feature in the Vitest API, which allows you to run your tests in the browser natively, providing...
+- [Multiple Setups](guide/browser/multiple-setups.md): You can specify several different browser setups using the `browser.instances` option.
+- [Playwright Traces](guide/browser/playwright-traces.md): Vitest Browser Mode supports generating Playwright's trace files.
+- [Trace View <Version>5.0.0</Version>](guide/browser/trace-view.md): Trace view records the steps of a browser test, such as actions, assertions, and marks, together with DOM snapshots of the page.
+- [Visual Regression Testing](guide/browser/visual-regression-testing.md): Vitest can run visual regression tests out of the box.
+- [Why Browser Mode](guide/browser/why.md): We developed the Vitest browser mode feature to help improve testing workflows and achieve more accurate and reliable test results.
+
+## Advanced guides
+
+Custom pools, reporters and the Node API.
+
+- [Custom Benchmark Provider <Version type="experimental">5.0.0</Version> <Badge type="danger">advanced</Badge> {#custom-benchmark-provider}](guide/advanced/benchmark-provider.md): Vitest uses a benchmark provider to execute the functions registered with `bench` and convert their measurements into results that Vitest can report.
+- [Advanced API](guide/advanced/index.md): You can import any method from the `vitest/node` entry-point.
+- [Custom Pool <Badge type="danger">advanced</Badge> {#custom-pool}](guide/advanced/pool.md): Vitest runs tests in a pool.
+- [Extending Reporters <Badge type="danger">advanced</Badge> {#extending-reporters}](guide/advanced/reporters.md): You can import reporters from `vitest/node` and extend them to create your custom reporters.
+- [Running Tests <Badge type="danger">advanced</Badge> {#running-tests}](guide/advanced/tests.md): Vitest exposes two methods to initiate Vitest:
+
+## Guide
+
+Concepts and how-to guides: coverage, snapshots, environments, projects, debugging and performance.
+
+- [Benchmarking](guide/benchmarking.md): Vitest lets you write benchmarks alongside your tests using the `bench` fixture from the test context.
+- [Command Line Interface](guide/cli.md): Start Vitest in the current directory.
+- [Common Errors](guide/common-errors.md): If you receive an error that module cannot be found, it might mean several different things:
+- [Comparisons with Other Test Runners](guide/comparisons.md): Jest took over the Testing Framework space by providing out-of-the-box support for most JavaScript projects, a comfortable API (`it` and `expect`), and the...
+- [Coverage](guide/coverage.md): Vitest supports Native code coverage via `v8` and instrumented code coverage via `istanbul`.
+- [Debugging](guide/debugging.md): The official VS Code extension supports debugging tests via "Debug Tests" button.
+- [Test Environment](guide/environment.md): Vitest provides `environment` option to run code inside a specific environment.
+- [Extending Matchers](guide/extending-matchers.md): Since Vitest is compatible with both Chai and Jest, you can use either the `chai.use` API or `expect.extend`, whichever you prefer.
+- [Features](guide/features.md): Vite's config, transformers, resolvers, and plugins.
+- [Test Filtering](guide/filtering.md): As your test suite grows, running every test on every change becomes slow and distracting.
+- [IDE Integrations](guide/ide.md): GitHub | VS Code Marketplace
+- [Improving Performance](guide/improving-performance.md): The `Duration` line of the summary breaks the run down into phases, as percentages of all tracked time:
+- [In-Source Testing](guide/in-source.md): Vitest provides a way to run tests within your source code along side the implementation, similar to Rust's module tests.
+- [Getting Started](guide/index.md): Vitest (pronounced as _"veetest"_) is a next generation testing framework powered by Vite.
+- [Test Run Lifecycle](guide/lifecycle.md): Understanding the test run lifecycle is essential for writing effective tests, debugging issues, and optimizing your test suite.
+- [Mocking](guide/mocking.md): When writing tests it's only a matter of time before you need to create a "fake" version of an internal — or external — service.
+- [Open Telemetry Support {#open-telemetry-support}](guide/open-telemetry.md): OpenTelemetry traces can be a useful tool to debug the performance and behavior of your application inside tests.
+- [Parallelism](guide/parallelism.md): Vitest has two levels of parallelism: it can run multiple _test files_ at the same time, and within each file it can run multiple _tests_ at the same time.
+- [Profiling Test Performance](guide/profiling-test-performance.md): When you run Vitest it reports multiple time metrics of your tests:
+- [Test Projects](guide/projects.md): Vitest provides a way to define multiple project configurations within a single Vitest process.
+- [Reporters](guide/reporters.md): Vitest provides several built-in reporters to display test output in different formats, as well as the ability to use custom reporters.
+- [Seeded Tests](guide/seeded-tests.md): A seeded test gets all of its random values from a seed.
+- [Snapshot](guide/snapshot.md): Snapshot tests are a very useful tool whenever you want to make sure the output of your functions does not change unexpectedly.
+- [Test Annotations](guide/test-annotations.md): Vitest supports annotating your tests with custom messages and files via the `context.annotate` API.
+- [Test Context](guide/test-context.md): Inspired by Playwright Fixtures, Vitest's test context allows you to define utils, states, and fixtures that can be used in your tests.
+- [Test Tags](guide/test-tags.md): `Tags` let you label tests so you can filter what runs and override their options when needed.
+- [Testing Types](guide/testing-types.md): Vitest allows you to write tests for your types, using `expectTypeOf` or `assertType` syntaxes.
+- [Vitest UI](guide/ui.md): Vitest UI is a visual interface for exploring your test results.
+- [Using Plugins](guide/using-plugins.md): Vitest can be extended using plugins, similar to how Vite plugins work.
+- [Why Vitest](guide/why.md): Vite's out-of-the-box support for common web patterns, features like glob imports and SSR primitives, and its many plugins and integrations are fostering a...
+
+## Browser API
+
+APIs available in Browser Mode.
+
+- [Assertion API](api/browser/assertions.md): Vitest provides a wide range of DOM assertions out of the box forked from `@testing-library/jest-dom` library with the added support for locators and...
+- [Commands](api/browser/commands.md): Command is a function that invokes another function on the server and passes down the result back to the browser.
+- [Context API](api/browser/context.md): Vitest exposes a context module via `vitest/browser` entry point.
+- [Interactivity API](api/browser/interactivity.md): Vitest implements a subset of `@testing-library/user-event` APIs using Chrome DevTools Protocol or webdriver instead of faking events which makes the...
+- [Locators](api/browser/locators.md): A locator is a representation of an element or a number of elements.
+- [vitest-browser-react](api/browser/react.md): The community `vitest-browser-react` package renders React components in Browser Mode.
+- [vitest-browser-svelte](api/browser/svelte.md): The community `vitest-browser-svelte` package renders Svelte components in Browser Mode.
+- [vitest-browser-vue](api/browser/vue.md): The community `vitest-browser-vue` package renders Vue components in Browser Mode.
+
+## Advanced API
+
+Programmatic APIs for tools built on Vitest.
+
+- [Test Artifacts](api/advanced/artifacts.md): Test artifacts allow attaching or recording structured data, files, or metadata during test execution.
+- [api/advanced/import-example.md](api/advanced/import-example.md)
+- [Task Metadata <Badge type="danger">advanced</Badge>](api/advanced/metadata.md): If you are developing a custom reporter or using Vitest Node.js API, you might find it useful to pass data from tests that are being executed in various...
+- [Plugin API](api/advanced/plugin.md): Vitest supports a `configureVitest` plugin hook since version 3.1.
+- [Reporters](api/advanced/reporters.md): Vitest has its own test run lifecycle.
+- [Runner API <Badge type="danger">advanced</Badge>](api/advanced/runner.md): You can specify a path to your test runner with the `runner` option in your configuration file.
+- [TestCase](api/advanced/test-case.md): The `TestCase` class represents a single test.
+- [TestCollection](api/advanced/test-collection.md): `TestCollection` represents a collection of top-level suites and tests in a suite or a module.
+- [TestModule](api/advanced/test-module.md): The `TestModule` class represents a single module in a single project.
+- [TestProject](api/advanced/test-project.md): The name is a unique string assigned by the user or interpreted by Vitest.
+- [TestSpecification](api/advanced/test-specification.md): The `TestSpecification` class describes what module to run as a test and its parameters.
+- [TestSuite](api/advanced/test-suite.md): The `TestSuite` class represents a single suite.
+- [Vitest API](api/advanced/vitest.md): Since Vitest 5, this property is always `'test'`.
+
+## Test API
+
+test, describe, expect, vi and hooks.
+
+- [assertType](api/assert-type.md): You can use this function as an alternative for `expectTypeOf` to easily assert that the argument type is equal to the generic provided.
+- [assert](api/assert.md): Vitest reexports the `assert` method from `chai` for verifying invariants.
+- [describe](api/describe.md): `describe` is used to group related tests and benchmarks into a suite.
+- [expectTypeOf](api/expect-typeof.md): You can negate all assertions, using `.not` property.
+- [expect](api/expect.md): The following types are used in the type signatures below
+- [Hooks](api/hooks.md): These functions allow you to hook into the life cycle of tests to avoid repeating setup and teardown code.
+- [Mocks](api/mock.md): You can create a mock function or a class to track its execution with the `vi.fn` method.
+- [Random API](api/random.md): A random source returns random values from a seed.
+- [Test](api/test.md): `test` or `it` defines a set of related expectations.
+- [Vi](api/vi.md): Vitest provides utility functions to help you out through its `vi` helper.
+
+## Browser config
+
+Options under test.browser.
+
+- [browser.commands](config/browser/commands.md): Custom commands that can be imported during browser tests from `vitest/browser`.
+- [browser.connectTimeout](config/browser/connecttimeout.md): The timeout in milliseconds.
+- [browser.dependencySourcemaps](config/browser/dependencysourcemaps.md): Serve sourcemaps of your dependencies (files in `node_modules`) to the browser during headless test runs.
+- [browser.detailsPanelPosition](config/browser/detailspanelposition.md): Controls the default position of the details panel in the Vitest UI when running browser tests.
+- [browser.enabled](config/browser/enabled.md): Enabling this flag makes Vitest run all tests in a browser by default.
+- [browser.expect](config/browser/expect.md): Default options for the `toMatchScreenshot` assertion.
+- [browser.headless](config/browser/headless.md): Run the browser in a `headless` mode.
+- [browser.importMapMocks](config/browser/importmapmocks.md): Serve module mocks through an import map in the tester document instead of intercepting network requests.
+- [browser.instances](config/browser/instances.md): Defines multiple browser setups.
+- [browser.locators](config/browser/locators.md): Options for built-in browser locators.
+- [browser.orchestratorScripts](config/browser/orchestratorscripts.md): Custom scripts that should be injected into the orchestrator HTML before test iframes are initiated.
+- [Configuring Playwright](config/browser/playwright.md): To run tests using playwright, you need to install the `@vitest/browser-playwright` npm package and specify its `playwright` export in the...
+- [Configuring Preview](config/browser/preview.md): To see your tests running in a real browser, you need to install the `@vitest/browser-preview` npm package and specify its `preview` export in the...
+- [browser.provider](config/browser/provider.md): The return value of the provider factory.
+- [browser.screenshotDirectory](config/browser/screenshotdirectory.md): Path to the screenshots directory relative to the `root`.
+- [browser.screenshotFailures](config/browser/screenshotfailures.md): Should Vitest take screenshots if the test fails.
+- [browser.testerHtmlPath](config/browser/testerhtmlpath.md): A path to the HTML entry point.
+- [browser.trace](config/browser/trace.md): Capture a trace of your browser test runs.
+- [browser.traceView](config/browser/traceview.md): Records the actions, assertions, and marks of browser tests with DOM snapshots, so you can replay them in the trace viewer.
+- [browser.trackUnhandledErrors](config/browser/trackunhandlederrors.md): Enables tracking uncaught errors and exceptions so they can be reported by Vitest.
+- [browser.ui](config/browser/ui.md): Should the browser UI be injected into the page.
+- [browser.viewport](config/browser/viewport.md): Default iframe's viewport.
+- [Configuring WebdriverIO](config/browser/webdriverio.md): To run tests using WebdriverIO, you need to install the `@vitest/browser-webdriverio` npm package and specify its `webdriverio` export in the...
+
+## Config
+
+One page per configuration option.
+
+- [alias](config/alias.md): Define custom aliases when running inside tests.
+- [allowOnly](config/allowonly.md): By default, Vitest does not permit tests marked with the `only` flag in Continuous Integration (CI) environments.
+- [api](config/api.md): Listen to port and serve API for the UI or browser server.
+- [attachmentsDir](config/attachmentsdir.md): Directory path for storing file attachments created by `context.annotate`.
+- [bail](config/bail.md): Stop test execution when given number of tests have failed.
+- [benchmark](config/benchmark.md): Options used when running `vitest bench`.
+- [cache](config/cache.md): Store the results of test runs on the file system.
+- [chaiConfig](config/chaiconfig.md): Equivalent to Chai config.
+- [changed](config/changed.md): Run tests only against changed files.
+- [clearMocks](config/clearmocks.md): Should Vitest automatically call `vi.clearAllMocks()` before each test.
+- [coverage](config/coverage.md): You can use `v8`, `istanbul` or a custom coverage solution for coverage collection.
+- [css](config/css.md): Configure if CSS should be processed.
+- [dangerouslyIgnoreUnhandledErrors](config/dangerouslyignoreunhandlederrors.md): If this option is set to `true`, Vitest will not fail the test run if there are unhandled errors.
+- [deps](config/deps.md): Handling for dependencies resolution.
+- [detectAsyncLeaks](config/detectasyncleaks.md): Detect asynchronous resources leaking from the test file.
+- [diff](config/diff.md): `DiffOptions` object or a path to a module which exports `DiffOptions`.
+- [dir](config/dir.md): Base directory to scan for the test files.
+- [disableConsoleIntercept](config/disableconsoleintercept.md): By default, Vitest intercepts console output during tests to add context such as the test file and test title.
+- [env](config/env.md): Environment variables available on `process.env` and `import.meta.env` during tests.
+- [environment](config/environment.md): The environment that will be used for testing.
+- [environmentOptions](config/environmentoptions.md): These options are passed to the setup method of the current environment.
+- [exclude](config/exclude.md): A list of glob patterns that should be excluded from your test files.
+- [execArgv](config/execargv.md): Pass additional arguments to `node` in the runner worker.
+- [expandSnapshotDiff](config/expandsnapshotdiff.md): Show full diff when snapshot fails instead of a patch.
+- [expect](config/expect.md): The same as calling `expect.hasAssertions()` at the start of every test.
+- [experimental](config/experimental.md): Configure import duration collection and display.
+- [fakeRandom](config/fakerandom.md): Options for `vi.useFakeRandom()`.
+- [fakeTimers](config/faketimers.md): Options that configure fake timers when using `vi.useFakeTimers()` or the `fakeTimers` test option.
+- [fileParallelism](config/fileparallelism.md): Should all test files run in parallel.
+- [forceRerunTriggers](config/forcereruntriggers.md): Glob pattern of file paths that will trigger the whole suite rerun.
+- [fsModuleCache](config/fsmodulecache.md): In watch mode, Vitest caches all transformed files in memory, which makes reruns fast.
+- [fsModuleCachePath](config/fsmodulecachepath.md): Directory where the `fsModuleCache` is stored.
+- [globals](config/globals.md): By default, `vitest` does not provide global APIs for explicitness.
+- [globalSetup](config/globalsetup.md): Path to global setup files relative to project root.
+- [hideSkippedTests](config/hideskippedtests.md): Hide logs for skipped tests
+- [hookTimeout](config/hooktimeout.md): Default timeout of a hook in milliseconds.
+- [includeSource](config/include-source.md): A list of glob patterns that match your in-source test files.
+- [include](config/include.md): A list of glob patterns that match your test files.
+- [includeTaskLocation](config/includetasklocation.md): Should `location` property be included when Vitest API receives tasks in reporters.
+- [Configuring Vitest](config/index.md): If you are using Vite and have a `vite.config` file, Vitest will read it to match with the plugins and setup as your Vite app.
+- [injectCjsGlobals](config/injectcjsglobals.md): Inject CommonJS module variables (`module`, `exports`, `require`, `__filename`, `__dirname`) into every module processed by Vitest.
+- [isolate](config/isolate.md): Run tests in an isolated environment.
+- [logHeapUsage](config/logheapusage.md): Show heap usage after each test.
+- [maxConcurrency](config/maxconcurrency.md): The maximum number of tests and hooks that can run at the same time when using `test.concurrent` or `describe.concurrent`.
+- [maxWorkers](config/maxworkers.md): Defines the maximum concurrency for test workers.
+- [mockReset](config/mockreset.md): Should Vitest automatically call `vi.resetAllMocks()` before each test.
+- [mode](config/mode.md): Overrides Vite mode.
+- [name](config/name.md): Assign a custom name to the test project or Vitest process.
+- [onConsoleLog](config/onconsolelog.md): Custom handler for `console` methods in tests.
+- [onStackTrace](config/onstacktrace.md): Apply a filtering function to each frame of each stack trace when handling errors.
+- [onUnhandledError](config/onunhandlederror.md): A custom callback for filtering unhandled errors that should not be reported.
+- [open](config/open.md): Open Vitest UI automatically if it's enabled.
+- [openTelemetry](config/opentelemetry.md): This option controls OpenTelemetry support.
+- [outputFile](config/outputfile.md): Write test results to a file when the `--reporter=json` or `--reporter=junit` option is also specified.
+- [passWithNoTests](config/passwithnotests.md): Vitest will not fail, if no tests will be found.
+- [pool](config/pool.md): Pool used to run tests in.
+- [printConsoleTrace](config/printconsoletrace.md): Always print console traces when calling any `console` method.
+- [projects](config/projects.md): An array of projects.
+- [provide](config/provide.md): Define values that can be accessed inside your tests using `inject` method.
+- [repeats](config/repeats.md): Repeat every test a specific number of times regardless of the result.
+- [reporters](config/reporters.md): This option defines a single reporter or a list of reporters available to Vitest during the test run.
+- [resolveSnapshotPath](config/resolvesnapshotpath.md): Overrides default snapshot path.
+- [restoreMocks](config/restoremocks.md): Should Vitest automatically call `vi.restoreAllMocks()` before each test.
+- [restoreRandom](config/restorerandom.md): Should Vitest automatically call `vi.useRealRandom()` before each test.
+- [retry](config/retry.md): Retry the test specific number of times if it fails.
+- [root](config/root.md): Project root.
+- [runner](config/runner.md): Path to a custom test runner.
+- [seed](config/seed.md): The seed for the order of shuffled files and tests (see `sequence.shuffle`), for `context.random`, for `vi.createRandom`, and for `vi.useFakeRandom`.
+- [sequence](config/sequence.md): Options for how tests should be sorted.
+- [server](config/server.md): Before Vitest 4, this option was used to define the configuration for the `vite-node` server.
+- [setupFiles](config/setupfiles.md): Paths to setup files resolved relative to the `root`.
+- [sharedViteServer](config/sharedviteserver.md): Inline projects that don't modify the Vite config reuse the Vite server of the config that declares them.
+- [silent](config/silent.md): Silent console output from tests.
+- [slowTestThreshold](config/slowtestthreshold.md): The number of milliseconds after which a test or suite is considered slow and reported as such in the results.
+- [snapshotEnvironment](config/snapshotenvironment.md): Path to a custom snapshot environment implementation.
+- [snapshotFormat](config/snapshotformat.md): Format options for snapshot testing.
+- [snapshotSerializers](config/snapshotserializers.md): A list of paths to snapshot serializer modules for snapshot testing, useful if you want add custom snapshot serializers.
+- [strictTags](config/stricttags.md): Should Vitest throw an error if test has a `tag` that is not defined in the config to avoid silently doing something surprising due to mistyped names...
+- [tags](config/tags.md): Defines all available tags in your test project.
+- [taskTitleValueFormatTruncate](config/tasktitlevalueformattruncate.md): Sets the length limit for formatted values interpolated into generated task titles.
+- [teardownTimeout](config/teardowntimeout.md): Default timeout to wait for close when Vitest shuts down, in milliseconds
+- [testNamePattern](config/testnamepattern.md): Run tests with full names matching the pattern.
+- [testTimeout](config/testtimeout.md): Default timeout of a test in milliseconds.
+- [typecheck](config/typecheck.md): Options for configuring typechecking test environment.
+- [ui](config/ui.md): Enable Vitest UI.
+- [unstubEnvs](config/unstubenvs.md): Should Vitest automatically call `vi.unstubAllEnvs()` before each test.
+- [unstubGlobals](config/unstubglobals.md): Should Vitest automatically call `vi.unstubAllGlobals()` before each test.
+- [update](config/update.md): Define snapshot update behavior.
+- [vmMemoryLimit](config/vmmemorylimit.md): This option affects only `vmForks` and `vmThreads` pools.
+- [watch](config/watch.md): Enable watch mode
+- [watchTriggerPatterns](config/watchtriggerpatterns.md): Vitest reruns tests based on the module graph which is populated by static and dynamic `import` statements.

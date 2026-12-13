@@ -1,0 +1,218 @@
+{
+ "label": "bare",
+ "file": "out/llms-bare.txt",
+ "passed": 5,
+ "of": 30,
+ "results": [
+  {
+   "id": "flaky-rerun",
+   "picked": "guide/recipes/affected-tests",
+   "pass": false,
+   "text": "guide/recipes/affected-tests.md",
+   "prompt_tokens": 3052
+  },
+  {
+   "id": "stop-early",
+   "picked": "configuring",
+   "pass": false,
+   "text": "Configuring Vitest to stop the run after a certain number of failed tests.",
+   "prompt_tokens": 3041
+  },
+  {
+   "id": "random-order",
+   "picked": "guide/recipes/parallel-sequential",
+   "pass": false,
+   "text": "guide/recipes/parallel-sequential.md",
+   "prompt_tokens": 3046
+  },
+  {
+   "id": "slow-default",
+   "picked": "configuring",
+   "pass": false,
+   "text": "Configuring Vitest to raise the time limit for all tests is straightforward. You can set the `testTimeout` option in your `vitest.config.ts` file. Here’s how you can do it:\n\n```typescript\nimport { defineConfig } from 'vitest/config';\n\nexport default defineConfig",
+   "prompt_tokens": 3051
+  },
+  {
+   "id": "share-state",
+   "picked": "configuring",
+   "pass": false,
+   "text": "Configuring Vitest to share the same environment across all test files can significantly improve performance. You can achieve this by setting the `isolate` option to `false` in your `vitest.config.ts` file.\n\nHere's an example of how to configure it:\n\n```typescript\nimport { define",
+   "prompt_tokens": 3048
+  },
+  {
+   "id": "inline-snap",
+   "picked": "guide/snapshot",
+   "pass": true,
+   "text": "guide/snapshot.md",
+   "prompt_tokens": 3045
+  },
+  {
+   "id": "fake-clock",
+   "picked": "guide/mocking/timers",
+   "pass": true,
+   "text": "guide/mocking/timers.md",
+   "prompt_tokens": 3039
+  },
+  {
+   "id": "hoist-var",
+   "picked": "docs/mocking/using-a-value-in-a-mock-factory/",
+   "pass": false,
+   "text": "https://vitest.dev/docs/mocking/using-a-value-in-a-mock-factory/",
+   "prompt_tokens": 3062
+  },
+  {
+   "id": "env-var",
+   "picked": "you",
+   "pass": false,
+   "text": "You can set `process.env.API_URL` for one test and reset it afterwards by using the `restoreMocks` hook. Here's how you can do it:\n\n1. **Set the environment variable for the test:**\n\n   ```javascript\n   import { restoreMocks } from 'vitest';\n\n",
+   "prompt_tokens": 3044
+  },
+  {
+   "id": "type-tests",
+   "picked": "check",
+   "pass": false,
+   "text": "Check that a function returns the TypeScript type you expect without running it by using a custom matcher. You can create a custom matcher that checks the return type of a function. Here's an example of how you might do this:\n\n```typescript\nimport { expectType } from 'vitest';\n\n// Define",
+   "prompt_tokens": 3045
+  },
+  {
+   "id": "tests-in-source",
+   "picked": "yes",
+   "pass": false,
+   "text": "Yes, you can write tests inside the same file as the function they test. This is a common practice in many programming languages, including Rust. In Vitest, you can place your test code directly within the function or module where you want to test it. This approach is known as \"inline testing",
+   "prompt_tokens": 3045
+  },
+  {
+   "id": "coverage-provider",
+   "picked": "the",
+   "pass": false,
+   "text": "The v8 and istanbul coverage providers are both used to generate code coverage reports for Vitest tests, but they differ in their approach and some of their features.\n\n1. **v8 Coverage Provider**:\n   - **Purpose**: The v8 coverage provider is designed to work with the V",
+   "prompt_tokens": 3042
+  },
+  {
+   "id": "coverage-gate",
+   "picked": "docs/coverage",
+   "pass": false,
+   "text": "https://vitest.dev/docs/coverage#run-fail-if-line-coverage-drops-below-80%25",
+   "prompt_tokens": 3044
+  },
+  {
+   "id": "silence-logs",
+   "picked": "configuring",
+   "pass": false,
+   "text": "Configuring Vitest to filter out noisy console.log output that tests print.",
+   "prompt_tokens": 3040
+  },
+  {
+   "id": "split-ci",
+   "picked": "configuring",
+   "pass": false,
+   "text": "Configuring Vitest for parallel test runs across multiple CI machines is a common requirement. To achieve this, you can use the `parallelism` configuration option in your `vitest.config.ts` file.\n\nHere's an example of how to configure parallelism:\n\n```typescript\nimport { defineConfig }",
+   "prompt_tokens": 3039
+  },
+  {
+   "id": "table-tests",
+   "picked": "guide/recipes/parallel-sequential",
+   "pass": false,
+   "text": "guide/recipes/parallel-sequential.md",
+   "prompt_tokens": 3041
+  },
+  {
+   "id": "parallel-in-file",
+   "picked": "configuring",
+   "pass": false,
+   "text": "Configuring WebdriverIO",
+   "prompt_tokens": 3041
+  },
+  {
+   "id": "skip-windows",
+   "picked": "configuring",
+   "pass": false,
+   "text": "Configuring Vitest to skip one test only when running on Windows involves using the `skipOnWindows` option in your `vitest.config.ts` file. This option allows you to specify a list of test names or patterns that should be skipped when the test is running on Windows.\n\nHere's an",
+   "prompt_tokens": 3039
+  },
+  {
+   "id": "called-with",
+   "picked": "to",
+   "pass": false,
+   "text": "To check that a mocked function was called with specific arguments in Vitest, you can use the `vi.mocked` function to mock the function and then use the `vi.verify` function to verify that the mock was called with the expected arguments.\n\nHere's an example:\n\n```javascript\nimport {",
+   "prompt_tokens": 3041
+  },
+  {
+   "id": "eventually",
+   "picked": "guide/recipes/wait-for",
+   "pass": false,
+   "text": "guide/recipes/wait-for.md",
+   "prompt_tokens": 3047
+  },
+  {
+   "id": "keep-going",
+   "picked": "guide/recipes/affected-tests",
+   "pass": false,
+   "text": "guide/recipes/affected-tests.md",
+   "prompt_tokens": 3046
+  },
+  {
+   "id": "dom-env",
+   "picked": "docs/browser/locators/",
+   "pass": false,
+   "text": "https://vitest.dev/docs/browser/locators/#document-is-not-defined",
+   "prompt_tokens": 3046
+  },
+  {
+   "id": "monorepo",
+   "picked": "to",
+   "pass": false,
+   "text": "To run both the frontend and backend packages from a single Vitest command, you can use the `--config` option to specify the configuration file for each package. Here's how you can do it:\n\n1. **Frontend Package:**\n   - Use the `--config` option to specify",
+   "prompt_tokens": 3056
+  },
+  {
+   "id": "debugger",
+   "picked": "config/attach-debugger",
+   "pass": false,
+   "text": "config/attach-debugger.md",
+   "prompt_tokens": 3042
+  },
+  {
+   "id": "from-jest",
+   "picked": "to",
+   "pass": false,
+   "text": "To move from Jest to Vitest, you'll need to make several changes to your project configuration and setup. Here are the key steps and corresponding configuration options you should adjust:\n\n### 1. Update Jest to Vitest\n- **Install Vitest**: Use npm or yarn to install Vitest.\n",
+   "prompt_tokens": 3040
+  },
+  {
+   "id": "mock-fetch",
+   "picked": "guide/mocking/requests",
+   "pass": true,
+   "text": "guide/mocking/requests.md",
+   "prompt_tokens": 3039
+  },
+  {
+   "id": "mock-class",
+   "picked": "guide/mocking/classes",
+   "pass": true,
+   "text": "guide/mocking/classes.md",
+   "prompt_tokens": 3043
+  },
+  {
+   "id": "fs-mock",
+   "picked": "guide/mocking/file-system",
+   "pass": true,
+   "text": "guide/mocking/file-system.md",
+   "prompt_tokens": 3043
+  },
+  {
+   "id": "restore-each",
+   "picked": "to",
+   "pass": false,
+   "text": "To automatically reset all mocks between tests without calling it in every file, you can use the `mockReset` option in your `vitest.config.ts` file. This option allows you to reset all mocks at the beginning of each test run.\n\nHere's an example of how to configure it:\n\n```",
+   "prompt_tokens": 3043
+  },
+  {
+   "id": "slow-report",
+   "picked": "configuring",
+   "pass": false,
+   "text": "Configuring Vitest to highlight tests that take longer than 500ms involves setting up a custom reporter that tracks the execution time of each test. Here’s how you can do it:\n\n1. **Install the necessary packages:**\n   First, you need to install the `vitest`",
+   "prompt_tokens": 3045
+  }
+ ]
+}
