@@ -1,0 +1,9 @@
+Quarterly shipments by region
+Region	Qi	Q2	Change
+North	1,204	1,388	+15%
+South	987	912	“8%
+East coast	2,410	2,655	+10%
+West	1,032	1,040	+1%
+Total	5,633	5,995	+6%
+Figures invented for this
+are test.

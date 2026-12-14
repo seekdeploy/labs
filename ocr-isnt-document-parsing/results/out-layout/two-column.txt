@@ -1,0 +1,16 @@
+Field Notes on Logistics
+How the robots share a floor
+Warehouse robots move shelves to the people
+who pick orders. Each robot follows a grid of
+floor markers and reports its position many
+times a second. When two robots want the
+same square, the scheduler decides who waits
+Most delays come from these small decisions,
+not from the robots themselves.
+Batteries are the other limit. A robot that stops
+to charge leaves a gap in the flow, so charging
+is planned like any other job. The best
+schedules charge robots in short bursts during
+quiet minutes. That keeps the fleet moving
+through the busy hours of the afternoon.
+Page 7

@@ -1,0 +1,18 @@
+{
+ "pages": "-scan",
+ "psm3": {
+  "two-column order": 0.92,
+  "sidebar order": 0.94,
+  "table cells": 0.0
+ },
+ "psm6": {
+  "two-column order": 0.78,
+  "sidebar order": 0.85,
+  "table cells": 0.79
+ },
+ "layout": {
+  "two-column order": 0.94,
+  "sidebar order": 0.75,
+  "table cells": 0.92
+ }
+}

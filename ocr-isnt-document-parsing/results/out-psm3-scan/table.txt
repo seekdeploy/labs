@@ -1,0 +1,35 @@
+Quarterly shipments by region
+
+Region
+North
+South
+East coast
+West
+
+Total
+
+Figures are invented for this test.
+
+Qi
+1,204
+987
+2,410
+1,032
+5,633
+
+Q2
+1,388
+
+912
+
+2,655
+1,040
+5,995
+
+Change
++15%
+-8%
++10%
++1%
+
++6%

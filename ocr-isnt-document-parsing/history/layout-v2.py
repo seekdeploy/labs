@@ -1,0 +1,82 @@
+"""A small layout layer on top of Tesseract's word boxes.
+
+Tesseract finds words and their boxes. This file decides structure:
+1. split the page into blocks at wide vertical gaps (columns, side boxes) and tall horizontal gaps,
+2. order blocks top to bottom, left to right,
+3. inside a block, call it a table if most lines break into the same 3+ aligned cells.
+Usage: python layout.py page.png  -> prints text, with tables as tab-separated rows
+"""
+import csv, io, subprocess, sys
+from statistics import median
+
+def words(png):
+    tsv = subprocess.run(['tesseract', png, '-', '--psm', '11', 'tsv'], capture_output=True, text=True, check=True).stdout
+    out = []
+    for r in csv.DictReader(io.StringIO(tsv), delimiter='\t', quoting=csv.QUOTE_NONE):
+        if r['text'] and r['text'].strip() and float(r['conf']) > 0:
+            x, y, w, h = (int(r[k]) for k in ('left', 'top', 'width', 'height'))
+            out.append({'t': r['text'], 'x0': x, 'x1': x + w, 'y0': y, 'y1': y + h})
+    return out
+
+def lines_of(ws):
+    """Group words into lines by vertical overlap, then sort each line left to right."""
+    lines = []
+    for w in sorted(ws, key=lambda w: (w['y0'] + w['y1']) / 2):
+        mid = (w['y0'] + w['y1']) / 2
+        for ln in lines:
+            if abs(ln['mid'] - mid) < 0.5 * (w['y1'] - w['y0']):
+                ln['ws'].append(w); break
+        else:
+            lines.append({'mid': mid, 'ws': [w]})
+    return [sorted(ln['ws'], key=lambda w: w['x0']) for ln in lines]
+
+def split(ws, axis, min_gap):
+    """Cut a set of words wherever there's an empty band at least min_gap wide along one axis."""
+    a0, a1 = ('x0', 'x1') if axis == 'x' else ('y0', 'y1')
+    groups, cur, end = [], [], None
+    for w in sorted(ws, key=lambda w: w[a0]):
+        if cur and w[a0] - end > min_gap:
+            groups.append(cur); cur = []
+        cur.append(w); end = max(end or w[a1], w[a1]) if cur[:-1] else w[a1]
+    return groups + [cur] if cur else groups
+
+def looks_like_table(ws, h):
+    """Most lines break into the same number (3+) of wide-gap cells."""
+    widths = [len(cells(ln, h)) for ln in lines_of(ws)]
+    return len(widths) >= 3 and max(widths) >= 3 and sum(n == max(widths) for n in widths) >= 0.6 * len(widths)
+
+def blocks(ws, depth=0):
+    """Recursive XY-cut: alternate horizontal and vertical cuts until nothing splits.
+    A region that already looks like a table is never cut vertically: the gaps between
+    table columns look exactly like the gutter between text columns."""
+    h = median(w['y1'] - w['y0'] for w in ws)
+    for axis, gap in (('y', 1.6 * h), ('x', 2.5 * h)):
+        if axis == 'x' and looks_like_table(ws, h):
+            return [ws]
+        parts = split(ws, axis, gap)
+        if len(parts) > 1 and depth < 8:
+            return [b for p in parts for b in blocks(p, depth + 1)]
+    return [ws]
+
+def cells(line, h):
+    """Words closer than ~one space stay in one cell ("East coast"); wider gaps start a new cell."""
+    out = [[line[0]]]
+    for w in line[1:]:
+        (out[-1].append(w) if w['x0'] - out[-1][-1]['x1'] < 1.2 * h else out.append([w]))
+    return [' '.join(x['t'] for x in c) for c in out]
+
+def render(png):
+    ws = words(png)
+    out = []
+    for b in blocks(ws):
+        h = median(w['y1'] - w['y0'] for w in b)
+        lns = lines_of(b)
+        rows = [cells(ln, h) for ln in lns]
+        if looks_like_table(b, h):
+            out += ['\t'.join(r) for r in rows]
+        else:
+            out += [' '.join(w['t'] for w in ln) for ln in lns]
+    return '\n'.join(out)
+
+if __name__ == '__main__':
+    print(render(sys.argv[1]))
