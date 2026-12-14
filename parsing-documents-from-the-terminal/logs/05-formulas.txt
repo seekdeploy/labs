@@ -1,0 +1,6 @@
+== docling default: display equations
+6
+== docling --enrich-formula: 77.24 3684796 (s, max RSS KB)
+73:We call our particular attention "Scaled Dot-Product Attention" (Figure 2). The input consists of queries and keys of dimension dk, and values of dimension dv. We compute the dot products of the query with all keys, divide each by √dk, and apply a softmax function to obtain the weights on the values.
+== marker default: equation (1)
+91:We call our particular attention "Scaled Dot-Product Attention" (Figure 2). The input consists of queries and keys of dimension  $d _ k$  , and values of dimension  $d _ v$ . We compute the dot products of the query with all keys, divide each by √ dk, and apply a softmax function to obtain the weights on the values.

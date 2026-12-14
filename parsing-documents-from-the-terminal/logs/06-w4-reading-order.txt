@@ -1,0 +1,7 @@
+== docling W-4 Step 1
+17:## Step 1: Enter Personal Information
+27:- [ ] (c) Single or Married filing separately
+29:- [ ] Married filing jointly or Qualifying surviving spouse
+31:- [ ] Head of household (Check only if you're unmarried and pay more than half the costs of keeping up a home for yourself and a qualifying individual.)
+== marker W-4 line 5
+Department of the Treasury Internal Revenue Service Your withholding is subject to review by the IRS. (a) First name and middle initial Last name (b) Social security number Step 1: Enter Address Does your name match the Personal name on your social security card? If not, to ensure you get Information City or town, state, and ZIP code credit for your earnings, contact SSA at 800-772-1213 or go to w

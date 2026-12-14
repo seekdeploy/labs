@@ -1,0 +1,15 @@
+docling/attention-p8-scan/attention-p8-scan.md
+  rows found 10/10, BLEU 17/17, costs 14/14, total 31/31
+docling/attention/attention.md
+  rows found 10/10, BLEU 17/17, costs 14/14, total 31/31
+marker/attention-p8-scan/attention-p8-scan/attention-p8-scan.md
+  rows found 10/10, BLEU 17/17, costs 9/14, total 26/31
+    miss: GNMT + RL cost EN-DE: '2.3 - 1010'
+    miss: MoE cost EN-DE: '2.0 - 10 10'
+    miss: ConvS2S Ensemble cost EN-DE: '7.7 10 10'
+    miss: Transformer (base cost (spans both): '3.3' / '- 1015'
+    miss: Transformer (big cost (spans both): '2.3' / '- 10 10'
+marker/attention/attention/attention.md
+  rows found 10/10, BLEU 17/17, costs 12/14, total 29/31
+    miss: Transformer (base cost (spans both): '3.3' / '1018'
+    miss: Transformer (big cost (spans both): '2.3' / '1019'

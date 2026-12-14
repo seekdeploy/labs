@@ -1,0 +1,7 @@
+docling batch exit=0 128.98 3164112 (seconds, max RSS KB)
+marker batch exit=0 27.06 1032816 (seconds, max RSS KB)
+docling attention-p8-scan.pdf 11.69 s
+docling attention.pdf 39.50 s
+docling docling-tech-report.pdf 39.68 s
+docling irs-w4.pdf 32.71 s
+Converted 4 file(s) (30 pages) in 24.67s (1.22 pages/sec) for chunk 1/1
