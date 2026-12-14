@@ -1,0 +1,71 @@
+{
+  "rows": 1000000,
+  "maintenance_work_mem": "4GB",
+  "dim": 384,
+  "pgvector": "1.0.0",
+  "load_s": 17.0,
+  "table_mb": 1584,
+  "index_mb": 1953,
+  "build_s": 104.7,
+  "build_notices": [],
+  "exact": {
+    "p50_ms": 153.2,
+    "p95_ms": 201.4
+  },
+  "hnsw": {
+    "ef_search=40": {
+      "p50_ms": 1.18,
+      "p95_ms": 1.72,
+      "recall_at_10": 0.84
+    },
+    "ef_search=200": {
+      "p50_ms": 1.55,
+      "p95_ms": 3.04,
+      "recall_at_10": 0.894
+    },
+    "ef_search=400": {
+      "p50_ms": 2.12,
+      "p95_ms": 4.5,
+      "recall_at_10": 0.947
+    }
+  },
+  "filtered": {
+    "iterative_scan=default": {
+      "p50_ms": 13.28,
+      "p95_ms": 55.98,
+      "recall_at_10": 0.696,
+      "queries_with_10_rows": 1.0,
+      "mean_rows_returned": 10
+    },
+    "iterative_scan=relaxed_order": {
+      "p50_ms": 8.51,
+      "p95_ms": 13.91,
+      "recall_at_10": 0.854,
+      "queries_with_10_rows": 1.0,
+      "mean_rows_returned": 10
+    },
+    "iterative_scan=off": {
+      "p50_ms": 1.09,
+      "p95_ms": 1.6,
+      "recall_at_10": 0.038,
+      "queries_with_10_rows": 0.0,
+      "mean_rows_returned": 0.4
+    }
+  },
+  "iterative_scan_default": "strict_order",
+  "explain": [
+    "Limit (actual time=0.530..0.581 rows=10 loops=1)",
+    "  Buffers: shared hit=403 read=3",
+    "  InitPlan 1 (returns $0)",
+    "    ->  Index Scan using items_pkey on items items_1 (actual time=0.027..0.028 rows=1 loops=1)",
+    "          Index Cond: (id = 1)",
+    "          Buffers: shared hit=7",
+    "  ->  Index Scan using items_hnsw on items (actual time=0.529..0.578 rows=10 loops=1)",
+    "        Order By: (embedding <=> $0)",
+    "        Buffers: shared hit=403 read=3",
+    "Planning:",
+    "  Buffers: shared hit=6",
+    "Planning Time: 0.090 ms",
+    "Execution Time: 0.597 ms"
+  ]
+}

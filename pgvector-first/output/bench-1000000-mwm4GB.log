@@ -1,0 +1,10 @@
+14:58:25 pgvector 1.0.0, rows=1000000, dim=384
+14:58:45 loaded in 17.0s, table+pkey 1584 MB
+14:59:17 exact: p50 153.2 ms, p95 201.4 ms
+15:01:01 hnsw built in 104.7s, index 1953 MB, notices: []
+15:01:01 hnsw ef_search=40: {'p50_ms': 1.18, 'p95_ms': 1.72, 'recall_at_10': 0.84}
+15:01:02 hnsw ef_search=200: {'p50_ms': 1.55, 'p95_ms': 3.04, 'recall_at_10': 0.894}
+15:01:02 hnsw ef_search=400: {'p50_ms': 2.12, 'p95_ms': 4.5, 'recall_at_10': 0.947}
+15:01:04 filtered (tenant=7, 1% of rows), iterative_scan=default: {'p50_ms': 13.28, 'p95_ms': 55.98, 'recall_at_10': 0.696, 'queries_with_10_rows': 1.0, 'mean_rows_returned': 10}
+15:01:05 filtered (tenant=7, 1% of rows), iterative_scan=relaxed_order: {'p50_ms': 8.51, 'p95_ms': 13.91, 'recall_at_10': 0.854, 'queries_with_10_rows': 1.0, 'mean_rows_returned': 10}
+15:01:05 filtered (tenant=7, 1% of rows), iterative_scan=off: {'p50_ms': 1.09, 'p95_ms': 1.6, 'recall_at_10': 0.038, 'queries_with_10_rows': 0.0, 'mean_rows_returned': 0.4}
