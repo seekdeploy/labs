@@ -1,6 +1,6 @@
 # OCR isn't document parsing
 
-Build for the SeekDeploy piece of the same name. Tesseract reads characters well. Turning those characters into reading order and table cells is a separate job, and this build shows how far an 80-line layout layer gets and where it breaks.
+Build for the SeekDeploy piece of the same name. Tesseract reads characters well. Turning those characters into reading order and table cells is a separate job, and this build shows how far a 120-line layout layer gets and where it breaks.
 
 No accounts, no API keys. Everything runs locally.
 
