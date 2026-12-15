@@ -50,7 +50,7 @@ Changing the store changed almost nothing. On the same chunks and embeddings, th
 
 ### The embedder doesn't see long chunks
 
-all-MiniLM-L6-v2 truncates input at 256 word-piece tokens. I counted how many chunks exceed that limit: 537 of 1,330 for 256-token windows (sizes are cl100k tokens, and word pieces run a little longer), 652 of 676 for 512-token windows, and every 1,024-token window. For those chunks, the text past the cut-off is in your database and in your prompt, but it never influenced retrieval. That's a big part of why large windows do so badly here.
+all-MiniLM-L6-v2 truncates input at 256 word-piece tokens. I counted how many chunks exceed that limit: 537 of 1,330 for 256-token windows (sizes are cl100k tokens, and word pieces run a little longer), 652 of 676 for 512-token windows, and 338 of 350 for 1,024-token windows (the rest are short end-of-document windows). For those chunks, the text past the cut-off is in your database and in your prompt, but it never influenced retrieval. That's a big part of why large windows do so badly here.
 
 ## What broke
 
