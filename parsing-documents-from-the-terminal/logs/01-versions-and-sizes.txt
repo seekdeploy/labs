@@ -1,0 +1,22 @@
+Docling version: 2.158.0
+Docling Core version: 2.110.0
+Docling IBM Models version: 4.0.5
+Docling Parse version: 7.29.1
+Python: cpython-313 (3.13.18)
+Platform: Linux-6.18.44-fc-v1607-x86_64-with-glibc2.39
+indra-ocr              1.2.0
+marker-pdf             2.2.1
+onnxruntime            1.32.0
+surya-ocr              0.24.1
+docling                   2.158.0
+rapidocr                  3.10.1
+torch                     2.15.0
+6.2G	/tmp/claude-0/-home-user/d83efe50-55e6-51dc-bd9f-2366fb5ef978/scratchpad/parse/venv-docling
+716M	/tmp/claude-0/-home-user/d83efe50-55e6-51dc-bd9f-2366fb5ef978/scratchpad/parse/venv-marker
+1.2G	/root/.cache/huggingface
+15M	/root/.cache/datalab
+492K	models--datalab-to--indra-ocr
+8.5M	models--docling-project--CodeFormulaV2
+152K	models--docling-project--docling-layout-heron
+108K	models--docling-project--docling-models
+3.0G	/tmp/claude-0/-home-user/d83efe50-55e6-51dc-bd9f-2366fb5ef978/scratchpad/parse/venv-docling/lib/python3.13/site-packages/nvidia
