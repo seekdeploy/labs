@@ -11,12 +11,12 @@ surya-ocr              0.24.1
 docling                   2.158.0
 rapidocr                  3.10.1
 torch                     2.15.0
-6.2G	/tmp/claude-0/-home-user/d83efe50-55e6-51dc-bd9f-2366fb5ef978/scratchpad/parse/venv-docling
-716M	/tmp/claude-0/-home-user/d83efe50-55e6-51dc-bd9f-2366fb5ef978/scratchpad/parse/venv-marker
+6.2G	./venv-docling
+716M	./venv-marker
 1.2G	/root/.cache/huggingface
 15M	/root/.cache/datalab
 492K	models--datalab-to--indra-ocr
 8.5M	models--docling-project--CodeFormulaV2
 152K	models--docling-project--docling-layout-heron
 108K	models--docling-project--docling-models
-3.0G	/tmp/claude-0/-home-user/d83efe50-55e6-51dc-bd9f-2366fb5ef978/scratchpad/parse/venv-docling/lib/python3.13/site-packages/nvidia
+3.0G	./venv-docling/lib/python3.13/site-packages/nvidia
