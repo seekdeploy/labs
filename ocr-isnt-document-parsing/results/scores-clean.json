@@ -1,0 +1,18 @@
+{
+ "pages": "clean",
+ "psm3": {
+  "two-column order": 1.0,
+  "sidebar order": 1.0,
+  "table cells": 0.0
+ },
+ "psm6": {
+  "two-column order": 0.88,
+  "sidebar order": 0.92,
+  "table cells": 0.83
+ },
+ "layout": {
+  "two-column order": 1.0,
+  "sidebar order": 1.0,
+  "table cells": 1.0
+ }
+}
