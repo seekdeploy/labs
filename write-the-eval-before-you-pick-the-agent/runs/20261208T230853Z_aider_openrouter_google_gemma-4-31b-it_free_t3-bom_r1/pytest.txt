@@ -1,0 +1,27 @@
+...F.                                                                    [100%]
+=================================== FAILURES ===================================
+________________________________ test_with_bom _________________________________
+
+tmp_path = PosixPath('/tmp/pytest-of-root/pytest-8/test_with_bom0')
+
+    def test_with_bom(tmp_path):
+>       rows = read_transactions(_write(tmp_path, DATA.replace(",(1.00)", ",1.00"), True))
+
+tests/test_hidden.py:8: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+path = PosixPath('/tmp/pytest-of-root/pytest-8/test_with_bom0/t.csv')
+
+    def read_transactions(path):
+        """Read a CSV with columns date,description,amount. Returns a list of dicts with amount in cents."""
+        rows = []
+        with open(path, newline="", encoding="utf-8") as f:
+            for row in csv.DictReader(f):
+>               rows.append({"date": row["date"], "description": row["description"],
+                             "amount": parse_amount(row["amount"])})
+E               KeyError: 'date'
+
+ledger/importer.py:12: KeyError
+=========================== short test summary info ============================
+FAILED tests/test_hidden.py::test_with_bom - KeyError: 'date'
+1 failed, 4 passed in 0.02s

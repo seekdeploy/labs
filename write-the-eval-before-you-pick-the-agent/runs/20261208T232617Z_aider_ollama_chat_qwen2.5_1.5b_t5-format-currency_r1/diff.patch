@@ -1,0 +1,31 @@
+diff --git a/ledger/money.py b/ledger/money.py
+index 8294703..40ab9a8 100644
+--- a/ledger/money.py
++++ b/ledger/money.py
+@@ -1,7 +1,7 @@
+ """Parsing and formatting money amounts held as integer cents."""
+ 
+ 
+-def parse_amount(text):
++def parse_amount(text, currency=None):
+     """Parse a human amount such as "1,234.50" or "-12" into integer cents.
+ 
+     Thousands separators (",") are ignored. A leading "-" makes the amount negative.
+@@ -19,8 +19,15 @@ def parse_amount(text):
+     return -cents if negative else cents
+ 
+ 
+-def format_amount(cents):
++def format_amount(cents, currency=None):
+     """Format integer cents as "1,234.50" (negative amounts get a leading "-")."""
+     sign = "-" if cents < 0 else ""
+     cents = abs(cents)
+-    return f"{sign}{cents // 100:,}.{cents % 100:02d}"
++    if currency:
++        return f"{sign}{cents // 100:,}.{cents % 100:02d} {currency}"
++    else:
++        return f"{sign}{cents // 100:,}.{cents % 100:02d}"
++
++
++if __name__ == '__main__':
++    print(format_amount(1250, currency="EUR"))

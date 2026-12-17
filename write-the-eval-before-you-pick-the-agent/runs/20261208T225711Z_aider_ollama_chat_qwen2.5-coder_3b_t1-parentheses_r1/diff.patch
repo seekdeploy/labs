@@ -1,0 +1,27 @@
+diff --git a/.gitignore b/.gitignore
+new file mode 100644
+index 0000000..b0ac3ed
+--- /dev/null
++++ b/.gitignore
+@@ -0,0 +1 @@
++.aider*
+diff --git a/ledger/money.py b/ledger/money.py
+index 8294703..31c01d1 100644
+--- a/ledger/money.py
++++ b/ledger/money.py
+@@ -5,11 +5,15 @@ def parse_amount(text):
+     """Parse a human amount such as "1,234.50" or "-12" into integer cents.
+ 
+     Thousands separators (",") are ignored. A leading "-" makes the amount negative.
++    An amount wrapped in parentheses is treated as negative.
+     """
+     s = text.strip().replace(",", "")
+     negative = s.startswith("-")
+     if negative:
+         s = s[1:]
++    if s.startswith("(") and s.endswith(")"):
++        negative = True
++        s = s[1:-1]
+     if "." in s:
+         whole, frac = s.split(".", 1)
+         frac = (frac + "00")[:2]

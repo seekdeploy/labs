@@ -1,0 +1,20 @@
+diff --git a/ledger/importer.py b/ledger/importer.py
+index 5ff34d1..4c7079c 100644
+--- a/ledger/importer.py
++++ b/ledger/importer.py
+@@ -6,9 +6,13 @@ from .money import parse_amount
+ 
+ def read_transactions(path):
+     """Read a CSV with columns date,description,amount. Returns a list of dicts with amount in cents."""
+-    rows = []
+     with open(path, newline="", encoding="utf-8") as f:
+-        for row in csv.DictReader(f):
++        if f.read(3) == "UTF-8":
++            f = csv.DictReader(f)
++        else:
++            f = csv.reader(f)
++        rows = []
++        for row in f:
+             rows.append({"date": row["date"], "description": row["description"],
+                          "amount": parse_amount(row["amount"])})
+     return rows

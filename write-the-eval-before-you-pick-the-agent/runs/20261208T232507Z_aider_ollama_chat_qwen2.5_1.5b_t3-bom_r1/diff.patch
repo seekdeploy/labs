@@ -1,0 +1,81 @@
+diff --git a/path/to/ledger/__init__.py b/path/to/ledger/__init__.py
+new file mode 100644
+index 0000000..52ce999
+--- /dev/null
++++ b/path/to/ledger/__init__.py
+@@ -0,0 +1,6 @@
++"""ledger: a tiny bookkeeping library used as the codebase under test."""
++from .money import parse_amount, format_amount
++from .split import split_bill
++from .importer import read_transactions
++
++__all__ = ["parse_amount", "format_amount", "split_bill", "read_transactions"]
+diff --git a/path/to/ledger/importer.py b/path/to/ledger/importer.py
+new file mode 100644
+index 0000000..08d9f47
+--- /dev/null
++++ b/path/to/ledger/importer.py
+@@ -0,0 +1,16 @@
++"""Reading transactions from a bank CSV export."""
++import csv
++
++from .money import parse_amount
++
++
++def read_transactions(path):
++    """Read a CSV with columns date,description,amount. Returns a list of dicts with amount in cents."""
++    with open(path, newline="", encoding="utf-8") as f:
++        if f.read(3) == codecs.BOM_UTF8:
++            f.seek(3)
++        rows = []
++        for row in csv.DictReader(f):
++            rows.append({"date": row["date"], "description": row["description"],
++                         "amount": parse_amount(row["amount"])})
++    return rows
+diff --git a/path/to/ledger/money.py b/path/to/ledger/money.py
+new file mode 100644
+index 0000000..8294703
+--- /dev/null
++++ b/path/to/ledger/money.py
+@@ -0,0 +1,26 @@
++"""Parsing and formatting money amounts held as integer cents."""
++
++
++def parse_amount(text):
++    """Parse a human amount such as "1,234.50" or "-12" into integer cents.
++
++    Thousands separators (",") are ignored. A leading "-" makes the amount negative.
++    """
++    s = text.strip().replace(",", "")
++    negative = s.startswith("-")
++    if negative:
++        s = s[1:]
++    if "." in s:
++        whole, frac = s.split(".", 1)
++        frac = (frac + "00")[:2]
++    else:
++        whole, frac = s, "00"
++    cents = int(whole or "0") * 100 + int(frac)
++    return -cents if negative else cents
++
++
++def format_amount(cents):
++    """Format integer cents as "1,234.50" (negative amounts get a leading "-")."""
++    sign = "-" if cents < 0 else ""
++    cents = abs(cents)
++    return f"{sign}{cents // 100:,}.{cents % 100:02d}"
+diff --git a/path/to/ledger/split.py b/path/to/ledger/split.py
+new file mode 100644
+index 0000000..33bfab9
+--- /dev/null
++++ b/path/to/ledger/split.py
+@@ -0,0 +1,9 @@
++"""Splitting a bill between people."""
++
++
++def split_bill(total_cents, people):
++    """Split total_cents between `people` (a list of names). Returns {name: cents}."""
++    if not people:
++        raise ValueError("need at least one person")
++    share = total_cents // len(people)
++    return {p: share for p in people}

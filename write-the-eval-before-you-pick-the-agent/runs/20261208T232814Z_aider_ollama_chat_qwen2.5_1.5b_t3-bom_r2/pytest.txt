@@ -1,0 +1,58 @@
+...FF                                                                    [100%]
+=================================== FAILURES ===================================
+________________________________ test_with_bom _________________________________
+
+tmp_path = PosixPath('/tmp/pytest-of-root/pytest-12/test_with_bom0')
+
+    def test_with_bom(tmp_path):
+>       rows = read_transactions(_write(tmp_path, DATA.replace(",(1.00)", ",1.00"), True))
+
+tests/test_hidden.py:8: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+path = PosixPath('/tmp/pytest-of-root/pytest-12/test_with_bom0/t.csv')
+
+    def read_transactions(path):
+        """Read a CSV with columns date,description,amount. Returns a list of dicts with amount in cents."""
+        with open(path, newline="", encoding="utf-8") as f:
+            if f.read(3) == "UTF-8":
+                f = csv.DictReader(f)
+            else:
+                f = csv.reader(f)
+            rows = []
+            for row in f:
+>               rows.append({"date": row["date"], "description": row["description"],
+                             "amount": parse_amount(row["amount"])})
+E               TypeError: list indices must be integers or slices, not str
+
+ledger/importer.py:16: TypeError
+_______________________________ test_without_bom _______________________________
+
+tmp_path = PosixPath('/tmp/pytest-of-root/pytest-12/test_without_bom0')
+
+    def test_without_bom(tmp_path):
+>       rows = read_transactions(_write(tmp_path, DATA.replace(",(1.00)", ",1.00"), False))
+
+tests/test_hidden.py:11: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+path = PosixPath('/tmp/pytest-of-root/pytest-12/test_without_bom0/t.csv')
+
+    def read_transactions(path):
+        """Read a CSV with columns date,description,amount. Returns a list of dicts with amount in cents."""
+        with open(path, newline="", encoding="utf-8") as f:
+            if f.read(3) == "UTF-8":
+                f = csv.DictReader(f)
+            else:
+                f = csv.reader(f)
+            rows = []
+            for row in f:
+>               rows.append({"date": row["date"], "description": row["description"],
+                             "amount": parse_amount(row["amount"])})
+E               TypeError: list indices must be integers or slices, not str
+
+ledger/importer.py:16: TypeError
+=========================== short test summary info ============================
+FAILED tests/test_hidden.py::test_with_bom - TypeError: list indices must be ...
+FAILED tests/test_hidden.py::test_without_bom - TypeError: list indices must ...
+2 failed, 3 passed in 0.02s

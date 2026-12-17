@@ -1,0 +1,21 @@
+diff --git a/ledger/money.py b/ledger/money.py
+index 8294703..13bfe08 100644
+--- a/ledger/money.py
++++ b/ledger/money.py
+@@ -5,8 +5,15 @@ def parse_amount(text):
+     """Parse a human amount such as "1,234.50" or "-12" into integer cents.
+ 
+     Thousands separators (",") are ignored. A leading "-" makes the amount negative.
++    An optional trailing space and three-letter currency code (e.g. "12.50 EUR")
++    is accepted and ignored.
+     """
+-    s = text.strip().replace(",", "")
++    s = text.strip()
++    if " " in s:
++        head, _, tail = s.rpartition(" ")
++        if len(tail) == 3 and tail.isalpha():
++            s = head
++    s = s.replace(",", "")
+     negative = s.startswith("-")
+     if negative:
+         s = s[1:]

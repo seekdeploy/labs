@@ -1,0 +1,1 @@
+Add an optional `currency` argument to `format_amount` in ledger/money.py. `format_amount(1250, currency="EUR")` should return "12.50 EUR". Calls without the argument must return exactly what they return today.
