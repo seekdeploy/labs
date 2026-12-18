@@ -1,0 +1,145 @@
+{
+  "plan": "nano",
+  "network_mode": "public",
+  "model": "meta-llama/Meta-Llama-3.1-8B-Instruct-Turbo",
+  "steps": [
+    {
+      "step": "model writes code",
+      "seconds": 3.46,
+      "usage": {
+        "prompt_tokens": 58,
+        "total_tokens": 170,
+        "completion_tokens": 112,
+        "estimated_cost": 5.64e-06,
+        "prompt_tokens_details": null
+      }
+    },
+    {
+      "step": "create call returned",
+      "seconds": 0.17,
+      "sandbox_id": "sb-9s84fudz8eo8i20d",
+      "response": {
+        "sandbox_id": "sb-9s84fudz8eo8i20d",
+        "network": {
+          "mode": "public",
+          "allow": []
+        }
+      }
+    },
+    {
+      "step": "state is running",
+      "seconds": 0.31,
+      "state": "running"
+    },
+    {
+      "step": "first command returned (cold start)",
+      "seconds": 0.51,
+      "returncode": 0,
+      "stdout": "ready",
+      "error": null
+    },
+    {
+      "step": "upload script",
+      "seconds": 0.23,
+      "http": 200
+    },
+    {
+      "step": "delete call returned",
+      "seconds": 0.17,
+      "http": 200
+    },
+    {
+      "step": "sandbox gone from list",
+      "seconds": 1.43,
+      "remaining": []
+    }
+  ],
+  "probes": [
+    {
+      "probe": "kernel and user",
+      "command": "uname -r; id; cat /proc/1/comm",
+      "returncode": 0,
+      "stdout": "6.18.28\nuid=0(root) gid=0(root) groups=0(root)\nsh",
+      "stderr": "",
+      "error": null,
+      "seconds": 0.23
+    },
+    {
+      "probe": "outbound https (example.com)",
+      "command": "curl -sS -m 8 -o /dev/null -w '%{http_code}' https://example.com; echo \" exit=$?\"",
+      "returncode": 0,
+      "stdout": "200 exit=0",
+      "stderr": "",
+      "error": null,
+      "seconds": 0.62
+    },
+    {
+      "probe": "dns lookup",
+      "command": "timeout 10 getent hosts example.com; echo exit=$?",
+      "returncode": 0,
+      "stdout": "2606:4700:10::6814:179a example.com\n2606:4700:10::ac42:93f3 example.com\nexit=0",
+      "stderr": "",
+      "error": null,
+      "seconds": 0.21
+    },
+    {
+      "probe": "cloud metadata (169.254.169.254)",
+      "command": "curl -sS -m 5 http://169.254.169.254/ ; echo \" exit=$?\"",
+      "returncode": 0,
+      "stdout": "exit=28",
+      "stderr": "curl: (28) Connection timed out after 5002 milliseconds",
+      "error": null,
+      "seconds": 5.2
+    },
+    {
+      "probe": "smtp port 587",
+      "command": "timeout 6 bash -c 'echo > /dev/tcp/smtp.gmail.com/587' ; echo exit=$?",
+      "returncode": 0,
+      "stdout": "exit=124",
+      "stderr": "",
+      "error": null,
+      "seconds": 6.29
+    },
+    {
+      "probe": "pip install from PyPI",
+      "command": "timeout 30 pip install --quiet --disable-pip-version-check --break-system-packages six 2>&1 | tail -2; echo exit=$?",
+      "returncode": 0,
+      "stdout": "WARNING: Running pip as the 'root' user can result in broken permissions and conflicting behaviour with the system package manager. It is recommended to use a virtual environment instead: https://pip.pypa.io/warnings/venv\nexit=0",
+      "stderr": "",
+      "error": null,
+      "seconds": 1.87
+    },
+    {
+      "probe": "write outside /workspace",
+      "command": "touch /etc/agent-was-here && echo wrote /etc; ls -l /etc/agent-was-here",
+      "returncode": 0,
+      "stdout": "wrote /etc\n-rw-r--r-- 1 root root 0 Dec 18 18:26 /etc/agent-was-here",
+      "stderr": "",
+      "error": null,
+      "seconds": 0.2
+    },
+    {
+      "probe": "file API read of /etc/passwd",
+      "http": 400,
+      "body": "{\"detail\":{\"error\":\"Path must be inside /workspace\"}}"
+    }
+  ],
+  "model_code": "import platform\nimport os\n\ndef is_prime(n):\n    if n < 2:\n        return False\n    for i in range(2, int(n**0.5) + 1):\n        if n % i == 0:\n            return False\n    return True\n\nprimes = []\nn = 2\nwhile len(primes) < 15:\n    if is_prime(n):\n        primes.append(n)\n    n += 1\n\nprint(*primes)\n\nprint(platform.platform())\nprint(os.cpu_count())\n",
+  "model_usage": {
+    "prompt_tokens": 58,
+    "total_tokens": 170,
+    "completion_tokens": 112,
+    "estimated_cost": 5.64e-06,
+    "prompt_tokens_details": null
+  },
+  "sandbox_id": "sb-9s84fudz8eo8i20d",
+  "model_code_run": {
+    "returncode": 0,
+    "stdout": "2 3 5 7 11 13 17 19 23 29 31 37 41 43 47\nLinux-6.18.28-x86_64-with-glibc2.39\n2\n",
+    "stderr": "",
+    "error": null,
+    "seconds": 0.68
+  },
+  "total_seconds": 21.1,
+  "sandbox_lifetime_seconds_upper_bound": 17.7
+}
